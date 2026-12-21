@@ -1073,3 +1073,274 @@ Słoik Działkowca | Polska | 1 | sloik_ogorki | budowany | cubes | mixed | bimb
 Słodki Koszmar Dentysty | USA | 2 | hurricane | shaker | cubes | mixed | likier_guma_balonowa:40, syrop_guma_balonowa:25, mleko_skondensowane:45, sprite:110 | zelki_misie, sugar_rim, whipped_cream, straw | beka, slodki, deserowy, kremowy | Poziom cukru przekracza skalę — bita śmietana, mleko skondensowane, cukrowy rant i żelki.
 Kabanos Sour | Polska | 3 | double_rocks | shaker | big_cube | mixed | wodka_pieprz:50, woda_po_ogorkach:35, sok_cytryna:20, syrop_miod:15, bialko:15 | foam_white, kabanos, ogorek_kiszony | beka, kwasny, pikantny, sour | Elegancki koktajl Sour z aksamitną pianką... i wetkniętym kabanosem oraz ogórkiem kiszonym.
 Szef Wszystkich Szefów | Świat | 4 | wiadro | budowany | cubes | mixed | spirytus:200, bourbon:200, rum_overproof:200, energetyk_bialy:1000, cola:1000, citrus_dew:1000 | cygaro, kiep, zelki_misie, umbrella | beka, absurd, mocny, imprezowy | Ostateczny boss Kreatora: pięciolitrowe wiadro ze spirytusem, rumem Overproof i pełnym zestawem absurdalnych dodatków.
+# ==========================================================================
+# MECEPY BAR — CZĘŚĆ 5 (ROSJA, PRL, ŚWIAT, PIWA + ROZBUDOWA BEKOWA: +120 DRINKÓW)
+# ==========================================================================
+
+[SZKLO]
+# id | Nazwa | Pojemność_ml | Typ_SVG | Kolor_akcentu | AutoSkala | Opis
+grappa_glass | Kieliszek do Grappy | 120 | grappa_glass | #38bdf8 | nie | Smukły kieliszek z rozszerzanym kołnierzem do degustacji mocnych destylatów.
+teacup | Filiżanka porcelanowa | 240 | teacup | #34d399 | nie | Klasyczna filiżanka z uszkiem do koktajli herbacianych i ponczów na ciepło.
+goblet | Kielich Goblet | 380 | goblet | #a78bfa | nie | Ciężki kielich na grubej nóżce do piw klasztornych i bogatych miksów.
+pilsner | Szklanka Pilsner | 420 | pilsner | #facc15 | nie | Smukła, rozszerzana ku górze szklanka eksponująca bąbelki i pianę piwa.
+weizen_glass | Szklanka Weizen | 500 | weizen_glass | #f59e0b | nie | Wysoka, profilowana szklanka na półlitrowe piwa pszeniczne i radlery.
+decanter | Karafka kryształowa | 800 | decanter | #d97706 | nie | Ciężka barowa karafka do gotowych partii Old Fashioned i Negroni.
+moscow_boot | Szklany But (Das Boot) | 1000 | moscow_boot | #eab308 | nie | Litr imprezowego piwa lub drinka w kultowym szklanym bucie.
+punch_bowl | Waza Ponczowa | 2000 | punch_bowl | #fb7185 | tak | Duża szklana misa na poncze imprezowe rozlewane chochlą.
+sloik_musztarda | Słoik po musztardzie (gwint) | 250 | sloik_musztarda | #eab308 | nie | Niski słoiczek z gwintem po sarepskiej — jeszcze czuć lekką nutę gorczycy.
+wydech | Zaspawany wydech auta | 650 | wydech | #94a3b8 | nie | Odcięta końcówka rury wydechowej zaspawana od spodu na sztywno — pełny klimat garażu.
+termos_budowlany | Termos budowlany | 1000 | termos_budowlany | #f97316 | nie | Pancerny litrowy termos w pomarańczowej obudowie, co przeżył trzy remonty.
+kalosz | Gumowy Kalosz | 1500 | kalosz | #15803d | nie | Zielony kalosz rozmiar 44 — naczynie z kategorii „zakład przegrany na działce”.
+kask_budowlany | Kask budowlany (odwrócony) | 2200 | kask_budowlany | #facc15 | nie | Żółty kask BHP obrócony do góry dnem — mieści ponad dwa litry bez rozlewania.
+kanister | Kanister po benzynie 5 L | 5000 | kanister | #dc2626 | nie | Czerwony pięciolitrowy kanister z garażu do tankowania ciężkiego sprzętu i ekipy.
+kubik | Kubik IBC 1000 L | 1000000 | kubik | #38bdf8 | nie | Biały tysiąclitrowy zbiornik w stalowej klatce na palecie — jak wesele trwa tydzień.
+basen | Basen ogrodowy 5000 L | 5000000 | basen | #0ea5e9 | nie | Rozporowy basen z drabinką na środku trawnika — absolutny rekord pojemności baru.
+
+[SKLADNIKI]
+# id | Nazwa | Kategoria | KolorHEX | Krycie | ABV% | Gęstość | Flagi | Zamienniki | Opis
+
+# --- PIWA, PIWA SMAKOWE I MARKI RTD (16) ---
+somersby_jablko | Somersby Jabłkowe | alkohol | #fde047 | 0.42 | 4.5 | 1.02 | gaz, sweet | cydr, piwo_jasne | Słodki, musujący napój piwny o smaku soczystych zielonych jabłek.
+somersby_jezyna | Somersby Jeżynowe | alkohol | #9333ea | 0.72 | 4.5 | 1.03 | gaz, sweet | somersby_jablko, sok_porzeczka | Fioletowy, słodko-owocowy wariant Somersby o aromacie jeżyn.
+somersby_arbuz | Somersby Arbuzowe | alkohol | #fb7185 | 0.56 | 4.5 | 1.02 | gaz, sweet | somersby_jablko, sok_arbuz | Lekki, mocno orzeźwiający letni napój piwny o smaku arbuza.
+heineken | Heineken | alkohol | #facc15 | 0.48 | 5 | 1.01 | gaz, piana | piwo_jasne | Chrupiący, lekko chmielowy międzynarodowy lager z charakterystyczną rześkością.
+captain_jack | Captain Jack (Rum Beer) | alkohol | #f59e0b | 0.60 | 6 | 1.02 | gaz, sweet | desperados, piwo_jasne | Mocniejsze piwo o słodkim, karaibskim aromacie rumu i trzciny cukrowej.
+desperados | Desperados (Tequila Beer) | alkohol | #eab308 | 0.54 | 5.9 | 1.02 | gaz, sweet | captain_jack, piwo_jasne | Kultowe piwo aromatyzowane tequilą i nutą cytrusów, świetne z limonką.
+hero_zabka | Hero (Żabka) | alkohol | #fb923c | 0.58 | 5.5 | 1.02 | gaz, sweet | desperados, hardmade_brzoskwinia | Popularny imprezowy klasyk z Żabki w kolorowej puszce na szybki wieczór.
+hardmade_brzoskwinia | Hardmade Brzoskwinia | alkohol | #fdba74 | 0.54 | 4.5 | 1.02 | gaz, sweet | somersby_jablko, hero_zabka | Lekki, słodki napój piwny o intensywnym aromacie dojrzałych brzoskwiń.
+garage_cytryna | Garage Hard Lemon | alkohol | #fef08a | 0.62 | 4.6 | 1.02 | gaz, sour | lemoniada, warka_radler | Kwaśno-słodka, mętna cytrynowa „lemoniada z prądem” w stylu amerykańskiego garażu.
+warka_radler | Warka Radler Cytryna | alkohol | #fef08a | 0.56 | 3.5 | 1.02 | gaz, sour | garage_cytryna, piwo_jasne | Lekkie połączenie jasnego piwa i cytrynowej lemoniady o niskiej mocy.
+tyskie | Tyskie Gronie | alkohol | #eab308 | 0.54 | 5.2 | 1.01 | gaz, piana | piwo_jasne, zubr_piwo | Klasyczny polski lager o wyrazistej słodowej pełności i białej pianie.
+zubr_piwo | Żubr Jasny | alkohol | #d97706 | 0.58 | 6 | 1.01 | gaz, piana | tyskie, harnas | Polski klasyk „dobrze posiedzieć w puszczy” o lekko podbitej mocy 6%.
+harnas | Harnaś Jasne Pełne | alkohol | #eab308 | 0.52 | 5.8 | 1.01 | gaz, piana | zubr_piwo, tyskie | Góralski król budżetowych imprez i grillów nad wodą.
+perla_export | Perła Export | alkohol | #facc15 | 0.50 | 5.6 | 1.01 | gaz, piana | heineken, piwo_jasne | Lubelski jasny lager w zielonej butelce ceniony za czystą goryczkę.
+guinness | Guinness Draught | alkohol | #171210 | 0.98 | 4.2 | 1.01 | piana, kawa | piwo_ciemne | Kultowy irlandzki ciemny stout z gęstą, kremową pianą i nutą palonego jęczmienia.
+karmi | Karmi Classic 0% | gazowane | #3b1706 | 0.92 | 0 | 1.03 | gaz, sweet | kwas_chlebowy, piwo_0 | Słodkie ciemne piwo bezalkoholowe o karmelowo-kawowym posmaku.
+
+# --- ALKOHOLE ROSYJSKIE, PRL I NIESTANDARDOWE ZE ŚWIATA (18) ---
+samogon | Samogon domowy | alkohol | #f1f5f9 | 0.24 | 55 | 0.92 | clear | bimber_dziadka, wodka | Tradycyjny wschodni destylat zbożowo-owocowy o wysokiej mocy i surowym charakterze.
+sowieckoje | Sowieckoje Igristoje | alkohol | #fef08a | 0.36 | 11 | 1.01 | gaz, sweet | prosecco, szampan | Kultowy półsłodki szampan z czasów PRL i sylwestrów lat 90.
+balsam_ryski | Ryski Czarny Balsam | alkohol | #1c0f08 | 0.97 | 45 | 1.04 | bitter | jagermeister, fernet | Słynny łotewski gęsty likier z 24 ziół w kamionkowej butelce.
+starka | Starka leżakowana | alkohol | #b45309 | 0.68 | 40 | 0.95 | clear | whisky_zytnia, bourbon | Tradycyjna polska wódka żytnia dojrzewająca latami w dębowych beczkach.
+jarzebiak | Jarzębiak | alkohol | #c2410c | 0.66 | 40 | 0.97 | bitter | zubrowka, wisniowka | Klasyczna polska wódka wytrawna na bazie dojrzałych owoców jarzębiny.
+winiak | Winiak Klubowy (PRL) | alkohol | #92400e | 0.74 | 40 | 0.96 | clear | brandy | Kultowy polski odpowiednik brandy znany z barów i kawiarni okresu PRL.
+koniak_gruzinski | Koniak gruziński | alkohol | #78350f | 0.78 | 40 | 0.95 | clear | brandy, winiak | Aksamitny kaukaski destylat winny o głębokich nutach śliwki, dębu i wanilii.
+chacha | Czacza (Gruzja) | alkohol | #f8fafc | 0.18 | 50 | 0.93 | clear | grappa, pisco | Mocny gruziński destylat z wytłoków winogron — kaukaska kuzynka grappy.
+baijiu | Baijiu (Chiny) | alkohol | #f8fafc | 0.20 | 52 | 0.92 | spicy | sake, wodka | Najczęściej pity destylat świata z sorgo o wyrazistym, owocowo-umami aromacie.
+arak | Arak (Bliski Wschód) | alkohol | #f1f5f9 | 0.24 | 50 | 0.94 | spicy | ouzo, sambuca | Mocny winogronowo-anyżowy trunek z Lewantu, który po dodaniu wody zamienia się w „mleko lwa”.
+brennivin | Brennivín (Islandia) | alkohol | #f8fafc | 0.22 | 37.5 | 0.95 | spicy | aquavit, gin | Islandzka „Czarna Śmierć” — wytrawny destylat ziemniaczany z wyraźnym kminkiem.
+unicum | Unicum (Węgry) | alkohol | #1c0f08 | 0.96 | 40 | 1.04 | bitter | jagermeister, fernet | Węgierski gęsty likier ziołowy z ponad 40 ziół leżakowany w dębowych beczkach.
+stroh_80 | Stroh 80 (Austria) | alkohol | #7c2d12 | 0.80 | 80 | 0.85 | spicy | rum_overproof, rum_spiced | Ekstremalnie mocny austriacki rum korzenny używany do płonących drinków i herbaty Jagertee.
+krupnik_slony_karmel | Krupnik Słony Karmel | likier | #b45309 | 0.86 | 30 | 1.08 | sweet | likier_karmel, krupnik_miod | Polska wódka smakowa o intensywnym słodko-słonym aromacie karmelu.
+likier_krowka | Likier Krówka | likier | #d97706 | 0.96 | 16 | 1.12 | krem, sweet | baileys, advocaat | Gęsty, maślany polski likier kremowy smakujący jak tradycyjne ciągutki krówki.
+lonkero | Lonkero (Finlandia) | alkohol | #e2e8f0 | 0.44 | 5.5 | 1.02 | gaz, bitter | gin, soda_grejpfrut | Kultowy fiński Long Drink — gotowy gazowany miks ginu i grejpfruta z igrzysk 1952.
+malort | Jeppson's Malört (USA) | likier | #ca8a04 | 0.52 | 35 | 0.98 | bitter | absynt, fernet | Legendarny, brutalnie gorzki piołunowy trunek z Chicago będący testem odwagi.
+absynt_czerwony | Absynt Czerwony | alkohol | #dc2626 | 0.72 | 70 | 0.89 | bitter | absynt | Ognista, rubinowa odmiana absyntu o wysokiej mocy i intensywnym ziołowym kopnięciu.
+
+# --- MIKSERY, SOKI I KLASYKI KUCHENNE (14) ---
+sok_brzozowy | Sok z brzozy | sok | #f1f5f9 | 0.28 | 0 | 1.01 | clear | woda_kokosowa, woda | Delikatny, lekko słodkawy naturalny sok brzozowy ze wschodnich lasów.
+kompot_wisniowy | Kompot wiśniowy | sok | #9f1239 | 0.74 | 0 | 1.04 | sweet | sok_wisnia, sok_zurawina | Domowy polski kompot ze słodkich i kwaśnych wiśni prosto ze słoika.
+kompot_susz | Kompot z suszu | sok | #78350f | 0.82 | 0 | 1.05 | spicy | sok_jablko, kwas_chlebowy | Wędzony, świąteczny wywar z suszonych śliwek, jabłek i gruszek.
+barszcz_czerwony | Barszcz czerwony | sok | #881337 | 0.92 | 0 | 1.03 | hot, spicy | sok_burak, sok_pomidor | Intensywnie rubinowy, czosnkowo-majerankowy wywar z buraków.
+woda_z_kapusty | Sok z kiszonej kapusty | sok | #fde68a | 0.60 | 0 | 1.03 | sour | woda_po_ogorkach | Wyrazisty, słono-kwaśny sok z beczki — wschodni klasyk na dzień po imprezie.
+mleko_czekoladowe | Mleko czekoladowe | sok | #5c2d16 | 0.96 | 0 | 1.05 | krem, sweet | kakao_gorace, mleko | Zimne, słodkie mleko kakaowe do szybkich deserowych miksów.
+oran_zielona | Oranżada zielona (Kiwik) | gazowane | #4ade80 | 0.62 | 0 | 1.04 | gaz, sweet | oranzada_czerwona, sprite | Neonowo-zielona słodka oranżada rodem z osiedlowego sklepiku.
+napoj_jablko_mieta | Napój Jabłko-Mięta | gazowane | #86efac | 0.52 | 0 | 1.03 | clear, sweet | sok_jablko, sprite | Klasyczny orzeźwiający napój jabłkowo-miętowy idealny pod czystą wódkę.
+syrop_sosnowy | Syrop z pędów sosny | syrop | #92400e | 0.84 | 0 | 1.29 | sweet, spicy | syrop_miod, syrop_klonowy | Żywiczny, leśny polski syrop nadający koktajlom na ginie i whisky niesamowity aromat.
+syrop_czarny_bez_prl | Syrop z aronii | syrop | #4c1d95 | 0.94 | 0 | 1.30 | sour | syrop_porzeczka, sok_porzeczka | Ciemnofioletowy, lekko cierpki domowy syrop z owoców aronii.
+syrop_landrynkowy | Syrop landrynkowy | syrop | #f43f5e | 0.84 | 0 | 1.29 | sweet | grenadyna, syrop_guma_balonowa | Intensywnie słodki syrop o smaku kolorowych owocowych landrynek.
+sok_rokitnik | Sok z rokitnika | sok | #f59e0b | 0.92 | 0 | 1.05 | sour | sok_marakuja, sok_cytryna | Kwaśny, witaminowy pomarańczowy sok popularny w Rosji i Skandynawii.
+herbata_z_cytryna | Herbata z cytryną (PRL) | sok | #b45309 | 0.68 | 0 | 1.01 | hot | herbata_czarna | Gorąca herbata w szklance z cytryną — baza połowy rozgrzewaczy z dawnych lat.
+woda_mineralna_mocna | Mocno gazowana (Bąbel) | gazowane | #bae6fd | 0.16 | 0 | 1.00 | gaz | woda_gaz | Agresywnie nagazowana woda mineralna, która gryzie w nos przy pierwszym łyku.
+
+# --- BEKOWE PŁYNY WARSZTATOWE I ABSURDALNE (10 — WYŁĄCZNIE SYMULATOR) ---
+benzyna_95 | Benzyna Pb95 (Symulator) | alkohol | #fde047 | 0.42 | 95 | 0.80 | clear | diesel_on, spirytus | Żartobliwy składnik warsztatowy (wyłącznie wirtualny w grze) o zapachu stacji o 2 w nocy.
+diesel_on | Ropa Diesel ON (Symulator) | alkohol | #a16207 | 0.72 | 85 | 0.84 | clear | benzyna_95 | Gęstsza, bursztynowa wersja dla fanów silników 1.9 TDI — wyłącznie do bekowych miksów.
+rozpuszczalnik_nitro | Rozpuszczalnik Nitro (Symulator) | alkohol | #e2e8f0 | 0.16 | 96 | 0.82 | clear | benzyna_95, spirytus | Absurdalny garażowy składnik z górnej półki warsztatu (tylko wirtualna zabawa).
+denaturat | Denaturat „Jagodzianka” (Symulator) | alkohol | #7c3aed | 0.82 | 92 | 0.81 | clear | rozpuszczalnik_nitro, spirytus | Kultowy fioletowy kolor z memów o filtrowaniu przez chleb — czysta satyra w symulatorze.
+plyn_spryskiwacze | Płyn do spryskiwaczy Zimowy | gazowane | #0284c7 | 0.74 | 30 | 0.96 | clear | blue_curacao, syrop_blue | Intensywnie niebieski płyn do -22°C — wygląda dokładnie jak Blue Curaçao z marketu.
+olej_silnikowy | Olej silnikowy 5W30 | dodatek | #1c120c | 0.99 | 0 | 0.88 | krem | sos_czekoladowy, kahlua | Czarny jak smoła, gęsty olej z ostatniej wymiany — robi świetną ciemną warstwę w symulatorze.
+plyn_borygo | Płyn chłodniczy Borygo | gazowane | #ec4899 | 0.78 | 0 | 1.06 | sweet | syrop_guma_balonowa, oranzada_czerwona | Różowy płyn z chłodnicy Poloneza — wirtualna konkurencja dla syropu malinowego.
+woda_basenowa | Woda basenowa (Chlor) | gazowane | #38bdf8 | 0.34 | 0 | 1.00 | clear | woda_z_kranu, woda | Krystalicznie błękitna woda z nutą chloru i letniego słońca.
+woda_po_parowkach | Woda po parówkach | sok | #fef3c7 | 0.48 | 0 | 1.01 | hot | rosol_goracy, woda_po_ogorkach | Delikatnie mętny, lekko słony wywar po kolacji akademickiej.
+piana_aktywna | Piana aktywna z myjni | dodatek | #f472b6 | 0.90 | 0 | 0.95 | piana | bialko, smietanka | Różowa gęsta piana z myjni bezdotykowej — tworzy czapę lepszą niż w Whisky Sour.
+
+[DODATKI]
+# id | Nazwa | Podgrupa | Typ_SVG | KolorHEX | Kolor2HEX | Opis
+marshmallow | Pianki Marshmallow | pianka | cream | #fffdf7 | #fbcfe8 | Słodkie miękkie pianki pływające na wierzchu gorącego kakao i deserów.
+cukier_puder_rim | Rant z cukru pudru | rant | rim | #ffffff | #e2e8f0 | Śnieżnobiała, puszysta obwódka do zimowych i cukierniczych drinków.
+cytryna_w_cukrze | Cytryna w cukrze (Nikolaszka) | cytrus | wheel | #eab308 | #78350f | Plasterek cytryny posypany cukrem i mieloną kawą — klasyczna zagrycha do koniaku.
+lisc_laurowy | Liść laurowy | ziola | leaves | #4d7c0f | #365314 | Suszony liść laurowy dodający wytrawnego charakteru jak w domowym garnku.
+paluszki_slone | Paluszki słone | akcesoria | straw | #d97706 | #fde68a | Dwa słone paluszki wystające ze szklanki zamiast słomki — hit PRL.
+chipsy_solone | Chipsy na wierzchu | owoce | slice | #facc15 | #ca8a04 | Chrupiące ziemniaczane chipsy wrzucone prosto na krawędź imprezowego kubka.
+cebula_plaster | Plaster surowej cebuli | owoce | wheel | #f8fafc | #c084fc | Soczysty fioletowo-biały krążek cebuli dla najodważniejszych smakoszy.
+sledzik | Śledzik na wykałaczce | owoce | skewer | #94a3b8 | #e2e8f0 | Zawijany kawałek śledzia z cebulką na szpadce — klasyk polskiego stołu.
+ogorek_malosolny | Ogórek małosolny | owoce | skewer | #65a30d | #bef264 | Jasnozielony, chrupiący małosolny na szpadce do letnich wódek.
+korek_szampan | Korek od szampana | akcesoria | spice | #b45309 | #fde68a | Drewniany korek unoszący się na powierzchni po zbyt energicznym otwarciu butelki.
+klucz_10 | Klucz płaski 10 mm | beka | straw | #94a3b8 | #cbd5e1 | Zaginiony klucz 10 mm odnaleziony w końcu jako solidne warsztatowe mieszadełko.
+sruba_m12 | Śruba M12 z nakrętką | beka | skewer | #64748b | #cbd5e1 | Ciężka stalowa śruba rzucona zamiast kostki lodu albo wisienki.
+zapalka | Spalona zapałka | beka | straw | #d97706 | #1e293b | Nadpalona zapałka wrzucona do szklanki po nieudanym podpaleniu shota.
+kostka_rosolowa | Kostka rosołowa | beka | spice | #eab308 | #92400e | Złota kostka rosołowa dryfująca dumnie na powierzchni gorącego napoju.
+parowka | Parówka (mieszadełko) | beka | straw | #f87171 | #fca5a5 | Klasyczna cienka parówka wystająca z naczynia — alternatywa dla selera.
+kaczuszka | Gumowa kaczuszka | beka | spice | #facc15 | #f97316 | Żółta gumowa kaczuszka pływająca spokojnie w basenie albo w wiadrze.
+kolo_ratunkowe | Dmuchane koło ratunkowe | beka | spice | #ef4444 | #f8fafc | Biało-czerwone kółko ratunkowe unoszące się na fali pięciu tysięcy litrów drinka.
+smar_rim | Rant ze smaru | beka | rim | #1e293b | #334155 | Czarny, lepki rant z towotu prosto z kanału samochodowego.
+rdza_rim | Rant z rdzy | beka | rim | #9a3412 | #ea580c | Rudy, chrupiący rant z opiłków rdzy pasujący idealnie do wydechu i kanistra.
+gumowa_rekawiczka | Rękawiczka warsztatowa | beka | umbrella | #0284c7 | #38bdf8 | Nadmuchana niebieska rękawiczka nitrylowa osadzona jak tropikalna parasolka.
+
+[DRINKI]
+# === ROSYJSKIE I WSCHODNIE MIESZANKI (18) ===
+Jorsz (Yorsh) | Rosja | 1 | pint | budowany | none | mixed | piwo_jasne:350, wodka:60 | - | klasyk, mocny, prosty | Legendarna rosyjska mieszanka „Jorsz” — wódka wlana prosto do kufla jasnego piwa, znana z błyskawicznego efektu.
+Siewiernoje Sijanije (Zorza Polarna) | Rosja | 1 | flute | budowany | none | mixed | wodka:50, sowieckoje:120 | korek_szampan | klasyk, mocny, elegancki | Kultowy studencki koktajl z Rosji: schłodzona wódka dopełniona półsłodkim szampanem Sowieckoje Igristoje.
+Biały Niedźwiedź | Rosja | 1 | highball | budowany | cubes | mixed | wodka:60, sowieckoje:100, sprite:50 | lemon_wheel | mocny, slodki, imprezowy | Łagodniejsza, bardziej musująca wersja Zorzy Polarnej podawana na kostkach lodu.
+Czarny Niedźwiedź | Rosja | 1 | pint | budowany | none | mixed | piwo_ciemne:250, wodka:50, cola:60 | - | mocny, gorzki, prosty | Ciężka, ciemna wariacja na bazie ciemnego piwa, wódki i odrobiny coli.
+Sbitień z Prądem | Rosja | 2 | punch_cup | na_cieplo | none | hot | samogon:45, woda:140, syrop_miod:25, syrop_cynamon:15, sok_cytryna:15 | cinnamon, star_anise | rozgrzewajacy, korzenny, klasyk | Staroruski gorący napój miodowo-korzenny wzmocniony porcją domowego samogonu.
+Kaukaski Granat | Gruzja | 2 | rocks | shaker | big_cube | mixed | koniak_gruzinski:50, sok_granat:60, sok_cytryna:15, syrop_miod:10 | pomegranate_seeds | owocowy, wytrawny, mocny | Aksamitny gruziński koniak z cierpkim sokiem z granatu i kroplą miodu.
+Czacza Tonic | Gruzja | 1 | highball | budowany | cubes | mixed | chacha:50, tonik:140, sok_limonka:15 | lime_wheel, mint | mocny, orzezwiajacy, wytrawny | Kaukaska mocna czacza złagodzona zimnym tonikiem i świeżą limonką.
+Ryski Czarny Porzeczkowiec | Łotwa | 1 | punch_cup | na_cieplo | none | hot | balsam_ryski:45, sok_porzeczka:150, syrop_miod:10 | berries, cinnamon | klasyk, korzenny, rozgrzewajacy | Kultowy zimowy napój z Rygi — gorący sok z czarnej porzeczki z Czarnym Balsamem.
+Ryski Balsam z Colą | Łotwa | 1 | highball | budowany | cubes | mixed | balsam_ryski:45, cola:150, sok_cytryna:10 | lemon_wheel | gorzki, ziolowy, prosty | Najpopularniejszy sposób picia łotewskiego balsamu na zimno z colą i cytryną.
+Syberyjski Mróz | Rosja | 2 | martini | shaker | none | mixed | wodka:50, creme_de_menthe:20, sok_cytryna:15, sok_brzozowy:35 | mint, cukier_puder_rim | orzezwiajacy, mocny, ziolowy | Lodowaty, krystaliczny koktajl łączący wódkę, miętę i delikatny sok z brzozy.
+Rokitnikowy Sour | Rosja | 3 | rocks | shaker | big_cube | mixed | wodka:50, sok_rokitnik:35, syrop_miod:20, bialko:15 | foam_white, dehydrated_orange | kwasny, owocowy, sour | Nowoczesny barowy klasyk z Moskwy i Petersburga — kwaśny rokitnik z miodem i pianką.
+Brzozowy Samogon | Białoruś | 1 | highball | budowany | cubes | mixed | samogon:50, sok_brzozowy:150, sok_cytryna:10 | lemon_wheel, mint | prosty, lekki, orzezwiajacy | Naturalny, słodkawy sok z brzozy łagodzi ostrość pięćdziesięciopięcioprocentowego samogonu.
+Kwas ze Śliwowicą | Ukraina | 1 | beer_stein | budowany | cubes | mixed | slivovitz:45, kwas_chlebowy:180, sok_cytryna:15 | lemon_wheel | korzenny, orzezwiajacy, mocny | Połączenie słodowego kwasu chlebowego z owocową śliwowicą na lodzie.
+Czerwony Barszczyk z Prądem | Ukraina / Polska | 2 | punch_cup | na_cieplo | none | hot | barszcz_czerwony:160, wodka_pieprz:45, tabasco:3 | lisc_laurowy, pepper_rim | pikantny, rozgrzewajacy, wytrawny | Pikantny, gorący barszcz z pieprzówką i liściem laurowym na mroźne wieczory.
+Bałtycka Herbata | Rosja | 1 | teacup | na_cieplo | none | hot | herbata_czarna:130, wodka:50, syrop_malina:20 | lemon_wheel | mocny, rozgrzewajacy, slodki | Mocna gorąca herbata z domowym syropem malinowym i wódką podawana w filiżance.
+Wschodni Poranek | Rosja | 1 | rocks | budowany | cubes | mixed | wodka:40, woda_z_kapusty:120, sol:2, tabasco:3 | ogorek_malosolny, pepper_rim | pikantny, kwasny, wytrawny | Klin klinem w stylu wschodnim — wódka z kwaśnym sokiem z kiszonej kapusty i pieprzem.
+Nikolaszka (Koniakowa) | Rosja / Polska | 1 | snifter | budowany | none | mixed | koniak_gruzinski:60 | cytryna_w_cukrze | klasyk, mocny, prosty | Klasyczny sposób podania koniaku z plasterkiem cytryny obsypanym cukrem i mieloną kawą.
+Krymski Spritz | Europa Wschodnia | 1 | wine_glass | budowany | cubes | mixed | sowieckoje:110, sok_granat:50, woda_gaz:30 | pomegranate_seeds, mint | owocowy, slodki, lekki | Rubinowy szprycer na bazie Sowieckoje Igristoje i cierpkiego granatu.
+
+# === PRL I STARE POLSKIE KLASYKI (16) ===
+U-Boot (Klasyk PRL) | Polska | 1 | beer_stein | budowany | none | mixed | tyskie:330, wodka:40 | - | klasyk, prosty, mocny, prl | Absolutna legenda polskich barów: kieliszek czystej wódki zatopiony na dnie pełnego kufla jasnego piwa.
+Piwo z Sokiem przez Słomkę | Polska | 1 | pint | budowany | none | gradient | syrop_malina:35, tyskie:350 | straw | klasyk, prl, slodki, prosty | Symbol polskich ogródków piwnych lat 80. i 90. — gęsty malinowy syrop na dnie i złoty lager u góry.
+Grzane Piwo z Miodem | Polska | 2 | beer_stein | na_cieplo | none | hot | tyskie:300, syrop_miod:25, syrop_cynamon:15, sok_pom:20 | orange_slice, cinnamon, star_anise | klasyk, prl, korzenny, rozgrzewajacy | Tradycyjny polski grzaniec piwny z miodem, goździkami i pomarańczą bez zagotowania.
+Winiak z Colą (Pewex) | Polska | 1 | highball | budowany | cubes | mixed | winiak:50, cola:150, sok_cytryna:10 | lemon_wheel | klasyk, prl, slodki, prosty | Luksusowy zestaw rodem z Pewexu — Winiak Klubowy z colą i plastrem cytryny.
+Winiak z Oranżadą | Polska | 1 | musztardowka | budowany | none | mixed | winiak:50, oranzada_czerwona:140 | paluszki_slone | prl, slodki, prosty | Domówka z lat 80. w musztardówce: winiak, czerwona oranżada i słone paluszki.
+Starka Old Fashioned | Polska | 2 | rocks | mieszany | big_cube | mixed | starka:60, syrop_sosnowy:12, angostura:3 | orange_twist | klasyk, mocny, korzenny | Szlachetna polska Starka z żywicznym syropem z pędów sosny na dużej bryle lodu.
+Jarzębiak Tonic | Polska | 1 | highball | budowany | cubes | mixed | jarzebiak:50, tonik:140, sok_cytryna:10 | lemon_wheel, rosemary | klasyk, gorzki, orzezwiajacy | Wytrawny polski Jarzębiak idealnie komponujący się z chininową goryczką toniku.
+Kawa po Turecku z Winiakiem | Polska | 1 | teacup | na_cieplo | none | hot | kawa_czarna:140, winiak:40, cukier:10 | cytryna_w_cukrze | prl, kawowy, rozgrzewajacy | Klasyk kawiarni z epoki PRL — mocna gorąca kawa z solidnym chlustem winiaku.
+Herbata po Góralsku (PRL) | Polska | 1 | teacup | na_cieplo | none | hot | herbata_z_cytryna:150, spirytus:25, syrop_malina:20 | lemon_wheel | prl, mocny, rozgrzewajacy | Schroniskowy rozgrzewacz, po którym od razu wraca czucie w palcach na stoku.
+Mleko z Wódką i Miodem | Polska | 1 | musztardowka | na_cieplo | none | hot | mleko:150, wodka:40, syrop_miod:20 | cinnamon | prl, kremowy, rozgrzewajacy | Domowy patent z dawnych lat na zimowe wieczory, podawany na ciepło w musztardówce.
+Kompot Wiśniowy z Czystą | Polska | 1 | mason_jar | budowany | cubes | mixed | wodka:50, kompot_wisniowy:170 | cherry, mint | prl, owocowy, slodki, prosty | Babciowy kompot ze słoika zamieniony jednym ruchem w idealny letni koktajl.
+Wigilijny Susz z Rumem | Polska | 2 | punch_cup | na_cieplo | none | hot | kompot_susz:160, rum_ciemny:45, syrop_miod:10 | orange_slice, cinnamon, star_anise | korzenny, dymny, rozgrzewajacy | Wędzony kompot z suszu wzbogacony ciemnym rumem i miodem — zaskakująco wykwintny.
+Aroniówka Spritz | Polska | 1 | wine_glass | budowany | cubes | mixed | wodka:40, syrop_czarny_bez_prl:25, prosecco:90, woda_gaz:30 | berries, lemon_wheel | owocowy, lekki, orzezwiajacy | Ciemnofioletowy polski Spritz na domowym syropie z aronii.
+Zielony Kiwik z Czystą | Polska | 1 | highball | budowany | cubes | mixed | wodka:50, oran_zielona:150, sok_limonka:10 | lime_wheel | prl, slodki, prosty | Słodka zielona oranżada ze sklepiku osiedlowego z lodowatą wódką i limonką.
+Jabłko-Mięta z Wódką | Polska | 1 | highball | budowany | cubes | mixed | wodka:50, napoj_jablko_mieta:160 | mint, apple_slice | prosty, orzezwiajacy, owocowy | Polski klasyk akademików — napój jabłko-mięta maskuje smak alkoholu niemal w stu procentach.
+Krówka ze Słoiczka | Polska | 1 | rocks | budowany | cubes | mixed | likier_krowka:60, mleko_czekoladowe:110 | marshmallow, caramel_swirl | slodki, kremowy, deserowy | Czekoladowo-karmelowy deser w szklance z piankami marshmallow na wierzchu.
+
+# === NIESTANDARDOWE ZE ŚWIATA, KULTURY PIWNE I MARKI (24) ===
+Lonkero (Fiński Long Drink) | Finlandia | 1 | highball | budowany | cubes | mixed | lonkero:200, gin:20, sok_grejpfrut:30 | grapefruit_slice | klasyk, orzezwiajacy, gorzki | Legendarny fiński drink stworzony na igrzyska w Helsinkach w 1952 roku — rześki i lekko gorzki.
+Chicago Handshake (Malört) | USA | 1 | pint | budowany | none | mixed | piwo_jasne:350, malort:35 | - | klasyk, gorzki, ziolowy | Słynny rytuał barów Chicago: jasny lager w parze z brutalnie gorzkim piołunowym Malörtem.
+Jagertee (Tyrolski) | Austria | 2 | punch_cup | na_cieplo | none | hot | herbata_czarna:130, stroh_80:35, wino_czerwone:40, syrop_cynamon:15 | orange_slice, cinnamon | klasyk, mocny, korzenny, rozgrzewajacy | Kultowy alpejski napój narciarzy z ekstremalnie mocnym austriackim rumem Stroh 80.
+Arak „Mleko Lwa” | Liban | 1 | highball | budowany | cubes | mixed | arak:50, woda:100 | mint, lemon_wheel | klasyk, anyzowy, orzezwiajacy | Po wlaniu zimnej wody przezroczysty Arak natychmiast zmienia się w mlecznobiały napój.
+Brennivín Nordic Sour | Islandia | 3 | rocks | shaker | big_cube | mixed | brennivin:50, sok_cytryna:25, syrop_sosnowy:15, bialko:15 | foam_white, thyme_sprig | kwasny, ziolowy, sour | Islandzka „Czarna Śmierć” w eleganckiej leśnej wersji z syropem z pędów sosny.
+Unicum Plum Spritz | Węgry | 1 | copa | budowany | cubes | mixed | unicum:45, prosecco:90, sok_wisnia:40, woda_gaz:30 | orange_slice | gorzki, ziolowy, orzezwiajacy | Węgierskie gorzkie Unicum przełamane wiśnią i bąbelkami Prosecco.
+Baijiu Lychee Highball | Chiny | 2 | collins | budowany | cubes | mixed | baijiu:45, sok_liczi:70, tonik:90, sok_limonka:15 | lychee_skewer, mint | owocowy, orzezwiajacy, egzotyczny | Zaskakująco gładkie podejście do chińskiego Baijiu z kwiatowym liczi i tonikiem.
+Baijiu Pineapple Sour | Chiny | 3 | coupe | shaker | none | mixed | baijiu:45, sok_ananas:50, sok_limonka:20, syrop_imbir:15 | pineapple_wedge | owocowy, pikantny, kwasny | Aromatyczne tropikalne nuty Baijiu podbite ananasem i ostrym syropem imbirowym.
+Somersby Hugo | Dania / Polska | 1 | wine_glass | budowany | cubes | mixed | somersby_jablko:180, syrop_bez:20, sok_limonka:15 | mint_leaves, apple_slice | prosty, slodki, owocowy, lekki | Błyskawiczny letni koktajl na jabłkowym Somersby z czarnym bzem i świeżą miętą.
+Somersby Jeżynowy Gin | Polska | 1 | copa | budowany | cubes | mixed | somersby_jezyna:180, gin_rozowy:35, sok_cytryna:15 | berries, mint | owocowy, slodki, orzezwiajacy | Głęboko fioletowy drink na bazie jeżynowego Somersby i różowego ginu.
+Somersby Arbuzowy Spritz | Polska | 1 | copa | budowany | cubes | mixed | somersby_arbuz:180, aperol:35, sok_limonka:15 | watermelon, mint | owocowy, orzezwiajacy, letni | Słodki arbuzowy Somersby skontrastowany lekką goryczką Aperolu.
+Desperados Margarita (Beergarita) | Meksyk / Polska | 2 | margarita | budowany | cubes | mixed | tequila_srebrna:35, triple_sec:15, sok_limonka:25, desperados:160 | salt_rim, lime_wedge | cytrusowy, imprezowy, orzezwiajacy | Klasyczna Beergarita zbudowana na bazie piwa Desperados z solonym rantem.
+Captain Jack Cuba | Karaiby / Polska | 1 | pint | budowany | cubes | mixed | captain_jack:220, rum_spiced:30, cola:70, sok_limonka:15 | lime_wedge | slodki, korzenny, imprezowy | Podwójnie rumowy miks łączący Captain Jacka z rumem Spiced i colą.
+Hero Tropical Punch | Polska | 1 | plastik_kubek | budowany | cubes | mixed | hero_zabka:200, malibu:35, sok_ananas:80 | pineapple_wedge, straw | owocowy, slodki, imprezowy | Szybki imprezowy hit z zakupów w Żabce: puszka Hero, Malibu i sok ananasowy.
+Hardmade Peach Spritz | Polska | 1 | wine_glass | budowany | cubes | mixed | hardmade_brzoskwinia:180, prosecco:60, sok_cytryna:10 | mint, orange_slice | owocowy, slodki, lekki | Owocowo-brzoskwiniowy Spritz idealny na letnie wieczory na balkonie.
+Garage Vodka Lemon | Polska | 1 | highball | budowany | cubes | mixed | garage_cytryna:180, wodka_cytr:40 | lemon_wheel, mint | cytrusowy, kwasny, prosty | Podwójnie cytrynowe uderzenie z mętnego Garage Hard Lemon i wódki cytrynowej.
+Heineken Michelada | Holandia / Meksyk | 1 | pilsner | budowany | cubes | mixed | heineken:260, sok_limonka:25, worcestershire:6, tabasco:4 | salt_rim, lime_wedge | wytrawny, pikantny, orzezwiajacy | Lekka, chrupiąca Michelada na dobrze schłodzonym Heinekenie w szklance Pilsner.
+Perła z Limoną i Tequilą | Polska | 1 | pilsner | budowany | none | mixed | perla_export:280, tequila_srebrna:30, sok_limonka:20 | lime_wedge, salt_rim | prosty, orzezwiajacy, cytrusowy | Lubelski klasyk w meksykańskim stylu z limonką i szczyptą soli na rancie.
+Snakebite | Wielka Brytania | 1 | pint | warstwowy | none | layered | cydr:200, heineken:200, syrop_porzeczka:20 | - | klasyk, owocowy, warstwowy | Kultowy brytyjski pubowy miks: pół na pół cydr i lager z rubinowym chlustem czarnej porzeczki.
+Black & Tan | Irlandia | 2 | pint | warstwowy | none | layered | tyskie:200, guinness:200 | - | klasyk, warstwowy, kawowy | Efektowny dwuwarstwowy kufel: złoty lager na dole i ciemny kremowy Guinness na wierzchu.
+Irish Car Bomb | Irlandia / USA | 1 | pint | budowany | none | mixed | guinness:240, baileys:25, whisky_irlandzka:25 | - | klasyk, kawowy, kremowy, mocny | Legendarna bomba pubowa: kieliszek Baileys z irlandzką whisky wrzucony do pół kufla Guinnessa.
+Warka Radler Gin | Polska | 1 | weizen_glass | budowany | cubes | mixed | warka_radler:280, gin:40, sok_limonka:15 | cucumber, lemon_wheel | orzezwiajacy, lekki, cytrusowy | Niskoprocentowy Radler wzmocniony ginem i świeżym ogórkiem.
+Karmi Espresso 0% | Polska | 1 | goblet | budowany | cubes | float | karmi:220, syrop_karmel:15, kawa_espresso:40 | foam_coffee, coffee_beans | 0%, kawowy, slodki | Bezalkoholowe ciemne Karmi połączone ze świeżym espresso i karmelową nutą. | abv=0
+Krupnik Karmelowy Milkshake | Polska | 2 | highball | shaker | cubes | mixed | krupnik_slony_karmel:50, mleko_czekoladowe:110, smietanka:30 | caramel_swirl, whipped_cream | kremowy, slodki, deserowy | Słodko-słony karmelowy shake alkoholowy wstrząśnięty z lodem.
+
+# === ROZBUDOWA STARSZYCH ŚMIESZNYCH NACZYŃ (36 — SENSOWNE + BEKOWE) ===
+# --- WIADRO 5 L (+6) ---
+Wiadro Mojito na 10 Osób | Kuba / Polska | 1 | wiadro | budowany | crushed | mixed | rum_bialy:750, sok_limonka:350, syrop_cukr:250, woda_gaz:2200 | mint, lime_wedge, bamboo_straw | imprezowy, orzezwiajacy, klasyk | Sensowna, gigantyczna partia prawdziwego Mojito na całą ekipę — lód kruszony sypie się workami.
+Wiadro Sangrii Hiszpańskiej | Hiszpania | 1 | wiadro | budowany | cubes | mixed | wino_czerwone:2250, brandy:350, triple_sec:200, sok_pom:800, sprite:700 | orange_slice, apple_slice, berries, cinnamon | imprezowy, owocowy, klasyk | Pełne pięciolitrowe wiadro klasycznej hiszpańskiej Sangrii z górą krojonych owoców.
+Wiadro Aperol Spritz | Włochy | 1 | wiadro | budowany | cubes | mixed | prosecco:2250, aperol:1500, woda_gaz:650 | orange_slice, umbrella | imprezowy, gorzki, orzezwiajacy | Złota proporcja 3:2:1 przeniesiona w skalę budowlaną — wystarczy na całe popołudnie przy grillu.
+Wiadro Long Island | USA | 2 | wiadro | budowany | cubes | mixed | wodka:300, gin:300, rum_bialy:300, tequila_srebrna:300, triple_sec:300, sok_cytryna:450, syrop_cukr:250, cola:1800 | lemon_wheel, straw | mocny, imprezowy, klasyk | Najgroźniejsze wiadro na tej stronie — pięć alkoholi bazowych i niemal dwa litry coli.
+Wiadro Piña Colada | Portoryko | 2 | wiadro | mieszany | cubes | mixed | rum_bialy:900, krem_kokos:900, sok_ananas:2400 | pineapple_wedge, umbrella, kaczuszka | tropikalny, kremowy, imprezowy | Pięć litrów tropikalnego kremu kokosowo-ananasowego z gumową kaczuszką na fali.
+Wiadro Żabkowe (Miks) | Polska | 1 | wiadro | budowany | cubes | mixed | somersby_jablko:1000, desperados:1000, hero_zabka:1000, wodka:500, napoj_jablko_mieta:800 | zelki_misie, chipsy_solone, gumowa_rekawiczka | beka, imprezowy, owocowy | Co było pod ręką w Żabce o 22:55 wrzucone do jednego wiadra budowlanego.
+
+# --- KONEWKA DZIAŁKOWA 2.5 L (+6) ---
+Konewka Letniego Mojito | Kuba / Polska | 1 | konewka | budowany | cubes | mixed | rum_bialy:400, sok_limonka:180, syrop_cukr:120, woda_gaz:1200 | mint, lime_wheel | imprezowy, orzezwiajacy | Idealna konewka na ogródek — przez sitko nie przelecą listki mięty przy nalewaniu do szklanek.
+Konewka Szarlotki | Polska | 1 | konewka | budowany | cubes | mixed | zubrowka:500, sok_jablko:1500, sok_cytryna:80 | apple_slice, cinnamon | imprezowy, owocowy, slodki | Dwa litry chłodnej Szarlotki gotowej do podlewania gości na działce.
+Konewka Hugo Spritz | Austria | 1 | konewka | budowany | cubes | mixed | prosecco:1400, syrop_bez:260, woda_gaz:400, sok_limonka:60 | mint_leaves, lime_wheel | imprezowy, kwiatowy, lekki | Aromatyczny Hugo w konewce z kwiatami czarnego bzu i miętą.
+Konewka Ponczu Tropikalnego | Karaiby | 2 | konewka | mieszany | cubes | mixed | rum_zloty:400, malibu:250, sok_ananas:750, sok_pom:600, grenadyna:120 | orange_slice, umbrella | tropikalny, owocowy, imprezowy | Egzotyczny poncz działkowy wylewany prosto z zielonej konewki.
+Konewka Piwnego Radlera | Polska | 1 | konewka | budowany | cubes | mixed | harnas:1200, lemoniada:800, syrop_malina:150 | lemon_wheel | imprezowy, lekki, prosty | Budżetowy, ale świetnie chłodzący działkowy Radler w wersji hurtowej.
+Konewka Działkowca 0% | Polska | 1 | konewka | budowany | cubes | mixed | lemoniada:1000, napoj_jablko_mieta:900, syrop_malina:150 | mint, cucumber, lemon_wheel | 0%, imprezowy, orzezwiajacy | Dwa litry domowej lemoniady dla kierowców i wszystkich trzeźwych przy grillu. | abv=0
+
+# --- SŁOIK PO OGÓRKACH 900 ML (+6) ---
+Słoik Krwawej Mary (Mega) | Polska | 2 | sloik_ogorki | mieszany | cubes | mixed | wodka_pieprz:120, sok_pomidor:420, woda_po_ogorkach:80, sok_cytryna:30, worcestershire:15, tabasco:8 | ogorek_kiszony, celery, kabanos, salt_rim | pikantny, wytrawny, imprezowy | Prawie litr konkretnej Krwawej Mary w naturalnym środowisku — słoiku po ogórkach.
+Słoik Cuba Libre (Szybki) | Kuba | 1 | sloik_ogorki | budowany | cubes | mixed | rum_ciemny:140, cola:520, sok_limonka:40 | lime_wedge, straw | prosty, klasyk, imprezowy | Zakręcasz wieczko, potrząsasz raz i masz porządne Cuba Libre na dwie godziny.
+Słoik Lemoniady z Ginem | Wielka Brytania | 1 | sloik_ogorki | budowany | cubes | mixed | gin:130, lemoniada:480, sok_ogorek:80 | cucumber, mint, lemon_wheel | orzezwiajacy, cytrusowy | Ogórkowo-cytrynowy słoik na upalny dzień — lekki i niezwykle rześki.
+Słoik Malibu Sunrise | Karaiby | 1 | sloik_ogorki | budowany | cubes | gradient | malibu:140, sok_pom:520, grenadyna:45 | orange_slice, cherry, straw | slodki, owocowy | Gigantyczny zachód słońca w litrowym słoiku po kiszonych.
+Słoik Harnaś-Czysta (Biwak) | Polska | 1 | sloik_ogorki | budowany | none | mixed | harnas:500, wodka:100, syrop_malina:50 | ogorek_malosolny | beka, mocny, imprezowy | Biwakowa wersja Jorsza w słoiku ze słodką maliną i małosolnym na zagrychę.
+Słoik Roztwór Działkowy | Polska | 1 | sloik_ogorki | budowany | cubes | mixed | samogon:150, woda_z_kapusty:300, woda_po_ogorkach:250, tabasco:6 | ogorek_kiszony, cebula_plaster, vegeta_rim | beka, absurd, pikantny | Ekstremalnie słony, kwaśny i mocny słoik z cebulą i rantem z Vegety.
+
+# --- MUSZTARDÓWKA PRL 200 ML (+6) ---
+Musztardówka Wiśniowa | Polska | 1 | musztardowka | budowany | none | mixed | wisniowka:60, kompot_wisniowy:110 | cherry | prl, owocowy, slodki | Klasyczne wiejskie przyjęcie — wiśniówka rozcieńczona domowym kompotem.
+Musztardówka Żubrówka | Polska | 1 | musztardowka | budowany | cubes | mixed | zubrowka:50, sok_jablko:120 | apple_slice | prl, prosty, klasyk | Szarlotka w najbardziej autentycznym polskim szkle z możliwych.
+Musztardówka Śledzikowa | Polska | 1 | musztardowka | budowany | none | mixed | wodka:60, woda_po_ogorkach:90 | sledzik, cebula_plaster | beka, prl, wytrawny | Zimna wódka z wodą po ogórkach, śledzikiem na wykałaczce i plastrem cebuli.
+Musztardówka Cytrynówka | Polska | 1 | musztardowka | budowany | cubes | mixed | cytrynowka:60, woda_mineralna_mocna:100 | lemon_wheel | prl, orzezwiajacy, cytrusowy | Prosta, lodowata cytrynówka z mocno gazowaną wodą mineralną.
+Musztardówka Samogon i Kwas | Polska | 1 | musztardowka | budowany | none | mixed | samogon:50, kwas_chlebowy:120 | paluszki_slone | prl, mocny, korzenny | Domowy samogon popity słodowym kwasem chlebowym w starej musztardówce.
+Musztardówka Kompot 0% | Polska | 1 | musztardowka | budowany | cubes | mixed | kompot_wisniowy:140, woda_mineralna_mocna:40 | cherry | 0%, prl, prosty | Wspomnienie obiadów u babci w oryginalnej szklance po musztardzie. | abv=0
+
+# --- CZERWONY KUBEK IMPREZOWY 400 ML (+6) ---
+Kubek Domówkowy (Wódka-Cola) | Polska | 1 | plastik_kubek | budowany | cubes | mixed | wodka:60, cola:220, sok_cytryna:15 | lemon_wheel | prosty, imprezowy, klasyk | Klasyk każdej osiemnastki i studenckiej imprezy w czerwonym kubku.
+Kubek Sex on the Beach | USA | 1 | plastik_kubek | budowany | cubes | gradient | wodka:50, peach_schnapps:25, sok_pom:120, sok_zurawina:90 | orange_slice, straw | owocowy, slodki, imprezowy | Imprezowa wersja klasyka w dużym kubku na kostkach lodu.
+Kubek Desperados Lime | Polska | 1 | plastik_kubek | budowany | cubes | mixed | desperados:260, tequila_srebrna:30, sok_limonka:20 | lime_wedge | imprezowy, orzezwiajacy | Szybkie podkręcenie Desperadosa dodatkowym shotem tequili i limonki.
+Kubek Beer Pong (Żubr) | Polska | 1 | plastik_kubek | budowany | none | mixed | zubr_piwo:320 | chipsy_solone | imprezowy, prosty | Klasyczny kubek ustawiony w trójkącie na stole do Beer Ponga.
+Kubek Rum-Dew | USA | 1 | plastik_kubek | budowany | cubes | mixed | rum_bialy:60, citrus_dew:220, blue_curacao:20 | lime_wheel, straw | slodki, imprezowy, efektowny | Neonowo-turkusowy słodki miks świecący niemal jak radioaktywny napój.
+Kubek Jäger-Energy | Niemcy | 1 | plastik_kubek | budowany | cubes | mixed | jagermeister:60, energetyk:220 | orange_slice | ziolowy, pobudzajacy, imprezowy | Duża imprezowa Jägerbomba gotowa do tańca do rana.
+
+# --- OBCIĘTA BUTELKA PET 600 ML (+6) ---
+PET-Mojito Festiwalowe | Polska | 1 | butelka_pet | budowany | cubes | mixed | rum_bialy:100, sprite:340, sok_limonka:40 | mint, lime_wedge | imprezowy, prosty, orzezwiajacy | Brak szklanek pod namiotem to żaden problem — obcinasz butelkę i masz pół litra Mojito.
+PET-Szarlotka Pod Namiot | Polska | 1 | butelka_pet | budowany | none | mixed | zubrowka:120, sok_jablko:380 | apple_slice | prosty, owocowy, imprezowy | Półlitrowa Szarlotka stworzona na biwak i ognisko.
+PET-Tyskie z Maliną | Polska | 1 | butelka_pet | budowany | none | gradient | syrop_malina:45, tyskie:460 | - | prosty, slodki, imprezowy | Kiedy w sklepie skończyły się kufle, ratuje dół od dwulitrowej butelki.
+PET-Kalimotxo | Hiszpania | 1 | butelka_pet | budowany | cubes | mixed | wino_czerwone:240, cola:240 | lemon_wheel | prosty, imprezowy | Dokładnie tak w Hiszpanii pije się Kalimotxo na plenerowych spotkaniach (botellón).
+PET-Woda z Borygo (Żart) | Polska | 1 | butelka_pet | budowany | none | mixed | denaturat:120, plyn_borygo:250, woda_z_kranu:120 | zapalka, kiep | beka, absurd, mocny | Czysta abstrakcja z najciemniejszego kąta garażu (wyłącznie wirtualny żart).
+PET-Oranżada 0% | Polska | 1 | butelka_pet | budowany | cubes | mixed | oranzada_czerwona:250, oran_zielona:250 | zelki_misie | 0%, beka, slodki | Dwukolorowy cukrowy miks oranżad z żelkami na biwak bez alkoholu. | abv=0
+
+# === NOWE NACZYNIA BEKOWE (26 — KANISTER, KUBIK, BASEN, WYDECH, KASK, KALOSZ, TERMOS, SŁOIK PO MUSZTARDZIE) ===
+# --- KANISTER PO BENZYNIE 5 L (4) ---
+Kanister PB95 (Garażowy) | Polska | 1 | kanister | budowany | none | mixed | benzyna_95:1800, plyn_spryskiwacze:1600, rozpuszczalnik_nitro:600 | klucz_10, rdza_rim | beka, absurd, mocny | Pełny bak dla ciężkiego sprzętu w symulatorze — klucz 10 mm do mieszania w zestawie.
+Kanister 1.9 TDI (Diesel) | Polska | 1 | kanister | warstwowy | none | layered | olej_silnikowy:1000, diesel_on:2000, plyn_borygo:1200 | sruba_m12, smar_rim | beka, absurd, warstwowy | Warstwowy hołd dla niezniszczalnego diesla: olej na dnie, ropa w środku i różowe Borygo.
+Kanister Imprezowy (Sensowny) | Polska | 1 | kanister | budowany | cubes | mixed | wodka:700, somersby_jablko:1500, sok_pom:1200, sprite:800 | orange_slice, lemon_wheel | beka, imprezowy, owocowy | Jak kanister jest fabrycznie nowy i czysty — wchodzi pięć litrów świetnego ponczu na zlot aut.
+Kanister Turbo Energy | Polska | 1 | kanister | budowany | cubes | mixed | jagermeister:700, energetyk_bialy:2000, energetyk:1500 | gumowa_rekawiczka, rdza_rim | beka, imprezowy, pobudzajacy | Pięć litrów paliwa rakietowego dla nocnej zmiany w garażu.
+
+# --- KUBIK IBC 1000 L (4) ---
+Kubik Weselny (Szarlotka 1000 L) | Polska | 1 | kubik | budowany | cubes | mixed | zubrowka:200000, sok_jablko:600000, sok_cytryna:50000 | apple_slice, cinnamon | beka, imprezowy, owocowy | Dwieście litrów Żubrówki i sześćset litrów soku jabłkowego — wystarczy na poprawiny dla całej gminy.
+Kubik Mojito (Festiwal 1000 L) | Kuba / Polska | 2 | kubik | budowany | crushed | mixed | rum_bialy:200000, sok_limonka:100000, syrop_cukr:70000, woda_gaz:480000 | mint, lime_wheel | beka, imprezowy, orzezwiajacy | Paletopojemnik pełen świeżego Mojito rozlewany bezpośrednio z dolnego zaworu.
+Kubik Warsztatowy (Borygo-Sprysk) | Polska | 1 | kubik | warstwowy | none | layered | denaturat:250000, plyn_spryskiwacze:350000, plyn_borygo:250000 | klucz_10, gumowa_rekawiczka | beka, absurd, warstwowy | Tysiąc litrów czystej kolorowej chemii motoryzacyjnej w stalowej klatce IBC.
+Kubik Piwa z Maliną | Polska | 1 | kubik | budowany | none | gradient | syrop_malina:80000, tyskie:800000 | kaczuszka | beka, imprezowy, slodki | Osiemset litrów Tyskiego na osiemdziesięciu litrach maliny dla całego osiedla.
+
+# --- BASEN OGRODOWY 5000 L (4) ---
+Basen Aperolowy (5000 L) | Włochy / Polska | 1 | basen | budowany | cubes | mixed | prosecco:2100000, aperol:1400000, woda_gaz:700000 | kaczuszka, kolo_ratunkowe, orange_slice | beka, imprezowy, orzezwiajacy | Wskakujesz na dmuchanym kółku w cztery tysiące litrów Aperol Spritza i płyniesz.
+Basen Błękitnej Laguny | Karaiby / Polska | 1 | basen | budowany | cubes | mixed | wodka:900000, blue_curacao:500000, lemoniada:2800000 | kaczuszka, kolo_ratunkowe, umbrella | beka, imprezowy, slodki | Nikt nie zauważy, że woda w basenie to tak naprawdę gigantyczna Blue Lagoon.
+Basen Chlorowany (Z Prądem) | Polska | 1 | basen | budowany | none | mixed | woda_basenowa:3200000, spirytus:500000, piana_aktywna:400000 | kaczuszka, kolo_ratunkowe, gumowa_rekawiczka | beka, absurd, mocny | Piana party z myjni bezdotykowej w pięciotysięcznolitrowym basenie rozporowym.
+Basen Lemoniady 0% (Upał) | Polska | 1 | basen | budowany | cubes | mixed | lemoniada:2500000, woda_gaz:1200000, syrop_arbuz:400000 | kaczuszka, kolo_ratunkowe, watermelon | 0%, beka, imprezowy, orzezwiajacy | Bezalkoholowe morze arbuzowej lemoniady na czterdzieści stopni w cieniu. | abv=0
+
+# --- ZASPAWANY WYDECH AUTA 650 ML (4) ---
+Wydech z Katem (Dymny) | Polska | 2 | wydech | mieszany | big_cube | mixed | whisky_torfowa:80, mezcal:60, cola:320, syrop_klonowy:30 | rdza_rim, cygaro, klucz_10 | beka, dymny, mocny | Podwójnie dymna torfowa whisky z mezcalem w zaspawanej rurze wydechowej — spełnia normę Euro 0.
+Wydech Diesla (Czarna Chmura) | Polska | 1 | wydech | warstwowy | none | layered | olej_silnikowy:100, diesel_on:180, piana_aktywna:180 | smar_rim, sruba_m12, kiep | beka, absurd, warstwowy | Czarny dym spod zderzaka przeniesiony bezpośrednio do wirtualnego koktajlu.
+Wydech Heineken-Tequila | Polska | 1 | wydech | budowany | cubes | mixed | heineken:330, tequila_zlota:60, sok_limonka:30 | rdza_rim, lime_wedge | beka, orzezwiajacy, imprezowy | Sensowny, lodowaty miks piwny podany w zupełnie bezsensownym naczyniu z warsztatu.
+Wydech Nitro-Energy | Polska | 1 | wydech | budowany | cubes | mixed | rozpuszczalnik_nitro:80, energetyk_bialy:350, citrus_dew:100 | klucz_10, rdza_rim | beka, absurd, mocny | Podtlenek azotu w rurze wydechowej — po jednym łyku w symulatorze odcina zapłon.
+
+# --- KASK BUDOWLANY 2200 ML (3) ---
+Kask Majstra (BHP) | Polska | 1 | kask_budowlany | budowany | cubes | mixed | harnas:1000, tyskie:500, wodka:150, sok_cytryna:50 | parowka, klucz_10 | beka, imprezowy, mocny | Po godzinach na budowie kask służy jako dwulitrowy kufel zbiorowy dla brygady.
+Kask Ponczu Tropikalnego | Polska | 1 | kask_budowlany | budowany | cubes | mixed | rum_zloty:250, sok_ananas:800, sok_pom:700, grenadyna:100 | umbrella, pineapple_wedge | beka, owocowy, imprezowy | Gdy majster ma urlop na Karaibach, ale nie rozstaje się ze swoim żółtym kaskiem.
+Kask Piany Aktywnej | Polska | 1 | kask_budowlany | budowany | none | mixed | plyn_spryskiwacze:900, piana_aktywna:600, energetyk_bialy:400 | gumowa_rekawiczka, sruba_m12 | beka, absurd | Niebiesko-różowy absurd budowlany pod gęstą czapą piany z myjni.
+
+# --- GUMOWY KALOSZ 1500 ML (3) ---
+Kalosz Sołtysa | Polska | 1 | kalosz | budowany | none | mixed | zubr_piwo:1000, bimber_dziadka:120, syrop_malina:80 | ogorek_kiszony, paluszki_slone | beka, absurd, mocny | Tradycyjna kara za przegrany zakład przy ognisku — cały litr Żubra z prądem w kaloszu.
+Kalosz z Szampanem | Polska | 1 | kalosz | budowany | none | mixed | sowieckoje:750, somersby_jablko:450 | korek_szampan, strawberry | beka, imprezowy, slodki | Eleganckie bąbelki w najmniej eleganckim obuwiu na świecie.
+Kalosz Działkowy 0% | Polska | 1 | kalosz | budowany | cubes | mixed | kwas_chlebowy:800, kompot_wisniowy:400 | mint, cherry | 0%, beka, owocowy | Bezalkoholowa, ale wciąż wizualnie komiczna mieszanka kwasu i kompotu. | abv=0
+
+# --- TERMOS BUDOWLANY 1000 ML (2) ---
+Termos Złotej Rączki (Herbata z Rumem) | Polska | 1 | termos_budowlany | na_cieplo | none | hot | herbata_z_cytryna:650, rum_ciemny:180, syrop_miod:60 | cinnamon, lemon_wheel | rozgrzewajacy, klasyk, mocny | Cały litr konkretnej gorącej herbaty z ciemnym rumem i miodem na zimową zmianę.
+Termos Rosół-Parówka | Polska | 1 | termos_budowlany | na_cieplo | none | hot | rosol_goracy:400, woda_po_parowkach:350, wodka:100, maggi:15 | parowka, kostka_rosolowa, vegeta_rim | beka, absurd, rozgrzewajacy | Gorący wywar obiadowy z kostką rosołową i parówką zamiast łyżki.
+
+# --- SŁOIK PO MUSZTARDZIE 250 ML (2) ---
+Sarepska z Prądem | Polska | 1 | sloik_musztarda | budowany | cubes | mixed | wodka:50, sok_pomidor:120, maggi:8, tabasco:4 | parowka, kabanos, vegeta_rim | beka, pikantny, wytrawny | Krwawa Mary w słoiczku po musztardzie z parówką i kabanosem do pary.
+Słoiczek Landrynki | Polska | 1 | sloik_musztarda | budowany | cubes | mixed | wodka:45, syrop_landrynkowy:25, sprite:120 | zelki_misie | beka, slodki, prosty | Słodki, intensywnie czerwony drink podany w słoiczku z gwintem.
