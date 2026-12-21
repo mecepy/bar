@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MECEPY BAR — Biblioteka Grafik Wektorowych SVG (27 Szkieł, 78 Dodatków, Ikony)
+   MECEPY BAR — Biblioteka Grafik Wektorowych SVG (43 Naczynia, 98 Dodatków, Ikony)
    Eksport globalny: window.BarArt
    ========================================================================== */
 (function () {
@@ -7,7 +7,7 @@
 
   const VIEWBOX = '0 0 200 260';
 
-  // --- 27 KSZTAŁTÓW SZKŁA I NACZYŃ (VIEWBOX 200x260, ŚRODEK X=100) ---
+  // --- 43 KSZTAŁTY SZKŁA I NACZYŃ (VIEWBOX 200x260, ŚRODEK X=100) ---
   const GLASS_SHAPES = Object.freeze({
     shot: {
       id: 'shot',
@@ -360,7 +360,7 @@
       `
     },
 
-    // --- NOWE KSZTAŁTY BAROWE (CZĘŚĆ 3 i 4) ---
+    // --- KSZTAŁTY BAROWE (CZĘŚĆ 3 i 4) ---
     glencairn: {
       id: 'glencairn',
       viewBox: VIEWBOX,
@@ -506,7 +506,7 @@
       `
     },
 
-    // --- NOWE KSZTAŁTY BEKOWE (CZĘŚĆ 4) ---
+    // --- KSZTAŁTY BEKOWE (CZĘŚĆ 4) ---
     musztardowka: {
       id: 'musztardowka',
       viewBox: VIEWBOX,
@@ -524,9 +524,7 @@
       frontSvg: `
         <path d="M 65 222 Q 100 227 135 222 L 136 236 Q 100 242 64 236 Z" fill="rgba(226,232,240,0.18)" />
         <path d="M 56 106 L 64 236 Q 100 242 136 236 L 144 106" fill="none" stroke="rgba(226,232,240,0.74)" stroke-width="2.4" />
-        <!-- Rant pod plastikowe wieczko po musztardzie -->
         <path d="M 55 113 Q 100 118 145 113" fill="none" stroke="rgba(226,232,240,0.68)" stroke-width="2.6" stroke-linecap="round" />
-        <!-- Charakterystyczne pionowe żłobkowania PRL -->
         <g stroke="rgba(255,255,255,0.2)" stroke-width="1.4" stroke-linecap="round">
           <line x1="68" y1="150" x2="72" y2="218" />
           <line x1="82" y1="152" x2="84" y2="220" />
@@ -553,14 +551,12 @@
       `,
       frontSvg: `
         <path d="M 48 66 L 67 234 Q 100 240 133 234 L 152 66" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" />
-        <!-- Charakterystyczne przetłoczenia czerwonego kubka imprezowego -->
         <g fill="none" stroke="rgba(254,202,202,0.52)" stroke-width="1.6">
           <path d="M 52 104 Q 100 110 148 104" />
           <path d="M 57 148 Q 100 154 143 148" />
           <path d="M 58 156 Q 100 162 142 156" />
           <path d="M 63 198 Q 100 204 137 198" />
         </g>
-        <!-- Biały zawinięty rant -->
         <path d="M 46 66 Q 100 72 154 66" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
         <path d="M 58 80 L 72 222" stroke="rgba(255,255,255,0.24)" stroke-width="3.6" stroke-linecap="round" />
       `
@@ -581,9 +577,7 @@
       `,
       frontSvg: `
         <path d="M 59 75 L 59 148 Q 64 158 59 168 L 59 226 Q 76 238 86 229 Q 100 239 114 229 Q 124 238 141 226 L 141 168 Q 136 158 141 148 L 141 72" fill="none" stroke="rgba(147,197,253,0.78)" stroke-width="2.3" stroke-linejoin="round" />
-        <!-- Krzywo obcięta nożyczkami górna krawędź -->
         <path d="M 59 75 L 74 70 L 92 76 L 114 69 L 131 75 L 141 72" fill="none" stroke="rgba(224,242,254,0.88)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" />
-        <!-- Przetłoczenia wzmacniające PET -->
         <g fill="none" stroke="rgba(191,219,254,0.34)" stroke-width="1.5">
           <path d="M 62 148 Q 100 153 138 148" />
           <path d="M 63 158 Q 100 163 137 158" />
@@ -612,13 +606,11 @@
       `,
       frontSvg: `
         <path d="M 66 56 L 66 76 C 50 82 43 94 43 110 L 43 220 C 43 231 52 236 66 236 L 134 236 C 148 236 157 231 157 220 L 157 110 C 157 94 150 82 134 76 L 134 56" fill="none" stroke="rgba(226,232,240,0.78)" stroke-width="2.4" />
-        <!-- Gwint na zakrętkę -->
         <g stroke="rgba(226,232,240,0.62)" stroke-width="2" stroke-linecap="round">
           <line x1="63" y1="62" x2="137" y2="60" />
           <line x1="63" y1="68" x2="137" y2="66" />
           <line x1="64" y1="74" x2="136" y2="72" />
         </g>
-        <!-- Półprzezroczysta odklejająca się etykieta "OGÓRKI" -->
         <g transform="rotate(-3 100 162)" opacity="0.62">
           <rect x="64" y="138" width="72" height="44" rx="4" fill="rgba(254,249,195,0.16)" stroke="rgba(254,240,138,0.52)" stroke-width="1.3" stroke-dasharray="3 2" />
           <ellipse cx="83" cy="160" rx="11" ry="5.5" transform="rotate(-24 83 160)" fill="rgba(132,204,22,0.55)" stroke="#65a30d" stroke-width="1.1" />
@@ -641,21 +633,16 @@
       midWidth: 74,
       innerPath: 'M 68 98 L 142 98 L 142 226 Q 105 231 68 226 Z',
       backSvg: `
-        <!-- Rączka konewki (górna + boczna) -->
         <path d="M 102 96 C 110 62 178 66 178 146 C 178 192 162 212 144 212" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round" />
         <path d="M 102 96 C 110 62 178 66 178 146 C 178 192 162 212 144 212" fill="none" stroke="#86efac" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-        <!-- Długa wylewka z sitkiem po lewej -->
         <path d="M 66 206 L 22 118 L 32 112 L 66 174 Z" fill="rgba(34,197,94,0.28)" stroke="#4ade80" stroke-width="2.2" stroke-linejoin="round" />
         <ellipse cx="22" cy="111" rx="7" ry="13" transform="rotate(-28 22 111)" fill="#15803d" stroke="#86efac" stroke-width="2" />
-        <!-- Półprzezroczysty korpus konewki -->
         <path d="M 66 96 L 144 96 L 144 230 Q 105 238 66 230 Z" fill="rgba(34,197,94,0.16)" />
         <ellipse cx="105" cy="96" rx="39" ry="4.8" fill="rgba(34,197,94,0.18)" stroke="#4ade80" stroke-width="1.6" />
       `,
       frontSvg: `
         <path d="M 66 96 L 66 230 Q 105 238 144 230 L 144 96" fill="none" stroke="#4ade80" stroke-width="2.8" stroke-linejoin="round" />
-        <!-- Osłonka przeciw chlapaniu u góry korpusu -->
         <path d="M 66 96 L 96 96 L 92 108 L 66 108 Z" fill="rgba(34,197,94,0.34)" stroke="#4ade80" stroke-width="1.5" />
-        <!-- Drobne otworki sitka -->
         <g fill="#dcfce7">
           <circle cx="19" cy="107" r="1.2" /><circle cx="22" cy="112" r="1.2" /><circle cx="25" cy="116" r="1.2" />
         </g>
@@ -678,16 +665,12 @@
         <ellipse cx="100" cy="74" rx="62" ry="6" fill="rgba(245,158,11,0.14)" stroke="#fbbf24" stroke-width="1.8" />
       `,
       frontSvg: `
-        <!-- Korpus wiadra budowlanego -->
         <path d="M 38 74 L 51 234 Q 100 244 149 234 L 162 74" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" />
-        <!-- Wzmocniony gruby kołnierz górny -->
         <rect x="33" y="69" width="134" height="10" rx="3" fill="rgba(245,158,11,0.34)" stroke="#fbbf24" stroke-width="2" />
-        <!-- Boczne uchwyty i opuszczony metalowy pałąk z rączką -->
         <circle cx="35" cy="84" r="3.5" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2" />
         <circle cx="165" cy="84" r="3.5" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2" />
         <path d="M 35 84 C 42 152 158 152 165 84" fill="none" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round" />
         <rect x="84" y="130" width="32" height="8" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5" />
-        <!-- Miarka litrów 5L / 3L / 1L -->
         <g stroke="rgba(254,243,199,0.52)" stroke-width="1.4" stroke-linecap="round">
           <line x1="138" y1="108" x2="150" y2="108" />
           <line x1="137" y1="148" x2="147" y2="148" />
@@ -699,6 +682,467 @@
           <text x="120" y="191">1L</text>
         </g>
         <path d="M 48 92 L 58 222" stroke="rgba(255,255,255,0.22)" stroke-width="3.8" stroke-linecap="round" />
+      `
+    },
+
+    // --- NOWE KSZTAŁTY BAROWE (CZĘŚĆ 5 — 8 SZT.) ---
+    grappa_glass: {
+      id: 'grappa_glass',
+      viewBox: VIEWBOX,
+      rimY: 54,
+      topY: 56,
+      bottomY: 162,
+      rimLeft: 74,
+      rimRight: 126,
+      midWidth: 46,
+      innerPath: 'M 76 56 L 124 56 C 118 76 113 94 114 112 C 126 122 128 142 118 154 C 112 160 106 162 100 162 C 94 162 88 160 82 154 C 72 142 74 122 86 112 C 87 94 82 76 76 56 Z',
+      backSvg: `
+        <path d="M 74 54 C 80 76 85 94 84 112 C 70 122 69 144 80 156 C 86 163 93 166 100 166 C 107 166 114 163 120 156 C 131 144 130 122 116 112 C 115 94 120 76 126 54 Z" fill="rgba(226,232,240,0.05)" />
+        <line x1="100" y1="166" x2="100" y2="234" stroke="rgba(226,232,240,0.58)" stroke-width="3.6" />
+        <ellipse cx="100" cy="236" rx="28" ry="5.5" fill="rgba(226,232,240,0.14)" stroke="rgba(226,232,240,0.62)" stroke-width="2" />
+        <ellipse cx="100" cy="54" rx="26" ry="3.8" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.3" />
+      `,
+      frontSvg: `
+        <path d="M 74 54 C 80 76 85 94 84 112 C 70 122 69 144 80 156 C 86 163 93 166 100 166 C 107 166 114 163 120 156 C 131 144 130 122 116 112 C 115 94 120 76 126 54" fill="none" stroke="rgba(226,232,240,0.74)" stroke-width="2.1" />
+        <path d="M 84 68 C 89 92 86 116 79 140" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.4" stroke-linecap="round" />
+      `
+    },
+
+    teacup: {
+      id: 'teacup',
+      viewBox: VIEWBOX,
+      rimY: 118,
+      topY: 120,
+      bottomY: 208,
+      rimLeft: 46,
+      rimRight: 146,
+      midWidth: 84,
+      innerPath: 'M 49 120 L 143 120 C 143 172 126 208 96 208 C 66 208 49 172 49 120 Z',
+      backSvg: `
+        <path d="M 144 134 C 176 134 176 186 136 186" fill="none" stroke="rgba(241,245,249,0.72)" stroke-width="7.5" stroke-linecap="round" />
+        <path d="M 144 134 C 176 134 176 186 136 186" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="2" stroke-linecap="round" />
+        <ellipse cx="96" cy="222" rx="64" ry="11" fill="rgba(241,245,249,0.14)" stroke="rgba(226,232,240,0.62)" stroke-width="2.2" />
+        <ellipse cx="96" cy="220" rx="38" ry="5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+        <path d="M 46 118 C 46 176 64 214 96 214 C 128 214 146 176 146 118 Z" fill="rgba(241,245,249,0.1)" />
+        <ellipse cx="96" cy="118" rx="50" ry="5.5" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" />
+      `,
+      frontSvg: `
+        <path d="M 46 118 C 46 176 64 214 96 214 C 128 214 146 176 146 118" fill="none" stroke="rgba(241,245,249,0.8)" stroke-width="2.5" />
+        <path d="M 54 129 Q 96 135 138 129" fill="none" stroke="rgba(52,211,153,0.55)" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M 56 140 C 57 170 68 194 82 203" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3.2" stroke-linecap="round" />
+      `
+    },
+
+    goblet: {
+      id: 'goblet',
+      viewBox: VIEWBOX,
+      rimY: 64,
+      topY: 66,
+      bottomY: 168,
+      rimLeft: 54,
+      rimRight: 146,
+      midWidth: 88,
+      innerPath: 'M 57 66 L 143 66 C 148 112 140 164 100 168 C 60 164 52 112 57 66 Z',
+      backSvg: `
+        <path d="M 54 64 C 48 114 58 168 100 172 C 142 168 152 114 146 64 Z" fill="rgba(226,232,240,0.055)" />
+        <path d="M 92 172 L 90 202 Q 100 208 110 202 L 108 172 Z" fill="rgba(226,232,240,0.16)" stroke="rgba(226,232,240,0.62)" stroke-width="1.8" />
+        <line x1="100" y1="204" x2="100" y2="233" stroke="rgba(226,232,240,0.64)" stroke-width="7.5" />
+        <ellipse cx="100" cy="236" rx="36" ry="7" fill="rgba(226,232,240,0.18)" stroke="rgba(226,232,240,0.66)" stroke-width="2.2" />
+        <ellipse cx="100" cy="64" rx="46" ry="5.2" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.4" />
+      `,
+      frontSvg: `
+        <path d="M 54 64 C 48 114 58 168 100 172 C 142 168 152 114 146 64" fill="none" stroke="rgba(226,232,240,0.74)" stroke-width="2.4" />
+        <path d="M 63 80 C 61 114 66 144 82 159" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3.2" stroke-linecap="round" />
+      `
+    },
+
+    pilsner: {
+      id: 'pilsner',
+      viewBox: VIEWBOX,
+      rimY: 50,
+      topY: 52,
+      bottomY: 224,
+      rimLeft: 62,
+      rimRight: 138,
+      midWidth: 60,
+      innerPath: 'M 65 52 L 135 52 L 118 224 Q 100 228 82 224 Z',
+      backSvg: `
+        <path d="M 62 50 L 81 236 Q 100 242 119 236 L 138 50 Z" fill="rgba(226,232,240,0.05)" />
+        <ellipse cx="100" cy="238" rx="28" ry="5.5" fill="rgba(226,232,240,0.16)" stroke="rgba(226,232,240,0.62)" stroke-width="2" />
+        <ellipse cx="100" cy="50" rx="38" ry="4.5" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.4" />
+      `,
+      frontSvg: `
+        <path d="M 82 224 Q 100 228 118 224 L 119 236 Q 100 242 81 236 Z" fill="rgba(226,232,240,0.16)" />
+        <path d="M 62 50 L 81 236 Q 100 242 119 236 L 138 50" fill="none" stroke="rgba(226,232,240,0.74)" stroke-width="2.3" />
+        <path d="M 70 64 L 84 218" stroke="rgba(255,255,255,0.28)" stroke-width="3.2" stroke-linecap="round" />
+      `
+    },
+
+    weizen_glass: {
+      id: 'weizen_glass',
+      viewBox: VIEWBOX,
+      rimY: 46,
+      topY: 48,
+      bottomY: 224,
+      rimLeft: 60,
+      rimRight: 140,
+      midWidth: 66,
+      innerPath: 'M 63 48 L 137 48 C 144 82 134 114 122 146 C 117 170 120 202 124 224 Q 100 228 76 224 C 80 202 83 170 78 146 C 66 114 56 82 63 48 Z',
+      backSvg: `
+        <path d="M 60 46 C 53 82 63 114 76 146 C 81 172 78 206 74 236 Q 100 242 126 236 C 122 206 119 172 124 146 C 137 114 147 82 140 46 Z" fill="rgba(226,232,240,0.05)" />
+        <ellipse cx="100" cy="46" rx="40" ry="4.8" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.4" />
+      `,
+      frontSvg: `
+        <path d="M 76 224 Q 100 228 124 224 L 126 236 Q 100 242 74 236 Z" fill="rgba(226,232,240,0.18)" />
+        <path d="M 60 46 C 53 82 63 114 76 146 C 81 172 78 206 74 236 Q 100 242 126 236 C 122 206 119 172 124 146 C 137 114 147 82 140 46" fill="none" stroke="rgba(226,232,240,0.74)" stroke-width="2.3" />
+        <path d="M 67 60 C 64 88 73 118 82 144" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3.2" stroke-linecap="round" />
+      `
+    },
+
+    decanter: {
+      id: 'decanter',
+      viewBox: VIEWBOX,
+      rimY: 54,
+      topY: 96,
+      bottomY: 224,
+      rimLeft: 80,
+      rimRight: 120,
+      midWidth: 108,
+      innerPath: 'M 83 56 L 117 56 L 115 96 L 154 118 L 150 224 Q 100 230 50 224 L 46 118 L 85 96 Z',
+      backSvg: `
+        <path d="M 78 54 L 83 96 L 43 118 L 48 234 Q 100 242 152 234 L 157 118 L 117 96 L 122 54 Z" fill="rgba(226,232,240,0.06)" />
+        <ellipse cx="100" cy="54" rx="22" ry="3.8" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+      `,
+      frontSvg: `
+        <path d="M 50 224 Q 100 230 150 224 L 152 234 Q 100 242 48 234 Z" fill="rgba(226,232,240,0.22)" />
+        <path d="M 78 54 L 83 96 L 43 118 L 48 234 Q 100 242 152 234 L 157 118 L 117 96 L 122 54" fill="none" stroke="rgba(226,232,240,0.8)" stroke-width="2.5" stroke-linejoin="round" />
+        <!-- Kryształowy szlif diamentowy -->
+        <g stroke="rgba(255,255,255,0.24)" stroke-width="1.3" fill="none">
+          <path d="M 48 124 L 100 144 L 152 124" />
+          <path d="M 52 162 L 76 144 L 100 168 L 124 144 L 148 162" />
+          <path d="M 54 198 L 76 178 L 100 204 L 124 178 L 146 198" />
+          <line x1="100" y1="144" x2="100" y2="222" />
+        </g>
+        <path d="M 54 128 L 56 216" stroke="rgba(255,255,255,0.3)" stroke-width="3.5" stroke-linecap="round" />
+      `
+    },
+
+    moscow_boot: {
+      id: 'moscow_boot',
+      viewBox: VIEWBOX,
+      rimY: 54,
+      topY: 56,
+      bottomY: 228,
+      rimLeft: 80,
+      rimRight: 142,
+      midWidth: 74,
+      innerPath: 'M 83 56 L 139 56 L 139 224 Q 112 230 48 226 C 34 222 34 198 54 190 L 83 182 Z',
+      backSvg: `
+        <path d="M 80 54 L 142 54 L 142 230 Q 114 238 44 232 C 28 228 28 194 52 186 L 80 178 Z" fill="rgba(226,232,240,0.055)" />
+        <ellipse cx="111" cy="54" rx="31" ry="4.5" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.4" />
+      `,
+      frontSvg: `
+        <path d="M 46 226 Q 112 232 140 224 L 142 230 Q 114 238 44 232 Z" fill="rgba(226,232,240,0.2)" />
+        <path d="M 80 54 L 80 178 L 52 186 C 28 194 28 228 44 232 Q 114 238 142 230 L 142 54" fill="none" stroke="rgba(226,232,240,0.78)" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M 89 68 L 89 178" stroke="rgba(255,255,255,0.28)" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M 46 198 Q 62 192 78 190" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="2.6" stroke-linecap="round" />
+      `
+    },
+
+    punch_bowl: {
+      id: 'punch_bowl',
+      viewBox: VIEWBOX,
+      rimY: 94,
+      topY: 96,
+      bottomY: 202,
+      rimLeft: 26,
+      rimRight: 174,
+      midWidth: 130,
+      innerPath: 'M 29 96 L 171 96 C 172 152 146 202 100 202 C 54 202 28 152 29 96 Z',
+      backSvg: `
+        <path d="M 26 94 C 24 156 52 208 100 208 C 148 208 176 156 174 94 Z" fill="rgba(226,232,240,0.06)" />
+        <path d="M 74 206 L 62 234 Q 100 242 138 234 L 126 206 Z" fill="rgba(226,232,240,0.18)" stroke="rgba(226,232,240,0.68)" stroke-width="2.2" />
+        <ellipse cx="100" cy="94" rx="74" ry="6.8" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.5" />
+      `,
+      frontSvg: `
+        <path d="M 26 94 C 24 156 52 208 100 208 C 148 208 176 156 174 94" fill="none" stroke="rgba(226,232,240,0.78)" stroke-width="2.6" />
+        <!-- Rączka szklanej chochli wystająca z wazy -->
+        <path d="M 142 96 L 166 56 Q 174 46 180 54" fill="none" stroke="rgba(226,232,240,0.62)" stroke-width="3.4" stroke-linecap="round" />
+        <g stroke="rgba(255,255,255,0.2)" stroke-width="1.4" fill="none">
+          <path d="M 38 128 Q 100 144 162 128" />
+          <path d="M 48 164 Q 100 180 152 164" />
+        </g>
+        <path d="M 38 110 C 40 148 54 178 74 192" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3.6" stroke-linecap="round" />
+      `
+    },
+
+    // --- NOWE KSZTAŁTY BEKOWE (CZĘŚĆ 5 — 8 SZT.) ---
+    sloik_musztarda: {
+      id: 'sloik_musztarda',
+      viewBox: VIEWBOX,
+      rimY: 108,
+      topY: 110,
+      bottomY: 224,
+      rimLeft: 62,
+      rimRight: 138,
+      midWidth: 86,
+      innerPath: 'M 64 110 L 136 110 L 136 126 C 146 132 148 140 148 152 L 148 214 C 148 221 140 224 130 224 L 70 224 C 60 224 52 221 52 214 L 52 152 C 52 140 54 132 64 126 Z',
+      backSvg: `
+        <path d="M 62 108 L 138 108 L 138 126 C 148 132 151 140 151 152 L 151 218 C 151 227 142 232 130 232 L 70 232 C 58 232 49 227 49 218 L 49 152 C 49 140 52 132 62 126 Z" fill="rgba(226,232,240,0.06)" />
+        <ellipse cx="100" cy="108" rx="38" ry="4.5" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.4" />
+      `,
+      frontSvg: `
+        <path d="M 62 108 L 62 126 C 52 132 49 140 49 152 L 49 218 C 49 227 58 232 70 232 L 130 232 C 142 232 151 227 151 218 L 151 152 C 151 140 148 132 138 126 L 138 108" fill="none" stroke="rgba(226,232,240,0.78)" stroke-width="2.4" />
+        <g stroke="rgba(226,232,240,0.62)" stroke-width="2" stroke-linecap="round">
+          <line x1="60" y1="114" x2="140" y2="112" />
+          <line x1="60" y1="120" x2="140" y2="118" />
+        </g>
+        <!-- Resztka etykiety po musztardzie sarepskiej -->
+        <g transform="rotate(2.5 100 182)" opacity="0.72">
+          <rect x="64" y="160" width="72" height="36" rx="4" fill="rgba(234,179,8,0.24)" stroke="#facc15" stroke-width="1.3" />
+          <rect x="64" y="160" width="72" height="9" rx="2" fill="rgba(185,28,28,0.48)" />
+          <line x1="74" y1="178" x2="126" y2="178" stroke="#fef08a" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="82" y1="186" x2="118" y2="186" stroke="rgba(254,240,138,0.62)" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+        <path d="M 58 148 L 58 214" stroke="rgba(255,255,255,0.26)" stroke-width="3.2" stroke-linecap="round" />
+      `
+    },
+
+    wydech: {
+      id: 'wydech',
+      viewBox: VIEWBOX,
+      rimY: 66,
+      topY: 68,
+      bottomY: 218,
+      rimLeft: 66,
+      rimRight: 134,
+      midWidth: 62,
+      innerPath: 'M 69 68 L 131 68 L 131 218 Q 100 222 69 218 Z',
+      backSvg: `
+        <!-- Uchwyty wieszaka tłumika -->
+        <path d="M 134 128 L 160 128 L 160 144" fill="none" stroke="#94a3b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 66 66 L 134 66 L 134 224 L 66 224 Z" fill="rgba(148,163,184,0.22)" />
+        <ellipse cx="100" cy="66" rx="34" ry="5" fill="rgba(30,41,59,0.55)" stroke="#cbd5e1" stroke-width="2.4" />
+      `,
+      frontSvg: `
+        <!-- Korpus rury wydechowej ze stali (półprzezroczysty, żeby było widać zawartość) -->
+        <path d="M 66 66 L 66 224 L 134 224 L 134 66" fill="none" stroke="#cbd5e1" stroke-width="3.2" stroke-linejoin="round" />
+        <!-- Okopcenie i przebarwienie termiczne u góry -->
+        <rect x="67" y="68" width="66" height="16" fill="rgba(15,23,42,0.34)" />
+        <!-- Zaspawane dno: gruba płyta + surowy, nierówny spaw elektrodowy -->
+        <rect x="61" y="223" width="78" height="10" rx="2" fill="#475569" stroke="#94a3b8" stroke-width="1.8" />
+        <g fill="#94a3b8" stroke="#334155" stroke-width="1">
+          <circle cx="68" cy="222" r="4.2" /><circle cx="77" cy="223" r="4.6" />
+          <circle cx="87" cy="222" r="4.4" /><circle cx="97" cy="223" r="4.8" />
+          <circle cx="107" cy="222" r="4.3" /><circle cx="117" cy="223" r="4.6" />
+          <circle cx="127" cy="222" r="4.4" /><circle cx="133" cy="223" r="3.8" />
+        </g>
+        <!-- Plamki rdzy i metaliczny refleks -->
+        <ellipse cx="122" cy="182" rx="6" ry="12" fill="rgba(154,52,18,0.32)" />
+        <path d="M 76 80 L 76 212" stroke="rgba(255,255,255,0.32)" stroke-width="4" stroke-linecap="round" />
+      `
+    },
+
+    termos_budowlany: {
+      id: 'termos_budowlany',
+      viewBox: VIEWBOX,
+      rimY: 64,
+      topY: 76,
+      bottomY: 226,
+      rimLeft: 70,
+      rimRight: 130,
+      midWidth: 74,
+      innerPath: 'M 72 66 L 128 66 L 128 84 L 138 96 L 138 226 L 62 226 L 62 96 L 72 84 Z',
+      backSvg: `
+        <!-- Czarny boczny uchwyt roboczy -->
+        <path d="M 140 112 L 166 112 L 166 204 L 140 204" fill="none" stroke="#1e293b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 140 112 L 166 112 L 166 204 L 140 204" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 70 64 L 130 64 L 130 84 L 140 96 L 140 232 L 60 232 L 60 96 L 70 84 Z" fill="rgba(249,115,22,0.22)" />
+        <ellipse cx="100" cy="64" rx="30" ry="4.2" fill="none" stroke="#cbd5e1" stroke-width="2" />
+      `,
+      frontSvg: `
+        <!-- Stalowy kołnierz u góry -->
+        <rect x="68" y="64" width="64" height="18" rx="3" fill="rgba(148,163,184,0.38)" stroke="#cbd5e1" stroke-width="2" />
+        <path d="M 70 82 L 60 96 L 60 232 L 140 232 L 140 96 L 130 82" fill="none" stroke="#f97316" stroke-width="3" stroke-linejoin="round" />
+        <!-- Gumowe pierścienie ochronne -->
+        <rect x="57" y="102" width="86" height="10" rx="3" fill="#1e293b" stroke="#475569" stroke-width="1.4" />
+        <rect x="57" y="218" width="86" height="16" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1.4" />
+        <path d="M 69 118 L 69 212" stroke="rgba(255,255,255,0.24)" stroke-width="3.4" stroke-linecap="round" />
+      `
+    },
+
+    kalosz: {
+      id: 'kalosz',
+      viewBox: VIEWBOX,
+      rimY: 56,
+      topY: 58,
+      bottomY: 222,
+      rimLeft: 80,
+      rimRight: 144,
+      midWidth: 76,
+      innerPath: 'M 83 58 L 141 58 L 141 220 Q 108 224 44 220 C 34 214 36 194 56 186 L 83 178 Z',
+      backSvg: `
+        <path d="M 80 56 L 144 56 L 144 224 Q 110 228 40 224 C 28 218 30 190 54 182 L 80 174 Z" fill="rgba(21,128,61,0.28)" />
+        <ellipse cx="112" cy="56" rx="32" ry="4.5" fill="rgba(21,128,61,0.22)" stroke="#4ade80" stroke-width="1.8" />
+      `,
+      frontSvg: `
+        <path d="M 80 56 L 80 174 L 54 182 C 30 190 28 218 40 224 L 144 224 L 144 56" fill="none" stroke="#22c55e" stroke-width="3" stroke-linejoin="round" />
+        <!-- Gruby gumowy bieżnik i obcas -->
+        <path d="M 36 224 L 146 224 L 146 238 L 114 238 L 110 233 L 36 233 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round" />
+        <g stroke="#94a3b8" stroke-width="1.5">
+          <line x1="48" y1="233" x2="48" y2="237" /><line x1="62" y1="233" x2="62" y2="237" />
+          <line x1="76" y1="233" x2="76" y2="237" /><line x1="90" y1="233" x2="90" y2="237" />
+        </g>
+        <!-- Pasek wzmocnienia u góry cholewki i na nosku -->
+        <path d="M 80 68 Q 112 73 144 68" fill="none" stroke="#86efac" stroke-width="2" />
+        <path d="M 88 78 L 88 176" stroke="rgba(255,255,255,0.24)" stroke-width="3.2" stroke-linecap="round" />
+      `
+    },
+
+    kask_budowlany: {
+      id: 'kask_budowlany',
+      viewBox: VIEWBOX,
+      rimY: 112,
+      topY: 114,
+      bottomY: 222,
+      rimLeft: 38,
+      rimRight: 162,
+      midWidth: 114,
+      innerPath: 'M 41 114 L 159 114 C 159 178 138 222 100 222 C 62 222 41 178 41 114 Z',
+      backSvg: `
+        <path d="M 38 112 C 38 182 60 228 100 228 C 140 228 162 182 162 112 Z" fill="rgba(250,204,21,0.22)" />
+        <ellipse cx="100" cy="112" rx="62" ry="6" fill="rgba(250,204,21,0.14)" stroke="#fde047" stroke-width="1.8" />
+      `,
+      frontSvg: `
+        <!-- Odwrócony daszek kasku BHP wystający w lewo -->
+        <path d="M 16 112 Q 26 106 38 112 L 166 112 Q 172 115 166 119 L 36 119 Q 22 121 16 112 Z" fill="#eab308" stroke="#fef08a" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M 38 116 C 38 184 60 228 100 228 C 140 228 162 184 162 116" fill="none" stroke="#facc15" stroke-width="3.2" />
+        <!-- Charakterystyczne żebra usztywniające kask -->
+        <g fill="none" stroke="rgba(254,240,138,0.58)" stroke-width="2.2" stroke-linecap="round">
+          <path d="M 100 120 L 100 225" />
+          <path d="M 70 122 C 72 172 80 206 94 224" />
+          <path d="M 130 122 C 128 172 120 206 106 224" />
+        </g>
+        <path d="M 52 132 C 54 168 64 196 80 212" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="3.2" stroke-linecap="round" />
+      `
+    },
+
+    kanister: {
+      id: 'kanister',
+      viewBox: VIEWBOX,
+      rimY: 62,
+      topY: 94,
+      bottomY: 228,
+      rimLeft: 56,
+      rimRight: 92,
+      midWidth: 108,
+      innerPath: 'M 60 64 L 88 64 L 88 92 L 154 96 L 154 226 C 154 230 148 232 140 232 L 54 232 C 46 232 42 230 42 226 L 42 104 L 60 92 Z',
+      backSvg: `
+        <!-- Górna rączka kanistra po prawej -->
+        <path d="M 96 92 L 96 72 C 96 66 102 64 110 64 L 144 64 C 152 64 156 70 156 78 L 156 98" fill="none" stroke="#dc2626" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+        <path d="M 96 92 L 96 72 C 96 66 102 64 110 64 L 144 64 C 152 64 156 70 156 78 L 156 98" fill="none" stroke="#f87171" stroke-width="2.2" stroke-linejoin="round" opacity="0.65" />
+        <!-- Czerwony półprzezroczysty zbiornik 5L -->
+        <path d="M 56 62 L 92 62 L 92 92 L 158 96 L 158 228 C 158 234 150 236 140 236 L 54 236 C 44 236 38 234 38 228 L 38 104 L 56 92 Z" fill="rgba(220,38,38,0.22)" />
+        <ellipse cx="74" cy="62" rx="18" ry="3.5" fill="none" stroke="#fca5a5" stroke-width="1.6" />
+      `,
+      frontSvg: `
+        <path d="M 56 62 L 56 92 L 38 104 L 38 228 C 38 234 44 236 54 236 L 140 236 C 150 236 158 234 158 228 L 158 96 L 92 92 L 92 62" fill="none" stroke="#ef4444" stroke-width="3" stroke-linejoin="round" />
+        <!-- Gwint na wlewie -->
+        <g stroke="#fca5a5" stroke-width="1.8" stroke-linecap="round">
+          <line x1="54" y1="68" x2="94" y2="66" />
+          <line x1="54" y1="75" x2="94" y2="73" />
+        </g>
+        <!-- Charakterystyczne przetłoczenie w kształcie X na boku kanistra -->
+        <g stroke="rgba(254,202,202,0.45)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="52" y="114" width="92" height="104" rx="10" />
+          <line x1="60" y1="124" x2="136" y2="208" />
+          <line x1="136" y1="124" x2="60" y2="208" />
+        </g>
+        <text x="86" y="170" fill="rgba(254,226,226,0.72)" font-size="11" font-weight="800" font-family="Inter, sans-serif">5L</text>
+      `
+    },
+
+    kubik: {
+      id: 'kubik',
+      viewBox: VIEWBOX,
+      rimY: 66,
+      topY: 82,
+      bottomY: 208,
+      rimLeft: 76,
+      rimRight: 124,
+      midWidth: 118,
+      innerPath: 'M 78 68 L 122 68 L 122 82 L 160 82 L 160 208 L 40 208 L 40 82 L 78 82 Z',
+      backSvg: `
+        <!-- Drewniana europaleta pod kubikiem -->
+        <rect x="30" y="214" width="140" height="8" rx="1.5" fill="#92400e" stroke="#d97706" stroke-width="1.3" />
+        <rect x="34" y="222" width="22" height="14" rx="1" fill="#78350f" stroke="#b45309" stroke-width="1.2" />
+        <rect x="89" y="222" width="22" height="14" rx="1" fill="#78350f" stroke="#b45309" stroke-width="1.2" />
+        <rect x="144" y="222" width="22" height="14" rx="1" fill="#78350f" stroke="#b45309" stroke-width="1.2" />
+        <rect x="30" y="236" width="140" height="5" rx="1" fill="#92400e" />
+        <!-- Biały półprzezroczysty zbiornik IBC 1000L -->
+        <rect x="38" y="80" width="124" height="132" rx="10" fill="rgba(241,245,249,0.12)" />
+        <rect x="76" y="66" width="48" height="16" rx="3" fill="rgba(220,38,38,0.34)" stroke="#ef4444" stroke-width="1.8" />
+      `,
+      frontSvg: `
+        <rect x="38" y="80" width="124" height="132" rx="10" fill="none" stroke="rgba(241,245,249,0.74)" stroke-width="2.2" />
+        <!-- Stalowa kratownica (klatka IBC) -->
+        <g stroke="#cbd5e1" stroke-width="2.3" fill="none">
+          <rect x="34" y="78" width="132" height="136" rx="4" />
+          <line x1="34" y1="112" x2="166" y2="112" />
+          <line x1="34" y1="146" x2="166" y2="146" />
+          <line x1="34" y1="180" x2="166" y2="180" />
+          <line x1="67" y1="78" x2="67" y2="214" />
+          <line x1="100" y1="78" x2="100" y2="214" />
+          <line x1="133" y1="78" x2="133" y2="214" />
+        </g>
+        <!-- Tabliczka 1000L + dolny zawór spustowy -->
+        <rect x="70" y="86" width="60" height="20" rx="2" fill="rgba(15,23,42,0.82)" stroke="#94a3b8" stroke-width="1.2" />
+        <text x="79" y="100" fill="#38bdf8" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">1000 L</text>
+        <rect x="92" y="196" width="16" height="14" rx="2" fill="#334155" stroke="#e2e8f0" stroke-width="1.4" />
+        <line x1="108" y1="201" x2="120" y2="195" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
+      `
+    },
+
+    basen: {
+      id: 'basen',
+      viewBox: VIEWBOX,
+      rimY: 122,
+      topY: 126,
+      bottomY: 222,
+      rimLeft: 24,
+      rimRight: 176,
+      midWidth: 146,
+      innerPath: 'M 26 126 L 174 126 L 178 218 Q 100 232 22 218 Z',
+      backSvg: `
+        <!-- Nogi drabinki wchodzące do środka basenu -->
+        <g stroke="#cbd5e1" stroke-width="3" fill="none" stroke-linecap="round">
+          <path d="M 152 154 L 152 96 C 152 84 176 84 176 96 L 184 228" />
+          <path d="M 162 154 L 162 100 C 162 90 184 90 184 102 L 192 228" />
+        </g>
+        <!-- Tylny kształt niecki basenu ogrodowego -->
+        <path d="M 22 126 L 18 220 Q 100 236 182 220 L 178 126 Z" fill="rgba(14,165,233,0.18)" />
+        <ellipse cx="100" cy="122" rx="78" ry="10" fill="rgba(56,189,248,0.18)" stroke="#7dd3fc" stroke-width="2" />
+      `,
+      frontSvg: `
+        <!-- Ścianka basenu ze słupkami stelaża -->
+        <path d="M 22 126 L 18 220 Q 100 236 182 220 L 178 126" fill="none" stroke="#0284c7" stroke-width="3.2" stroke-linejoin="round" />
+        <g stroke="rgba(224,242,254,0.62)" stroke-width="2.4" stroke-linecap="round">
+          <line x1="38" y1="132" x2="36" y2="222" />
+          <line x1="70" y1="135" x2="69" y2="227" />
+          <line x1="100" y1="136" x2="100" y2="229" />
+          <line x1="130" y1="135" x2="131" y2="227" />
+          <line x1="162" y1="132" x2="164" y2="222" />
+        </g>
+        <!-- Dmuchany górny kołnierz basenu -->
+        <path d="M 18 122 Q 100 138 182 122" fill="none" stroke="#e0f2fe" stroke-width="8.5" stroke-linecap="round" opacity="0.88" />
+        <path d="M 18 122 Q 100 138 182 122" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" />
+        <!-- Zewnętrzne stopnie drabinki po prawej -->
+        <g stroke="#e2e8f0" stroke-width="3" stroke-linecap="round">
+          <line x1="176" y1="146" x2="186" y2="146" />
+          <line x1="178" y1="172" x2="188" y2="172" />
+          <line x1="181" y1="198" x2="191" y2="198" />
+        </g>
+        <text x="82" y="218" fill="rgba(224,242,254,0.68)" font-size="8.5" font-weight="800" font-family="Inter, sans-serif">5000 L</text>
       `
     }
   });
@@ -804,8 +1248,7 @@
 
     return '';
   }
-
-  // --- POMOCNIKI RYSOWANIA DODATKÓW (78 ELEMENTÓW SVG) ---
+   // --- POMOCNIKI RYSOWANIA DODATKÓW (98 ELEMENTÓW SVG) ---
   function drawCitrusWheel(cx, cy, r, rindCol, pulpCol) {
     const segs = [];
     for (let i = 0; i < 8; i++) {
@@ -883,6 +1326,22 @@
     const span = x2 - x1;
     const n = Math.max(11, Math.round(span / 5));
 
+    if (id === 'smar_rim') {
+      const drips = [];
+      for (let i = 1; i < 6; i++) {
+        const px = x1 + (span * i) / 6;
+        const dh = 4 + (i % 3) * 3.5;
+        drips.push(`<path d="M ${(px - 2).toFixed(1)} ${y} L ${(px - 1).toFixed(1)} ${(y + dh).toFixed(1)} Q ${px.toFixed(1)} ${(y + dh + 2.5).toFixed(1)} ${(px + 1.5).toFixed(1)} ${(y + dh).toFixed(1)} L ${(px + 2.5).toFixed(1)} ${y} Z" fill="#0f172a" />`);
+      }
+      return `
+        <g>
+          <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#1e293b" stroke-width="5.2" stroke-linecap="round" />
+          ${drips.join('')}
+          <line x1="${x1 + 6}" y1="${y - 1}" x2="${x2 - 6}" y2="${y - 1}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="6 9" opacity="0.65" />
+        </g>
+      `;
+    }
+
     for (let i = 0; i <= n; i++) {
       const px = x1 + (span * i) / n;
       const dy = (i % 3) * 1.5 - 0.6;
@@ -892,6 +1351,10 @@
         fillCol = i % 4 === 0 ? '#16a34a' : (i % 4 === 1 ? '#ea580c' : '#facc15');
       } else if (id === 'popiol_rim') {
         fillCol = i % 3 === 0 ? '#334155' : (i % 3 === 1 ? '#94a3b8' : '#64748b');
+      } else if (id === 'rdza_rim') {
+        fillCol = i % 3 === 0 ? '#7c2d12' : (i % 3 === 1 ? '#ea580c' : '#b45309');
+      } else if (id === 'cukier_puder_rim') {
+        fillCol = i % 2 === 0 ? '#ffffff' : '#f1f5f9';
       }
       dots.push(`<circle cx="${px.toFixed(1)}" cy="${(y + dy).toFixed(1)}" r="${r.toFixed(1)}" fill="${fillCol}" />`);
     }
@@ -931,7 +1394,318 @@
       const c2 = g.color2 || '#ecfccb';
 
       // =================================================================
-      // 0. DEDYKOWANE DODATKI BEKOWE I SPECJALNE (SPRAWDZANE PRZED OGÓLNYMI)
+      // 0A. NOWE DEDYKOWANE DODATKI Z CZĘŚCI 5 (20 SZT.)
+      // =================================================================
+
+      // KLUCZ PŁASKI 10 MM (MIESZADEŁKO)
+      if (id === 'klucz_10') {
+        const xBot = cx - w * 0.2;
+        const xTop = cx + w * 0.14;
+        out.inside += `
+          <line x1="${xBot.toFixed(1)}" y1="${(s.bottomY - 12).toFixed(1)}" x2="${xTop.toFixed(1)}" y2="${s.rimY}"
+            stroke="#94a3b8" stroke-width="7.2" stroke-linecap="round" opacity="0.9" />
+          <line x1="${xBot.toFixed(1)}" y1="${(s.bottomY - 12).toFixed(1)}" x2="${xTop.toFixed(1)}" y2="${s.rimY}"
+            stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+        `;
+        out.top += `
+          <g>
+            <line x1="${xTop.toFixed(1)}" y1="${(s.rimY + 3).toFixed(1)}" x2="${(xTop + 14).toFixed(1)}" y2="${(s.rimY - 30).toFixed(1)}"
+              stroke="#94a3b8" stroke-width="7.4" stroke-linecap="round" />
+            <line x1="${xTop.toFixed(1)}" y1="${(s.rimY + 3).toFixed(1)}" x2="${(xTop + 14).toFixed(1)}" y2="${(s.rimY - 30).toFixed(1)}"
+              stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" />
+            <!-- Otwarta szczęka klucza płaskiego u góry -->
+            <g transform="translate(${(xTop + 16).toFixed(1)} ${(s.rimY - 34).toFixed(1)}) rotate(25)">
+              <path d="M -9 -10 C -11 -2 -6 8 0 8 C 6 8 11 -2 9 -10 L 5 -10 L 5 -1 L -5 -1 L -5 -10 Z"
+                fill="#cbd5e1" stroke="#475569" stroke-width="1.4" stroke-linejoin="round" />
+            </g>
+          </g>
+        `;
+        return;
+      }
+
+      // ŚRUBA M12 Z NAKRĘTKĄ (W ŚRODKU SZKLANKI)
+      if (id === 'sruba_m12') {
+        const bx = cx + w * 0.1;
+        const by = Math.min(s.bottomY - 18, Math.max(surfY + 26, (surfY + s.bottomY) * 0.58));
+        out.inside += `
+          <g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(-28)">
+            <!-- Trzpień z gwintem -->
+            <rect x="-14" y="-4" width="28" height="8" rx="1.5" fill="#94a3b8" stroke="#334155" stroke-width="1.2" />
+            <g stroke="#475569" stroke-width="1.1">
+              <line x1="-8" y1="-4" x2="-6" y2="4" /><line x1="-3" y1="-4" x2="-1" y2="4" />
+              <line x1="2" y1="-4" x2="4" y2="4" /><line x1="7" y1="-4" x2="9" y2="4" />
+            </g>
+            <!-- Łeb sześciokątny -->
+            <rect x="-22" y="-7.5" width="9" height="15" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="1.3" />
+            <line x1="-22" y1="-2.5" x2="-13" y2="-2.5" stroke="#475569" stroke-width="1" />
+            <line x1="-22" y1="2.5" x2="-13" y2="2.5" stroke="#475569" stroke-width="1" />
+            <!-- Nakrętka M12 -->
+            <rect x="3" y="-7" width="8" height="14" rx="1.5" fill="#e2e8f0" stroke="#334155" stroke-width="1.3" />
+            <line x1="3" y1="-2" x2="11" y2="-2" stroke="#475569" stroke-width="1" />
+            <line x1="3" y1="2" x2="11" y2="2" stroke="#475569" stroke-width="1" />
+          </g>
+        `;
+        return;
+      }
+
+      // SPALONA ZAPAŁKA
+      if (id === 'zapalka') {
+        const x = s.rimLeft + 18;
+        const y = s.rimY - 3;
+        out.top += `
+          <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-26)">
+            <path class="mb-steam" d="M 16 -4 Q 20 -13 14 -20" fill="none" stroke="rgba(203,213,225,0.48)" stroke-width="1.3" stroke-linecap="round" />
+            <rect x="-22" y="-2" width="32" height="4" rx="0.8" fill="#eab308" stroke="#92400e" stroke-width="0.9" />
+            <path d="M 6 -2.2 L 15 -2.6 L 17 0 L 15 2.6 L 6 2.2 Z" fill="#1e293b" />
+            <ellipse cx="16" cy="0" rx="4.2" ry="3.2" fill="#0f172a" stroke="#475569" stroke-width="0.9" />
+            <circle cx="15" cy="-0.8" r="1.1" fill="#f97316" opacity="0.8" />
+          </g>
+        `;
+        return;
+      }
+
+      // KOSTKA ROSOŁOWA NA POWIERZCHNI
+      if (id === 'kostka_rosolowa') {
+        const sy = surfY + 1;
+        out.surface += `
+          <g transform="translate(${(cx - 4).toFixed(1)} ${sy.toFixed(1)}) rotate(-9)">
+            <rect x="-10" y="-6.5" width="20" height="13" rx="2.2" fill="#ca8a04" stroke="#854d0e" stroke-width="1.3" />
+            <rect x="-8" y="-4.5" width="16" height="9" rx="1.2" fill="#eab308" opacity="0.55" />
+            <g fill="#15803d" opacity="0.8">
+              <circle cx="-4" cy="-1" r="1" /><circle cx="3" cy="2" r="1.1" /><circle cx="5" cy="-2" r="0.9" /><circle cx="-1" cy="3" r="0.9" />
+            </g>
+          </g>
+        `;
+        return;
+      }
+
+      // PARÓWKA JAKO MIESZADEŁKO
+      if (id === 'parowka') {
+        const xBot = cx - w * 0.22;
+        const xTop = cx + w * 0.14;
+        out.inside += `
+          <line x1="${xBot.toFixed(1)}" y1="${(s.bottomY - 10).toFixed(1)}" x2="${xTop.toFixed(1)}" y2="${s.rimY}"
+            stroke="#f87171" stroke-width="10.5" stroke-linecap="round" opacity="0.92" />
+          <line x1="${(xBot - 2).toFixed(1)}" y1="${(s.bottomY - 12).toFixed(1)}" x2="${(xTop - 2).toFixed(1)}" y2="${s.rimY}"
+            stroke="#fecaca" stroke-width="2.4" stroke-linecap="round" opacity="0.55" />
+        `;
+        out.top += `
+          <g>
+            <line x1="${xTop.toFixed(1)}" y1="${(s.rimY + 3).toFixed(1)}" x2="${(xTop + 14).toFixed(1)}" y2="${(s.rimY - 36).toFixed(1)}"
+              stroke="#ef4444" stroke-width="11.2" stroke-linecap="round" />
+            <line x1="${xTop.toFixed(1)}" y1="${(s.rimY + 3).toFixed(1)}" x2="${(xTop + 14).toFixed(1)}" y2="${(s.rimY - 36).toFixed(1)}"
+              stroke="#f87171" stroke-width="9.4" stroke-linecap="round" />
+            <line x1="${(xTop - 1.5).toFixed(1)}" y1="${s.rimY}" x2="${(xTop + 11.5).toFixed(1)}" y2="${(s.rimY - 34).toFixed(1)}"
+              stroke="#fee2e2" stroke-width="2.2" stroke-linecap="round" opacity="0.68" />
+          </g>
+        `;
+        return;
+      }
+
+      // GUMOWA KACZUSZKA PŁYWAJĄCA NA POWIERZCHNI
+      if (id === 'kaczuszka') {
+        const dx = cx - 8;
+        const dy = surfY - 2;
+        out.top += `
+          <g transform="translate(${dx.toFixed(1)} ${dy.toFixed(1)})">
+            <!-- Korpus kaczuszki -->
+            <path d="M -14 2 C -15 -4 -9 -6 -3 -4 C 1 -3 5 -4 10 -6 C 14 -2 13 6 7 8 L -9 8 C -13 8 -14 5 -14 2 Z"
+              fill="#facc15" stroke="#ca8a04" stroke-width="1.2" />
+            <!-- Skrzydełko -->
+            <path d="M -5 1 Q 2 -1 6 2 Q 1 5 -5 3 Z" fill="#fde047" stroke="#ca8a04" stroke-width="0.9" />
+            <!-- Główka i dzióbek -->
+            <circle cx="-7" cy="-9" r="6.8" fill="#facc15" stroke="#ca8a04" stroke-width="1.2" />
+            <path d="M -13 -9 L -19 -7.5 L -13 -6 Z" fill="#f97316" stroke="#c2410c" stroke-width="0.9" stroke-linejoin="round" />
+            <circle cx="-9.5" cy="-10.5" r="1.2" fill="#111827" />
+            <circle cx="-9.8" cy="-10.8" r="0.4" fill="#ffffff" />
+          </g>
+        `;
+        return;
+      }
+
+      // DMUCHANE KOŁO RATUNKOWE NA POWIERZCHNI
+      if (id === 'kolo_ratunkowe') {
+        const rx = cx + 16;
+        const ry = surfY + 1;
+        out.top += `
+          <g transform="translate(${rx.toFixed(1)} ${ry.toFixed(1)})">
+            <ellipse cx="0" cy="0" rx="18" ry="8.5" fill="none" stroke="#f8fafc" stroke-width="6.5" />
+            <ellipse cx="0" cy="0" rx="18" ry="8.5" fill="none" stroke="#ef4444" stroke-width="6.5" stroke-dasharray="10 11" />
+            <ellipse cx="0" cy="0" rx="18" ry="8.5" fill="none" stroke="rgba(15,23,42,0.35)" stroke-width="1" />
+          </g>
+        `;
+        return;
+      }
+
+      // NADMUCHANA RĘKAWICZKA WARSZTATOWA (JAK PARASOLKA)
+      if (id === 'gumowa_rekawiczka') {
+        const x = s.rimLeft + 18;
+        const y = s.rimY - 12;
+        out.top += `
+          <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-16)">
+            <line x1="0" y1="-2" x2="0" y2="26" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Nadmuchana dłoń nitrylowa -->
+            <path d="M -8 2 L -11 -12 C -12 -18 -7 -19 -6 -13 L -5 -22 C -5 -28 0 -28 0 -21 L 1 -24 C 1 -30 6 -30 6 -23 L 7 -20 C 8 -25 12 -24 11 -17 L 10 -6 L 15 -10 C 18 -12 20 -8 16 -4 L 8 3 Z"
+              fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.4" stroke-linejoin="round" />
+            <rect x="-8" y="1" width="16" height="4" rx="2" fill="#0284c7" stroke="#bae6fd" stroke-width="1" />
+          </g>
+        `;
+        return;
+      }
+
+      // PIANKI MARSHMALLOW
+      if (id === 'marshmallow') {
+        const sy = Math.min(s.rimY + 4, surfY);
+        out.top += `
+          <g>
+            <g transform="translate(${(cx - 14).toFixed(1)} ${(sy - 2).toFixed(1)}) rotate(-14)">
+              <rect x="-7" y="-5" width="14" height="10" rx="3.5" fill="#fffdf7" stroke="#e2e8f0" stroke-width="1.1" />
+            </g>
+            <g transform="translate(${(cx + 2).toFixed(1)} ${(sy - 4).toFixed(1)}) rotate(10)">
+              <rect x="-7.5" y="-5.5" width="15" height="11" rx="3.5" fill="#fce7f3" stroke="#fbcfe8" stroke-width="1.1" />
+            </g>
+            <g transform="translate(${(cx + 15).toFixed(1)} ${(sy - 1).toFixed(1)}) rotate(-8)">
+              <rect x="-6.5" y="-4.8" width="13" height="9.6" rx="3.2" fill="#fffdf7" stroke="#e2e8f0" stroke-width="1.1" />
+            </g>
+          </g>
+        `;
+        return;
+      }
+
+      // CYTRYNA W CUKRZE I KAWIE (NIKOLASZKA)
+      if (id === 'cytryna_w_cukrze') {
+        const x = s.rimRight - 4;
+        const y = s.rimY - 2;
+        hasTopCitrus.add('right');
+        out.top += `
+          <g>
+            ${drawCitrusWheel(x, y, 16, '#eab308', '#fef08a')}
+            <!-- Pół plasterka w cukrze, pół w mielonej kawie -->
+            <path d="M ${x} ${y - 12} A 12 12 0 0 0 ${x} ${y + 12} Z" fill="rgba(255,255,255,0.62)" />
+            <path d="M ${x} ${y - 12} A 12 12 0 0 1 ${x} ${y + 12} Z" fill="rgba(69,26,3,0.68)" />
+            <g fill="#29150b">
+              <circle cx="${x + 4}" cy="${y - 4}" r="1.2" /><circle cx="${x + 7}" cy="${y + 2}" r="1.1" /><circle cx="${x + 3}" cy="${y + 6}" r="1.2" />
+            </g>
+          </g>
+        `;
+        return;
+      }
+
+      // LIŚĆ LAUROWY
+      if (id === 'lisc_laurowy') {
+        const y0 = Math.min(s.bottomY - 20, surfY + 14);
+        out.inside += `
+          <g transform="translate(${(cx + 4).toFixed(1)} ${y0.toFixed(1)}) rotate(38)" opacity="0.92">
+            <path d="M -18 0 C -10 -8 10 -8 18 0 C 10 8 -10 8 -18 0 Z" fill="#4d7c0f" stroke="#365314" stroke-width="1.3" />
+            <line x1="-16" y1="0" x2="16" y2="0" stroke="#a3e635" stroke-width="1.1" />
+          </g>
+        `;
+        return;
+      }
+
+      // PALUSZKI SŁONE ZAMIAST SŁOMKI
+      if (id === 'paluszki_slone') {
+        const xTop = cx + w * 0.14;
+        const xBot = cx - w * 0.18;
+        out.inside += `
+          <line x1="${xBot.toFixed(1)}" y1="${(s.bottomY - 12).toFixed(1)}" x2="${xTop.toFixed(1)}" y2="${s.rimY}" stroke="#b45309" stroke-width="3.6" stroke-linecap="round" />
+          <line x1="${(xBot + 9).toFixed(1)}" y1="${(s.bottomY - 10).toFixed(1)}" x2="${(xTop + 6).toFixed(1)}" y2="${s.rimY}" stroke="#d97706" stroke-width="3.4" stroke-linecap="round" />
+        `;
+        out.top += `
+          <g>
+            <line x1="${xTop.toFixed(1)}" y1="${(s.rimY + 2).toFixed(1)}" x2="${(xTop + 11).toFixed(1)}" y2="${(s.rimY - 38).toFixed(1)}" stroke="#b45309" stroke-width="3.8" stroke-linecap="round" />
+            <line x1="${(xTop + 6).toFixed(1)}" y1="${(s.rimY + 2).toFixed(1)}" x2="${(xTop + 21).toFixed(1)}" y2="${(s.rimY - 34).toFixed(1)}" stroke="#d97706" stroke-width="3.6" stroke-linecap="round" />
+            <!-- Kryształki soli -->
+            <g fill="#f8fafc">
+              <circle cx="${(xTop + 4).toFixed(1)}" cy="${(s.rimY - 14).toFixed(1)}" r="1.1" />
+              <circle cx="${(xTop + 9).toFixed(1)}" cy="${(s.rimY - 28).toFixed(1)}" r="1.1" />
+              <circle cx="${(xTop + 14).toFixed(1)}" cy="${(s.rimY - 16).toFixed(1)}" r="1.1" />
+              <circle cx="${(xTop + 19).toFixed(1)}" cy="${(s.rimY - 26).toFixed(1)}" r="1" />
+            </g>
+          </g>
+        `;
+        return;
+      }
+
+      // CHIPSY SOLONE NA KRAWĘDZI
+      if (id === 'chipsy_solone') {
+        const x = s.rimRight - 8;
+        const y = s.rimY - 6;
+        out.top += `
+          <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+            <path d="M -14 4 Q -6 -10 8 -6 Q 16 0 10 10 Q -2 12 -14 4 Z" fill="#eab308" stroke="#a16207" stroke-width="1.4" />
+            <path d="M -8 -2 Q 2 -14 14 -8 Q 18 2 6 8 Q -4 6 -8 -2 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.3" />
+            <circle cx="2" cy="-3" r="1.1" fill="#ffffff" /><circle cx="8" cy="1" r="1" fill="#ffffff" />
+          </g>
+        `;
+        return;
+      }
+
+      // PLASTER SUROWEJ CEBULI
+      if (id === 'cebula_plaster') {
+        const x = s.rimLeft + 6;
+        const y = s.rimY - 3;
+        out.top += `
+          <g>
+            <circle cx="${x}" cy="${y}" r="15" fill="#f8fafc" stroke="#9333ea" stroke-width="2.4" />
+            <circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#c084fc" stroke-width="1.6" />
+            <circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#a855f7" stroke-width="1.4" />
+            <circle cx="${x}" cy="${y}" r="3.2" fill="#e9d5ff" />
+          </g>
+        `;
+        return;
+      }
+
+      // ŚLEDZIK NA WYKAŁACZCE
+      if (id === 'sledzik') {
+        const x = cx + 8;
+        const y = s.rimY - 4;
+        out.top += `
+          <g>
+            <line x1="${(x - 18).toFixed(1)}" y1="${(y + 20).toFixed(1)}" x2="${(x + 22).toFixed(1)}" y2="${(y - 22).toFixed(1)}" stroke="#fde68a" stroke-width="1.9" stroke-linecap="round" />
+            <!-- Zawinięty koreczek ze śledzia + biały krążek cebuli -->
+            <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-38)">
+              <ellipse cx="0" cy="0" rx="13" ry="8.5" fill="#94a3b8" stroke="#475569" stroke-width="1.4" />
+              <path d="M -8 -2 Q 0 5 8 -2" fill="none" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="round" />
+              <circle cx="0" cy="-1" r="3.4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+            </g>
+          </g>
+        `;
+        return;
+      }
+
+      // OGÓREK MAŁOSOLNY NA SZPADCE
+      if (id === 'ogorek_malosolny') {
+        const x = cx + 10;
+        const y = s.rimY - 4;
+        out.top += `
+          <g>
+            <line x1="${(x - 18).toFixed(1)}" y1="${(y + 20).toFixed(1)}" x2="${(x + 22).toFixed(1)}" y2="${(y - 22).toFixed(1)}" stroke="#fde68a" stroke-width="1.9" stroke-linecap="round" />
+            <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-38)">
+              <rect x="-15" y="-6.5" width="30" height="13" rx="6.5" fill="#65a30d" stroke="#3f6212" stroke-width="1.4" />
+              <rect x="-11" y="-4" width="22" height="5" rx="2.5" fill="#bef264" opacity="0.55" />
+              <circle cx="-6" cy="2" r="1.2" fill="#d9f99d" /><circle cx="4" cy="2" r="1.2" fill="#d9f99d" />
+            </g>
+          </g>
+        `;
+        return;
+      }
+
+      // KOREK OD SZAMPANA NA POWIERZCHNI
+      if (id === 'korek_szampan') {
+        const sy = surfY - 2;
+        out.top += `
+          <g transform="translate(${(cx + 8).toFixed(1)} ${sy.toFixed(1)}) rotate(22)">
+            <path d="M -6 0 L -4 11 Q 0 13 4 11 L 6 0 Z" fill="#b45309" stroke="#78350f" stroke-width="1.1" />
+            <ellipse cx="0" cy="-2" rx="8.5" ry="5.5" fill="#d97706" stroke="#78350f" stroke-width="1.2" />
+            <path d="M -5 -3 Q 0 -6 5 -3" fill="none" stroke="#fde68a" stroke-width="1.2" opacity="0.7" />
+          </g>
+        `;
+        return;
+      }
+
+      // =================================================================
+      // 0B. DEDYKOWANE DODATKI BEKOWE I SPECJALNE Z CZĘŚCI 3 i 4
       // =================================================================
 
       // CYGARO POŁOŻONE NA SZKLANCE
@@ -940,23 +1714,18 @@
         const xLeft = cx - 44;
         out.top += `
           <g transform="rotate(-4 ${cx} ${y})">
-            <!-- Dymek z żarzącej się końcówki -->
             <g fill="none" stroke="rgba(226,232,240,0.45)" stroke-width="1.8" stroke-linecap="round">
               <path class="mb-steam" d="M ${(xLeft + 88).toFixed(1)} ${(y - 6).toFixed(1)} Q ${(xLeft + 94).toFixed(1)} ${(y - 16).toFixed(1)} ${(xLeft + 86).toFixed(1)} ${(y - 26).toFixed(1)} T ${(xLeft + 91).toFixed(1)} ${(y - 40).toFixed(1)}" />
               <path class="mb-steam" style="animation-delay:-1.2s;" d="M ${(xLeft + 92).toFixed(1)} ${(y - 4).toFixed(1)} Q ${(xLeft + 99).toFixed(1)} ${(y - 14).toFixed(1)} ${(xLeft + 92).toFixed(1)} ${(y - 23).toFixed(1)}" />
             </g>
-            <!-- Korpus cygara -->
             <rect x="${xLeft.toFixed(1)}" y="${(y - 5.5).toFixed(1)}" width="78" height="11" rx="5" fill="#78350f" stroke="#451a03" stroke-width="1.3" />
-            <!-- Prążki liścia tytoniu -->
             <g stroke="#5c2808" stroke-width="1.1" opacity="0.8">
               <line x1="${(xLeft + 12).toFixed(1)}" y1="${(y - 5).toFixed(1)}" x2="${(xLeft + 17).toFixed(1)}" y2="${(y + 5).toFixed(1)}" />
               <line x1="${(xLeft + 46).toFixed(1)}" y1="${(y - 5).toFixed(1)}" x2="${(xLeft + 51).toFixed(1)}" y2="${(y + 5).toFixed(1)}" />
               <line x1="${(xLeft + 62).toFixed(1)}" y1="${(y - 5).toFixed(1)}" x2="${(xLeft + 67).toFixed(1)}" y2="${(y + 5).toFixed(1)}" />
             </g>
-            <!-- Złoto-czerwona banderola -->
             <rect x="${(xLeft + 24).toFixed(1)}" y="${(y - 5.7).toFixed(1)}" width="13" height="11.4" fill="#b91c1c" stroke="#facc15" stroke-width="1.3" />
             <circle cx="${(xLeft + 30.5).toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#facc15" />
-            <!-- Popiół i żar -->
             <path d="M ${(xLeft + 76).toFixed(1)} ${(y - 5.2).toFixed(1)} L ${(xLeft + 88).toFixed(1)} ${(y - 4.4).toFixed(1)} L ${(xLeft + 90).toFixed(1)} ${y.toFixed(1)} L ${(xLeft + 87).toFixed(1)} ${(y + 4.8).toFixed(1)} L ${(xLeft + 76).toFixed(1)} ${(y + 5.2).toFixed(1)} Z" fill="#9ca3af" stroke="#4b5563" stroke-width="1" />
             <path d="M ${(xLeft + 76).toFixed(1)} ${(y - 4.8).toFixed(1)} Q ${(xLeft + 80).toFixed(1)} ${y.toFixed(1)} ${(xLeft + 76).toFixed(1)} ${(y + 4.8).toFixed(1)}" fill="none" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" />
             <circle cx="${(xLeft + 78).toFixed(1)}" cy="${(y - 1).toFixed(1)}" r="1.4" fill="#fbbf24" />
@@ -971,16 +1740,12 @@
         const y = s.rimY - 5;
         out.top += `
           <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-22)">
-            <!-- Smuga dymu -->
             <path class="mb-steam" d="M 16 -5 Q 22 -14 15 -22 T 19 -34" fill="none" stroke="rgba(203,213,225,0.45)" stroke-width="1.5" stroke-linecap="round" />
-            <!-- Pomarańczowy filtr -->
             <rect x="-24" y="-3.8" width="21" height="7.6" rx="1.6" fill="#d97706" stroke="#92400e" stroke-width="1" />
             <g fill="#fbbf24" opacity="0.65">
               <circle cx="-19" cy="-1" r="0.9" /><circle cx="-13" cy="1.2" r="0.8" /><circle cx="-8" cy="-1.2" r="0.9" />
             </g>
-            <!-- Zgnieciony biały kawałek bibułki -->
             <path d="M -3 -3.8 L 8 -4.4 L 11 0 L 7 4 L -3 3.8 Z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="0.9" />
-            <!-- Zwęglona końcówka i popiół -->
             <path d="M 8 -4.2 L 15 -3.4 L 17 0.5 L 14 4 L 7 4 Z" fill="#475569" stroke="#1e293b" stroke-width="0.9" />
             <line x1="8" y1="-3.8" x2="7.5" y2="3.8" stroke="#7c2d12" stroke-width="1.6" />
             <circle cx="13" cy="0" r="1.3" fill="#f97316" opacity="0.85" />
@@ -999,7 +1764,6 @@
             <g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(-38)">
               <rect x="-17" y="-7.5" width="34" height="15" rx="7.5" fill="#4d7c0f" stroke="#365314" stroke-width="1.5" />
               <path d="M -11 -2 Q 0 -5 11 -2" fill="none" stroke="#65a30d" stroke-width="1.4" stroke-linecap="round" />
-              <!-- Charakterystyczne brodawki kiszonego -->
               <g fill="#84cc16">
                 <circle cx="-10" cy="2" r="1.5" /><circle cx="-3" cy="-3.5" r="1.4" />
                 <circle cx="3" cy="3" r="1.6" /><circle cx="10" cy="-2" r="1.4" />
@@ -1027,7 +1791,6 @@
               fill="none" stroke="#7c2d12" stroke-width="6.8" stroke-linecap="round" />
             <path d="M ${(xTop + 1).toFixed(1)} ${s.rimY} Q ${(xTop + 7).toFixed(1)} ${(s.rimY - 15).toFixed(1)} ${(xTop + 13).toFixed(1)} ${(s.rimY - 34).toFixed(1)}"
               fill="none" stroke="#d97706" stroke-width="1.7" stroke-dasharray="3 5" stroke-linecap="round" opacity="0.65" />
-            <!-- Zawinięta końcówka kabanosa -->
             <path d="M ${(xTop + 12).toFixed(1)} ${(s.rimY - 36).toFixed(1)} L ${(xTop + 16).toFixed(1)} ${(s.rimY - 41).toFixed(1)}" stroke="#451a03" stroke-width="2.4" stroke-linecap="round" />
           </g>
         `;
@@ -1221,7 +1984,7 @@
         return;
       }
 
-      // SŁOMKA BAMBUSOWA I STALOWA
+      // SŁOMKA BAMBUSOWA
       if (id === 'bamboo_straw') {
         const xBot = cx - w * 0.22;
         const xTop = cx + w * 0.14;
@@ -1594,8 +2357,126 @@
 
     let inner = '';
 
-    // Dedykowane miniatury 48x48 dla bekowych i specjalnych dodatków
-    if (id === 'cygaro') {
+    // Dedykowane miniatury 48x48 — Część 5
+    if (id === 'klucz_10') {
+      inner = `
+        <g transform="translate(24 24) rotate(-42)">
+          <rect x="-15" y="-3.5" width="24" height="7" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.2" />
+          <path d="M 6 -9 C 14 -10 18 -5 18 0 C 18 5 14 10 6 9 L 6 4 L 13 4 L 13 -4 L 6 -4 Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.2" />
+        </g>
+      `;
+    } else if (id === 'sruba_m12') {
+      inner = `
+        <g transform="translate(24 24) rotate(-32)">
+          <rect x="-14" y="-4" width="28" height="8" rx="1.5" fill="#94a3b8" stroke="#334155" stroke-width="1.2" />
+          <rect x="-19" y="-8" width="8" height="16" rx="1.8" fill="#cbd5e1" stroke="#334155" stroke-width="1.2" />
+          <rect x="4" y="-7.5" width="7.5" height="15" rx="1.5" fill="#e2e8f0" stroke="#334155" stroke-width="1.2" />
+        </g>
+      `;
+    } else if (id === 'zapalka') {
+      inner = `
+        <g transform="translate(24 25) rotate(-34)">
+          <rect x="-18" y="-2.2" width="26" height="4.4" rx="1" fill="#eab308" stroke="#92400e" stroke-width="0.9" />
+          <ellipse cx="11" cy="0" rx="5.5" ry="4" fill="#1e293b" stroke="#475569" stroke-width="1" />
+          <circle cx="10" cy="-0.8" r="1.4" fill="#f97316" />
+        </g>
+      `;
+    } else if (id === 'kostka_rosolowa') {
+      inner = `
+        <rect x="11" y="14" width="26" height="20" rx="3.5" fill="#ca8a04" stroke="#854d0e" stroke-width="1.6" />
+        <rect x="14" y="17" width="20" height="14" rx="2" fill="#eab308" opacity="0.65" />
+        <circle cx="19" cy="22" r="1.4" fill="#15803d" /><circle cx="28" cy="26" r="1.5" fill="#15803d" /><circle cx="29" cy="21" r="1.2" fill="#15803d" />
+      `;
+    } else if (id === 'parowka') {
+      inner = `
+        <line x1="12" y1="38" x2="36" y2="10" stroke="#ef4444" stroke-width="11" stroke-linecap="round" />
+        <line x1="12" y1="38" x2="36" y2="10" stroke="#f87171" stroke-width="8.5" stroke-linecap="round" />
+        <line x1="11" y1="36" x2="33" y2="10" stroke="#fee2e2" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+      `;
+    } else if (id === 'kaczuszka') {
+      inner = `
+        <path d="M 10 31 C 9 24 16 22 23 24 C 28 25 32 23 37 21 C 41 26 39 35 32 37 L 16 37 C 11 37 10 34 10 31 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.3" />
+        <circle cx="18" cy="18" r="7.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.3" />
+        <path d="M 11 18 L 5 20 L 11 22 Z" fill="#f97316" stroke="#c2410c" stroke-width="1" />
+        <circle cx="15.5" cy="16.5" r="1.4" fill="#111827" />
+      `;
+    } else if (id === 'kolo_ratunkowe') {
+      inner = `
+        <circle cx="24" cy="24" r="14" fill="none" stroke="#f8fafc" stroke-width="7.5" />
+        <circle cx="24" cy="24" r="14" fill="none" stroke="#ef4444" stroke-width="7.5" stroke-dasharray="11 11" />
+      `;
+    } else if (id === 'gumowa_rekawiczka') {
+      inner = `
+        <path d="M 16 38 L 13 24 C 12 18 17 17 18 23 L 19 14 C 19 8 24 8 24 15 L 25 12 C 25 6 30 6 30 13 L 31 16 C 32 11 36 12 35 19 L 34 29 L 39 25 C 42 23 44 27 40 31 L 32 38 Z"
+          fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.4" stroke-linejoin="round" />
+      `;
+    } else if (id === 'marshmallow') {
+      inner = `
+        <rect x="9" y="21" width="15" height="12" rx="4" transform="rotate(-12 16 27)" fill="#fffdf7" stroke="#cbd5e1" stroke-width="1.3" />
+        <rect x="23" y="16" width="15" height="12" rx="4" transform="rotate(14 30 22)" fill="#fce7f3" stroke="#fbcfe8" stroke-width="1.3" />
+      `;
+    } else if (id === 'cytryna_w_cukrze') {
+      inner = `
+        ${drawCitrusWheel(24, 24, 15, '#eab308', '#fef08a')}
+        <path d="M 24 11 A 13 13 0 0 0 24 37 Z" fill="rgba(255,255,255,0.58)" />
+        <path d="M 24 11 A 13 13 0 0 1 24 37 Z" fill="rgba(69,26,3,0.68)" />
+      `;
+    } else if (id === 'lisc_laurowy') {
+      inner = `
+        <g transform="translate(24 24) rotate(-32)">
+          <path d="M -18 0 C -10 -9 10 -9 18 0 C 10 9 -10 9 -18 0 Z" fill="#4d7c0f" stroke="#365314" stroke-width="1.5" />
+          <line x1="-15" y1="0" x2="15" y2="0" stroke="#a3e635" stroke-width="1.3" />
+        </g>
+      `;
+    } else if (id === 'paluszki_slone') {
+      inner = `
+        <line x1="12" y1="39" x2="30" y2="9" stroke="#b45309" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="20" y1="39" x2="38" y2="11" stroke="#d97706" stroke-width="4.2" stroke-linecap="round" />
+        <circle cx="21" cy="24" r="1.4" fill="#ffffff" /><circle cx="30" cy="23" r="1.4" fill="#ffffff" />
+      `;
+    } else if (id === 'chipsy_solone') {
+      inner = `
+        <path d="M 8 28 Q 16 12 30 16 Q 40 22 32 34 Q 18 38 8 28 Z" fill="#eab308" stroke="#a16207" stroke-width="1.5" />
+        <path d="M 14 23 Q 24 10 36 16 Q 40 26 28 32 Q 16 30 14 23 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.4" />
+      `;
+    } else if (id === 'cebula_plaster') {
+      inner = `
+        <circle cx="24" cy="24" r="15" fill="#f8fafc" stroke="#9333ea" stroke-width="2.6" />
+        <circle cx="24" cy="24" r="10.5" fill="none" stroke="#c084fc" stroke-width="1.8" />
+        <circle cx="24" cy="24" r="6" fill="none" stroke="#a855f7" stroke-width="1.5" />
+      `;
+    } else if (id === 'sledzik') {
+      inner = `
+        <line x1="9" y1="39" x2="39" y2="9" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
+        <ellipse cx="24" cy="24" rx="13" ry="8.5" transform="rotate(-40 24 24)" fill="#94a3b8" stroke="#475569" stroke-width="1.5" />
+        <circle cx="24" cy="24" r="3.6" fill="#f8fafc" />
+      `;
+    } else if (id === 'ogorek_malosolny') {
+      inner = `
+        <line x1="9" y1="39" x2="39" y2="9" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
+        <g transform="translate(24 24) rotate(-42)">
+          <rect x="-14" y="-6.5" width="28" height="13" rx="6.5" fill="#65a30d" stroke="#3f6212" stroke-width="1.4" />
+          <rect x="-10" y="-4" width="20" height="4.5" rx="2" fill="#bef264" opacity="0.6" />
+        </g>
+      `;
+    } else if (id === 'korek_szampan') {
+      inner = `
+        <path d="M 16 24 L 19 38 Q 24 41 29 38 L 32 24 Z" fill="#b45309" stroke="#78350f" stroke-width="1.4" />
+        <ellipse cx="24" cy="19" rx="11" ry="7.5" fill="#d97706" stroke="#78350f" stroke-width="1.4" />
+      `;
+    } else if (id === 'smar_rim') {
+      inner = `
+        <line x1="6" y1="22" x2="42" y2="22" stroke="#1e293b" stroke-width="6" stroke-linecap="round" />
+        <path d="M 14 22 L 15 32 Q 16.5 34 18 32 L 19 22 Z" fill="#0f172a" />
+        <path d="M 30 22 L 31 35 Q 32.5 37 34 35 L 35 22 Z" fill="#0f172a" />
+      `;
+    } else if (id === 'rdza_rim') {
+      inner = `
+        <line x1="6" y1="24" x2="42" y2="24" stroke="#9a3412" stroke-width="5.5" stroke-linecap="round" />
+        <circle cx="12" cy="21" r="2.2" fill="#ea580c" /><circle cx="20" cy="26" r="2.2" fill="#7c2d12" />
+        <circle cx="28" cy="21" r="2.3" fill="#b45309" /><circle cx="36" cy="26" r="2.1" fill="#ea580c" />
+      `;
+    } else if (id === 'cygaro') {
       inner = `
         <g transform="translate(24 26) rotate(-24)">
           <rect x="-18" y="-4.5" width="28" height="9" rx="4" fill="#78350f" stroke="#451a03" stroke-width="1.2" />
