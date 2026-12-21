@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme-sync="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090e" />
+  <title>MECEPY BAR — Katalog Drinków, Kreator i Mój Barek</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <div class="mb-bg-glow" aria-hidden="true"></div>
+
+  <!-- GÓRNY PASEK HUD -->
+  <header class="mb-hud">
+    <div class="mb-hud-inner">
+      <div class="mb-hud-left">
+        <a href="../" class="mb-back-btn" title="Wróć na stronę główną" aria-label="Wróć na stronę główną">
+          <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </a>
+
+        <div class="mb-brand">
+          <div class="mb-brand-title">
+            <span class="mb-brand-dot" aria-hidden="true"></span>
+            <span>MECEPY BAR</span>
+          </div>
+          <div class="mb-brand-sub" id="hudLibraryStatus">Ładowanie biblioteki...</div>
+        </div>
+      </div>
+
+      <div class="mb-hud-right">
+        <!-- Przełącznik trybu 0% (tylko bezalkoholowe) -->
+        <button type="button" class="mb-hud-btn mb-zero-btn" id="btnZeroMode" aria-pressed="false" title="Pokaż wyłącznie drinki bezalkoholowe 0%">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12.5l2 2 4.5-5"/></svg>
+          <span>Tylko 0%</span>
+        </button>
+
+        <!-- Guzik synchronizacji z motywy.js ze strony głównej -->
+        <button type="button" class="mb-hud-btn is-active" id="btnThemeSync" aria-pressed="true" title="Włącz lub wyłącz motyw ze strony głównej (motywy.js)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2 2 0 0 1 2-2h2.2A4.5 4.5 0 0 0 21 9c0-3.3-4-6-9-6z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/></svg>
+          <span class="mb-hud-label" id="themeSyncLabel">Motyw: WŁ</span>
+        </button>
+
+        <!-- Skrót do Ulubionych -->
+        <button type="button" class="mb-hud-btn" id="btnHudFavs" title="Pokaż ulubione drinki" aria-label="Ulubione drinki">
+          <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="mb-pill-num" id="hudFavCount">0</span>
+        </button>
+
+        <!-- Skrót do Mojego Barku -->
+        <button type="button" class="mb-hud-btn" id="btnHudBar" data-view="bar" title="Przejdź do Mojego Barku">
+          <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 19V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12"/><line x1="6" y1="11" x2="18" y2="11"/><line x1="10" y1="8" x2="10" y2="8.01"/><line x1="14" y1="8" x2="14" y2="8.01"/></svg>
+          <span class="mb-hud-label">Barek</span>
+          <span class="mb-pill-num" id="hudBarCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- GŁÓWNA RAMA APLIKACJI -->
+  <div class="mb-shell">
+    <!-- PANEL BOCZNY (DESKTOP) -->
+    <aside class="mb-sidebar mb-panel" aria-label="Nawigacja główna">
+      <div class="mb-nav-group">
+        <div class="mb-nav-label">SEGMENTY</div>
+
+        <button type="button" class="mb-nav-btn active" data-view="catalog">
+          <span class="mb-nav-left">
+            <span class="mb-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 22h8"/><path d="M12 15v7"/><path d="M5 3h14l-7 12L5 3z"/></svg>
+            </span>
+            <span>Katalog drinków</span>
+          </span>
+          <span class="mb-nav-pill" id="navCatalogCount">0</span>
+        </button>
+
+        <button type="button" class="mb-nav-btn" data-view="creator">
+          <span class="mb-nav-left">
+            <span class="mb-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v5l-4.5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 8V3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg>
+            </span>
+            <span>Kreator drinka</span>
+          </span>
+          <span class="mb-nav-pill" id="navCustomCount">0</span>
+        </button>
+
+        <button type="button" class="mb-nav-btn" data-view="bar">
+          <span class="mb-nav-left">
+            <span class="mb-nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            </span>
+            <span>Mój Barek</span>
+          </span>
+          <span class="mb-nav-pill" id="navBarCount">0</span>
+        </button>
+      </div>
+
+      <!-- Karta szybkich statystyk biblioteki -->
+      <div class="mb-side-box">
+        <div class="mb-nav-label" style="padding:0;">BIBLIOTEKA .TXT</div>
+        <div class="mb-side-stat"><span>Przepisy</span><strong id="sideStatDrinks">0</strong></div>
+        <div class="mb-side-stat"><span>Składniki</span><strong id="sideStatIngs">0</strong></div>
+        <div class="mb-side-stat"><span>Szklanki</span><strong id="sideStatGlasses">0</strong></div>
+        <div class="mb-side-stat"><span>Dodatki</span><strong id="sideStatGarnishes">0</strong></div>
+        <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnReloadTxt" style="width:100%;margin-top:4px;">
+          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span>Wczytaj plik .TXT</span>
+        </button>
+      </div>
+
+      <!-- Informacja o aktywnym motywie ze strony głównej -->
+      <div class="mb-season-chip" id="sidebarThemeChip">
+        <span class="mb-season-dot" aria-hidden="true"></span>
+        <span id="sidebarThemeName">Motyw domyślny</span>
+      </div>
+    </aside>
+
+    <!-- GŁÓWNA ZAWARTOŚĆ -->
+    <main class="mb-main mb-panel">
+
+      <!-- ================================================================
+           SEGMENT 1: KATALOG DRINKÓW (300+ PRZEPISÓW)
+           ================================================================ -->
+      <section class="mb-view active" id="view-catalog" aria-labelledby="titleCatalog">
+        <div class="mb-view-head">
+          <div>
+            <h1 class="mb-view-title" id="titleCatalog">Katalog drinków</h1>
+            <p class="mb-view-desc">Przeglądaj przepisy z całego świata, sortuj po mocy lub trudności i sprawdzaj skład warstwowy w szklance.</p>
+          </div>
+          <div class="mb-btn-row">
+            <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnRandomCatalog">
+              <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              <span>Losuj drinka</span>
+            </button>
+            <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnToggleFavFilter" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+              <span>Ulubione</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pasek wyszukiwania, sortowania i filtrów -->
+        <div class="mb-box">
+          <div class="mb-toolbar">
+            <div class="mb-search-wrap">
+              <svg class="mb-search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="catSearch" class="mb-input mb-input-search" placeholder="Szukaj drinka, składnika, kraju lub smaku (np. rum, Polska, kwaśny)..." />
+            </div>
+
+            <select id="catSort" class="mb-select" style="width:auto;min-width:210px;" aria-label="Sortowanie">
+              <option value="alpha_asc">Alfabetycznie (A–Z)</option>
+              <option value="alpha_desc">Alfabetycznie (Z–A)</option>
+              <option value="diff_asc">Trudność: od najprostszych</option>
+              <option value="diff_desc">Trudność: od barmańskich</option>
+              <option value="abv_asc">Moc %: od najsłabszych (0%)</option>
+              <option value="abv_desc">Moc %: od najmocniejszych</option>
+              <option value="ing_asc">Liczba składników: najmniej</option>
+              <option value="vol_desc">Objętość: największe (ml)</option>
+            </select>
+
+            <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCatResetFilters">Wyczyść filtry</button>
+          </div>
+
+          <!-- Podział na prostotę wykonania -->
+          <div class="mb-filter-row">
+            <span class="mb-filter-lbl">Trudność:</span>
+            <div class="mb-chips" id="catDiffChips">
+              <button type="button" class="mb-chip active" data-diff="all">Wszystkie</button>
+              <button type="button" class="mb-chip mb-diff-1" data-diff="1">1 · Banalny</button>
+              <button type="button" class="mb-chip mb-diff-2" data-diff="2">2 · Łatwy</button>
+              <button type="button" class="mb-chip mb-diff-3" data-diff="3">3 · Średni</button>
+              <button type="button" class="mb-chip mb-diff-4" data-diff="4">4 · Barmański</button>
+            </div>
+          </div>
+
+          <!-- Baza alkoholowa / 0% -->
+          <div class="mb-filter-row">
+            <span class="mb-filter-lbl">Baza:</span>
+            <div class="mb-chips" id="catBaseChips"></div>
+          </div>
+
+          <!-- Filtry szczegółowe -->
+          <div class="mb-select-grid">
+            <select id="catCountryFilter" class="mb-select" aria-label="Kraj pochodzenia">
+              <option value="all">Kraj: Wszystkie</option>
+            </select>
+            <select id="catMethodFilter" class="mb-select" aria-label="Metoda przygotowania">
+              <option value="all">Metoda: Wszystkie</option>
+              <option value="no_shaker">Bez shakera (proste)</option>
+              <option value="budowany">Budowany w szklance</option>
+              <option value="mieszany">Mieszany łyżką</option>
+              <option value="shaker">Wstrząsany (Shaker)</option>
+              <option value="warstwowy">Warstwowy</option>
+              <option value="blender">Blendowany (Frozen)</option>
+              <option value="na_cieplo">Na ciepło</option>
+            </select>
+            <select id="catGlassFilter" class="mb-select" aria-label="Typ szklanki">
+              <option value="all">Szkło: Wszystkie</option>
+            </select>
+            <select id="catTasteFilter" class="mb-select" aria-label="Profil smakowy">
+              <option value="all">Smak: Wszystkie</option>
+              <option value="orzezwiajacy">Orzeźwiający</option>
+              <option value="slodki">Słodki</option>
+              <option value="kwasny">Kwaśny / Cytrusowy</option>
+              <option value="gorzki">Gorzki / Wytrawny</option>
+              <option value="kremowy">Kremowy / Deserowy</option>
+              <option value="owocowy">Owocowy / Tropikalny</option>
+              <option value="kawowy">Kawowy</option>
+              <option value="pikantny">Pikantny / Korzenny</option>
+              <option value="shot">Shoty</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-results-bar">
+          <span id="catResultsInfo">Wyświetlono 0 drinków</span>
+          <span class="mb-results-hint">Kliknij kartę, aby zobaczyć warstwy, proporcje i instrukcję</span>
+        </div>
+
+        <div class="mb-drink-grid" id="catGrid"></div>
+      </section>
+
+      <!-- ================================================================
+           SEGMENT 2: KREATOR DRINKA (WŁASNE MIKSY + ANIMACJE NALEWANIA)
+           ================================================================ -->
+      <section class="mb-view" id="view-creator" aria-labelledby="titleCreator">
+        <div class="mb-view-head">
+          <div>
+            <h1 class="mb-view-title" id="titleCreator">Kreator własnego drinka</h1>
+            <p class="mb-view-desc">Nalewaj składniki z animacją płynu, dodawaj lód i dekoracje. Szklanka automatycznie powiększy się, gdy przekroczysz jej pojemność.</p>
+          </div>
+          <div class="mb-btn-row">
+            <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCrUndo" disabled>
+              <svg viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+              <span>Cofnij</span>
+            </button>
+            <button type="button" class="mb-btn mb-btn-danger mb-btn-sm" id="btnCrClear" disabled>
+              <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              <span>Wylej</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-creator-split">
+          <!-- LEWA KOLUMNA: SCENA SZKLANKI I PARAMETRY NA ŻYWO -->
+          <div class="mb-creator-left">
+            <div class="mb-stage" id="creatorStage">
+              <div class="mb-stage-top">
+                <span class="mb-tag" id="crStatGlass">Szklanka</span>
+                <div class="mb-seg" id="crModeSeg" role="group" aria-label="Tryb płynu">
+                  <button type="button" class="mb-seg-btn active" data-cr-mode="mixed">Wymieszany</button>
+                  <button type="button" class="mb-seg-btn" data-cr-mode="layered">Warstwy</button>
+                  <button type="button" class="mb-seg-btn" data-cr-mode="gradient">Gradient</button>
+                </div>
+              </div>
+
+              <!-- Miejsce na wizualizację SVG + animowany strumień nalewania -->
+              <div class="mb-glass-arena" id="creatorGlassMount"></div>
+
+              <!-- Powiadomienie o automatycznym powiększeniu szkła -->
+              <div class="mb-scale-notice" id="creatorScaleNotice" style="display:none;"></div>
+
+              <!-- Pasek zapełnienia pojemności -->
+              <div class="mb-vol-wrap">
+                <div class="mb-vol-head">
+                  <span>Zapełnienie naczynia</span>
+                  <strong id="crStatVol">0 / 260 ml</strong>
+                </div>
+                <div class="mb-bar-track">
+                  <div class="mb-bar-fill" id="crVolFill" style="width:0%;"></div>
+                </div>
+              </div>
+
+              <!-- 3 metryki na żywo -->
+              <div class="mb-cr-metrics">
+                <div class="mb-metric-tile">
+                  <span>Szacowana moc</span>
+                  <strong id="crStatAbv" style="color:var(--c-alkohol);">0.0% ABV</strong>
+                </div>
+                <div class="mb-metric-tile">
+                  <span>Składniki</span>
+                  <strong id="crStatCount">0</strong>
+                </div>
+                <div class="mb-metric-tile">
+                  <span>Trudność</span>
+                  <strong id="crStatDiff" style="color:var(--d-1);">Banalny</strong>
+                </div>
+              </div>
+
+              <!-- Lód + przełącznik Auto-rozmiaru szkła -->
+              <div class="mb-cr-options">
+                <div class="mb-filter-row" style="width:100%;">
+                  <span class="mb-filter-lbl">Lód:</span>
+                  <div class="mb-chips" id="crIceSeg">
+                    <button type="button" class="mb-chip" data-cr-ice="none">Brak</button>
+                    <button type="button" class="mb-chip active" data-cr-ice="cubes">Kostki</button>
+                    <button type="button" class="mb-chip" data-cr-ice="big_cube">Duża bryła</button>
+                    <button type="button" class="mb-chip" data-cr-ice="crushed">Kruszony</button>
+                    <button type="button" class="mb-chip" data-cr-ice="frozen">Frozen</button>
+                  </div>
+                </div>
+
+                <label class="mb-toggle-row" for="crAutoScale">
+                  <div>
+                    <div class="mb-toggle-title">Auto-rozmiar szkła</div>
+                    <div class="mb-toggle-sub">Automatycznie zmienia szklankę na większą przy przepełnieniu</div>
+                  </div>
+                  <span class="mb-switch">
+                    <input type="checkbox" id="crAutoScale" checked />
+                    <span class="mb-slider"></span>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Akcje końcowe Kreatora -->
+              <div class="mb-btn-row" style="width:100%;justify-content:center;">
+                <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCrReplay">
+                  <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>Odtwórz nalewanie</span>
+                </button>
+                <button type="button" class="mb-btn mb-btn-ok mb-btn-sm" id="btnCrSave" disabled>
+                  <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  <span>Zapisz przepis</span>
+                </button>
+                <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnCrGenTxt" disabled>
+                  <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  <span>Generuj .TXT</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Lista wlanych składników i dodatków -->
+            <div class="mb-box">
+              <div class="mb-box-head">
+                <span class="mb-box-label">Aktualna zawartość szklanki</span>
+                <span class="mb-muted-sm" id="crRecipeMatchHint"></span>
+              </div>
+              <div class="mb-poured-list" id="crPouredList">
+                <div class="mb-empty-sm">Wybierz składniki po prawej stronie, aby zacząć nalewanie.</div>
+              </div>
+              <div class="mb-active-garnishes" id="crActiveGarnishes"></div>
+            </div>
+          </div>
+
+          <!-- PRAWA KOLUMNA: SKŁADNIKI, SZKŁO, DODATKI I ZAPISANE PRZEPISY -->
+          <div class="mb-box mb-creator-right">
+            <div class="mb-seg" id="crRightTabs" style="width:100%;flex-wrap:wrap;">
+              <button type="button" class="mb-seg-btn active" data-cr-tab="ingredients" style="flex:1;">Składniki</button>
+              <button type="button" class="mb-seg-btn" data-cr-tab="garnishes" style="flex:1;">Dodatki</button>
+              <button type="button" class="mb-seg-btn" data-cr-tab="glass" style="flex:1;">Szklanka</button>
+              <button type="button" class="mb-seg-btn" data-cr-tab="saved" style="flex:1;">Moje (<span id="crSavedTabCount">0</span>)</button>
+            </div>
+
+            <!-- Wybór dawki nalewania (widoczny dla zakładki Składniki) -->
+            <div id="crDoseWrap" class="mb-dose-bar">
+              <span class="mb-filter-lbl">Porcja na kliknięcie:</span>
+              <div class="mb-seg" id="crDoseSeg">
+                <button type="button" class="mb-seg-btn" data-dose="10">+10 ml</button>
+                <button type="button" class="mb-seg-btn" data-dose="20">+20 ml</button>
+                <button type="button" class="mb-seg-btn active" data-dose="40">+40 ml</button>
+                <button type="button" class="mb-seg-btn" data-dose="60">+60 ml</button>
+                <button type="button" class="mb-seg-btn" data-dose="fill">Dopełnij</button>
+              </div>
+            </div>
+
+            <!-- Wyszukiwarka + kolorowe kategorie -->
+            <div id="crFilterWrap" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="mb-search-wrap">
+                <svg class="mb-search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="crPickerSearch" class="mb-input mb-input-search" placeholder="Filtruj składniki, alkohole lub dodatki..." />
+              </div>
+              <div class="mb-chips" id="crCatChips"></div>
+            </div>
+
+            <!-- Siatka wyboru składników / dodatków / szkła -->
+            <div class="mb-picker-grid" id="crPickerGrid"></div>
+
+            <!-- Panel zapisanych własnych drinków -->
+            <div id="crSavedPane" style="display:none;flex-direction:column;gap:10px;">
+              <div class="mb-box-head">
+                <span class="mb-muted-sm">Twoje autorskie przepisy zapisane w tej przeglądarce</span>
+                <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnExportAllCustom" disabled>Pobierz wszystkie (.txt)</button>
+              </div>
+              <div class="mb-saved-list" id="crSavedList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SEGMENT 3: MÓJ BAREK (CO MAM W KUCHNI / LODÓWCE)
+           ================================================================ -->
+      <section class="mb-view" id="view-bar" aria-labelledby="titleBar">
+        <div class="mb-view-head">
+          <div>
+            <h1 class="mb-view-title" id="titleBar">Mój Barek</h1>
+            <p class="mb-view-desc">Zaznacz alkohole, soki i dodatki, które masz w kuchni lub lodówce — pokażemy wszystkie drinki, które zrobisz od razu.</p>
+          </div>
+          <div class="mb-btn-row">
+            <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnBarRandomReady" disabled>
+              <svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+              <span>Losuj z gotowych</span>
+            </button>
+            <button type="button" class="mb-btn mb-btn-danger mb-btn-sm" id="btnBarClear" disabled>Wyczyść barek</button>
+          </div>
+        </div>
+
+        <!-- Wybór składników w kuchni / lodówce -->
+        <div class="mb-box">
+          <div class="mb-box-head">
+            <span class="mb-box-label">Zaznaczone w Twoim barku: <strong id="barSelectedCount" style="color:var(--mb-accent);">0</strong></span>
+            <div class="mb-chips" id="barPresets">
+              <button type="button" class="mb-chip" data-bar-preset="kitchen">+ Podstawy z kuchni</button>
+              <button type="button" class="mb-chip" data-bar-preset="party">+ Klasyczna domówka</button>
+              <button type="button" class="mb-chip" data-bar-preset="tropical">+ Zestaw tropikalny</button>
+              <button type="button" class="mb-chip" data-bar-preset="zero">+ Zestaw 0%</button>
+            </div>
+          </div>
+
+          <div class="mb-toolbar">
+            <div class="mb-search-wrap">
+              <svg class="mb-search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="barSearch" class="mb-input mb-input-search" placeholder="Wpisz co masz w domu (np. wódka, cola, sok pomarańczowy, limonka)..." />
+            </div>
+          </div>
+
+          <div class="mb-chips" id="barCatTabs"></div>
+          <div class="mb-bar-ing-grid" id="barIngGrid"></div>
+
+          <div class="mb-bar-toggles">
+            <label class="mb-toggle-row" for="barIgnoreGarnish">
+              <div>
+                <div class="mb-toggle-title">Ignoruj brakujące dekoracje</div>
+                <div class="mb-toggle-sub">Brak samej wisienki, oliwki lub parasolki nie ukrywa gotowego drinka</div>
+              </div>
+              <span class="mb-switch">
+                <input type="checkbox" id="barIgnoreGarnish" checked />
+                <span class="mb-slider"></span>
+              </span>
+            </label>
+
+            <label class="mb-toggle-row" for="barUseSubs">
+              <div>
+                <div class="mb-toggle-title">Akceptuj bliskie zamienniki</div>
+                <div class="mb-toggle-sub">Np. sok z cytryny zamiast limonki lub rum złoty zamiast białego</div>
+              </div>
+              <span class="mb-switch">
+                <input type="checkbox" id="barUseSubs" checked />
+                <span class="mb-slider"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Asystent Zakupów (co dokupić, żeby odblokować najwięcej drinków) -->
+        <div class="mb-box mb-shopping-box" id="barShoppingBox">
+          <div class="mb-box-head">
+            <span class="mb-box-label" style="color:var(--mb-ok);">Asystent zakupów — co warto dokupić?</span>
+            <span class="mb-muted-sm">Kliknij składnik, aby dodać go do Mojego Barku</span>
+          </div>
+          <div class="mb-shopping-list" id="barShoppingList"></div>
+        </div>
+
+        <!-- Zakładki wyników dopasowania -->
+        <div class="mb-box">
+          <div class="mb-box-head">
+            <div class="mb-seg" id="barResTabs" style="flex-wrap:wrap;">
+              <button type="button" class="mb-seg-btn active" data-bar-res="ready">Zrobisz teraz (<span id="barCntReady">0</span>)</button>
+              <button type="button" class="mb-seg-btn" data-bar-res="miss1">Brakuje 1 składnika (<span id="barCntMiss1">0</span>)</button>
+              <button type="button" class="mb-seg-btn" data-bar-res="miss2">Brakuje 2 składników (<span id="barCntMiss2">0</span>)</button>
+            </div>
+            <select id="barResultSort" class="mb-select" style="width:auto;min-width:190px;" aria-label="Sortowanie wyników">
+              <option value="diff_asc">Trudność: najprostsze</option>
+              <option value="abv_asc">Moc %: najsłabsze</option>
+              <option value="abv_desc">Moc %: najmocniejsze</option>
+              <option value="alpha_asc">Alfabetycznie (A–Z)</option>
+            </select>
+          </div>
+
+          <div class="mb-drink-grid" id="barResultsGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- DOLNA NAWIGACJA MOBILNA -->
+  <nav class="mb-bottom-nav" aria-label="Nawigacja mobilna">
+    <button type="button" class="mb-bnav-btn active" data-view="catalog">
+      <svg viewBox="0 0 24 24"><path d="M8 22h8"/><path d="M12 15v7"/><path d="M5 3h14l-7 12L5 3z"/></svg>
+      <span>Katalog</span>
+    </button>
+    <button type="button" class="mb-bnav-btn" data-view="creator">
+      <svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v5l-4.5 9a2 2 0 0 0 1.8 3h9.4a2 2 0 0 0 1.8-3L14 8V3"/><line x1="7.5" y1="14" x2="16.5" y2="14"/></svg>
+      <span>Kreator</span>
+    </button>
+    <button type="button" class="mb-bnav-btn" data-view="bar">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+      <span>Mój Barek</span>
+    </button>
+  </nav>
+
+  <footer class="mb-footer">
+    MECEPY BAR — interaktywny katalog drinków, kreator z animacją nalewania i wyszukiwarka składników. Baza w jednym pliku biblioteka.txt.
+  </footer>
+
+  <!-- ================================================================
+       MODAL 1: SZCZEGÓŁY DRINKA (WIZUALIZACJA, WARSTWY, PORCJE, SKŁAD)
+       ================================================================ -->
+  <div class="mb-modal-backdrop" id="drinkModal" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+    <div class="mb-modal-box mb-modal-wide">
+      <div class="mb-modal-head">
+        <div>
+          <h2 class="mb-modal-title" id="dmTitle">Nazwa drinka</h2>
+          <div class="mb-card-badges" id="dmBadges" style="margin-top:5px;"></div>
+        </div>
+        <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCloseDrinkModal">Zamknij</button>
+      </div>
+
+      <div class="mb-dm-split">
+        <!-- Lewa strona modalu: szklanka + sterowanie wizualizacją -->
+        <div class="mb-dm-visual">
+          <div class="mb-glass-arena mb-glass-arena-lg" id="dmVisualMount"></div>
+          <div class="mb-btn-row" style="justify-content:center;">
+            <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnDmToggleLayers">Rozbij na warstwy</button>
+            <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnDmPourAnim">Nalej krok po kroku</button>
+          </div>
+          <div class="mb-dm-legend" id="dmLayerLegend"></div>
+        </div>
+
+        <!-- Prawa strona modalu: porcje, metryki, składniki, instrukcja -->
+        <div class="mb-dm-info">
+          <div class="mb-dm-metrics" id="dmMetrics"></div>
+
+          <div class="mb-box" style="padding:11px 12px;">
+            <div class="mb-box-head">
+              <span class="mb-box-label">Składniki</span>
+              <div class="mb-seg" id="dmPortionSeg" aria-label="Przelicznik porcji">
+                <button type="button" class="mb-seg-btn active" data-portion="1">1×</button>
+                <button type="button" class="mb-seg-btn" data-portion="2">2×</button>
+                <button type="button" class="mb-seg-btn" data-portion="4">4×</button>
+                <button type="button" class="mb-seg-btn" data-portion="pitcher">1 L</button>
+              </div>
+            </div>
+            <div class="mb-dm-ing-list" id="dmIngList"></div>
+            <div class="mb-dm-garnish-row" id="dmGarnishList"></div>
+          </div>
+
+          <div class="mb-box" style="padding:11px 12px;">
+            <span class="mb-box-label">Sposób przygotowania</span>
+            <p class="mb-dm-instructions" id="dmInstructions"></p>
+          </div>
+
+          <div class="mb-btn-row" style="justify-content:flex-end;">
+            <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnDmCopyMissing">Kopiuj brakujące</button>
+            <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnDmLoadCreator">Otwórz w Kreatorze</button>
+            <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnDmFav">Dodaj do ulubionych</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL 2: GENERATOR LINIJKI DO biblioteka.txt
+       ================================================================ -->
+  <div class="mb-modal-backdrop" id="txtGenModal" role="dialog" aria-modal="true" aria-labelledby="tgTitle">
+    <div class="mb-modal-box">
+      <div class="mb-modal-head">
+        <h2 class="mb-modal-title" id="tgTitle">Generuj wpis do biblioteka.txt</h2>
+        <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCloseTxtModal">Zamknij</button>
+      </div>
+      <p class="mb-modal-text">Uzupełnij szczegóły swojego drinka z Kreatora. Otrzymasz gotową linijkę do wklejenia na końcu sekcji <strong>[DRINKI]</strong> w pliku <code>biblioteka.txt</code>.</p>
+
+      <div class="mb-grid-2">
+        <input type="text" id="tgName" class="mb-input" placeholder="Nazwa drinka (np. Mój Specjał)" />
+        <input type="text" id="tgCountry" class="mb-input" placeholder="Kraj (np. Polska)" value="Polska" />
+      </div>
+
+      <div class="mb-grid-2">
+        <select id="tgDiff" class="mb-select">
+          <option value="1">Trudność 1 · Banalny</option>
+          <option value="2" selected>Trudność 2 · Łatwy</option>
+          <option value="3">Trudność 3 · Średni</option>
+          <option value="4">Trudność 4 · Barmański</option>
+        </select>
+        <select id="tgMethod" class="mb-select">
+          <option value="budowany">Metoda: Budowany</option>
+          <option value="mieszany">Metoda: Mieszany</option>
+          <option value="shaker">Metoda: Shaker</option>
+          <option value="warstwowy">Metoda: Warstwowy</option>
+          <option value="blender">Metoda: Blender</option>
+          <option value="na_cieplo">Metoda: Na ciepło</option>
+        </select>
+      </div>
+
+      <input type="text" id="tgTags" class="mb-input" placeholder="Tagi po przecinku (np. slodki, owocowy, autorski)" />
+      <input type="text" id="tgInstructions" class="mb-input" placeholder="Krótka instrukcja wykonania..." />
+
+      <textarea id="tgOutput" class="mb-textarea" readonly></textarea>
+
+      <div class="mb-modal-actions">
+        <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnTgAddSession">Dodaj do Katalogu (sesja)</button>
+        <button type="button" class="mb-btn mb-btn-accent" id="btnTgCopy">Kopiuj linijkę .TXT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL 3: AWARYJNE WCZYTANIE biblioteka.txt (LOKALNE file:// LUB RĘCZNE)
+       ================================================================ -->
+  <div class="mb-modal-backdrop" id="offlineModal" role="dialog" aria-modal="true" aria-labelledby="offTitle">
+    <div class="mb-modal-box">
+      <div class="mb-modal-head">
+        <h2 class="mb-modal-title" id="offTitle">Wczytaj plik biblioteka.txt</h2>
+        <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCloseOfflineModal">Zamknij</button>
+      </div>
+      <p class="mb-modal-text" id="offlineMsg">
+        Wskaż plik <code>biblioteka.txt</code> z dysku, aby załadować lub podmienić bazę drinków, składników, szkła i dodatków w tej sesji.
+      </p>
+      <input type="file" id="offlineFileInput" accept=".txt,text/plain" style="display:none;" />
+      <div class="mb-modal-actions">
+        <button type="button" class="mb-btn mb-btn-accent" id="btnOfflinePick">Wybierz biblioteka.txt z dysku</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KONTENER POWIADOMIEŃ TOAST -->
+  <div class="mb-toast-host" id="mbToastHost" aria-live="polite"></div>
+
+  <!-- INTEGRACJA Z MOTYWAMI STRONY GŁÓWNEJ (BEZPIECZNY FALLBACK) -->
+  <script src="../motywy.js" defer onerror="this.dataset.missing='1'"></script>
+
+  <!-- MODUŁY APLIKACJI (KOLEJNOŚĆ ŁADOWANIA MA ZNACZENIE) -->
+  <script src="art-svg.js?v=1"></script>
+  <script src="parser.js?v=1"></script>
+  <script src="visualizer.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
