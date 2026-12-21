@@ -1,0 +1,565 @@
+# ==========================================================================
+# MECEPY BAR — GŁÓWNA BIBLIOTEKA DANYCH (biblioteka.txt)
+# Separator pól: |   Komentarze zaczynają się od #
+# ==========================================================================
+
+[SZKLO]
+# id | Nazwa | Pojemność_ml | Typ_SVG | Kolor_akcentu | AutoSkala | Opis
+shot | Kieliszek Shot | 50 | shot | #f59e0b | tak | Mały kieliszek z grubym dnem do szybkich shotów i kompozycji warstwowych.
+shooter | Wysoki Shooter | 75 | shooter | #fb923c | tak | Smukły kieliszek do dłuższych i wielowarstwowych shotów imprezowych.
+martini | Kieliszek Martini | 170 | martini | #38bdf8 | nie | Klasyczny stożkowy kieliszek na wysokiej nóżce do koktajli serwowanych bez lodu.
+flute | Szampanówka Flute | 180 | flute | #fde047 | nie | Wąski kieliszek długo utrzymujący bąbelki w drinkach z winem musującym.
+coupe | Kieliszek Coupe | 200 | coupe | #a78bfa | tak | Szeroka, elegancka czasza na nóżce do koktajli wstrząsanych w shakerze.
+rocks | Szklanka Rocks | 260 | rocks | #f59e0b | tak | Niska, ciężka szklanka Old Fashioned do krótkich drinków na dużej bryle lodu.
+irish_mug | Szklanka na ciepło | 260 | irish_mug | #fb923c | nie | Szklanka z uchem na nóżce przeznaczona do kawy po irlandzku i grzańców.
+margarita | Kieliszek Margarita | 280 | margarita | #84cc16 | nie | Dwustopniowa czasza idealna do koktajli z solonym rantem i wersji frozen.
+highball | Szklanka Highball | 330 | highball | #38bdf8 | tak | Uniwersalna wysoka szklanka do prostych long drinków z kostkami lodu.
+copper_mug | Miedziany kubek | 330 | copper_mug | #f97316 | nie | Młotkowany kubek utrzymujący lodowatą temperaturę koktajli typu Mule.
+collins | Szklanka Collins | 370 | collins | #2dd4bf | tak | Wysoka i smukła szklanka do orzeźwiających drinków z dużą ilością lodu.
+copa | Kieliszek Copa | 400 | copa | #fb7185 | nie | Duża pękata czasza na nóżce do Spritzów, Sangrii i aromatycznego Gin & Tonic.
+tiki | Kubek Tiki | 420 | tiki | #eab308 | nie | Zdobiony kubek na bogate koktajle tropikalne z wieloma sokami i rumami.
+hurricane | Szklanka Hurricane | 440 | hurricane | #f43f5e | tak | Wysoka profilowana szklanka na egzotyczne drinki owocowe i kremowe.
+pitcher | Dzbanek barowy | 1000 | pitcher | #38bdf8 | tak | Duży dzbanek z dzióbkiem i uchem do miksów imprezowych oraz wielokrotnych porcji.
+
+[SKLADNIKI]
+# id | Nazwa | Kategoria | KolorHEX | Krycie | ABV% | Gęstość | Flagi | Zamienniki | Opis
+
+# --- ALKOHOLE BAZOWE ---
+wodka | Wódka czysta | alkohol | #f1f5f9 | 0.16 | 40 | 0.94 | clear | wodka_cytr | Neutralny destylat stanowiący czystą bazę pod dziesiątki klasycznych koktajli.
+zubrowka | Żubrówka Bison Grass | alkohol | #d9e8b5 | 0.34 | 37.5 | 0.95 | clear | wodka | Polska wódka aromatyzowana trawą żubrową o ziołowo-waniliowym finiszu.
+wodka_cytr | Wódka cytrynowa | alkohol | #fef9c3 | 0.22 | 38 | 0.95 | clear | wodka | Wódka z wyraźną nutą skórki cytrynowej, świetna do Cosmopolitan i Lemon Drop.
+wodka_wanil | Wódka waniliowa | alkohol | #fef3c7 | 0.24 | 38 | 0.95 | sweet | wodka | Łagodna wódka o aromacie wanilii, podstawa Pornstar Martini.
+wodka_malin | Wódka malinowa | alkohol | #f43f5e | 0.56 | 36 | 0.97 | sweet | wodka | Owocowa wódka o intensywnym zapachu i barwie dojrzałych malin.
+wisniowka | Wiśniówka | alkohol | #9f1239 | 0.82 | 30 | 1.03 | sweet | likier_malinowy | Tradycyjna polska nalewka wiśniowa łącząca słodycz z lekką cierpkością.
+krupnik_miod | Krupnik miodowy | alkohol | #d97706 | 0.68 | 38 | 1.05 | sweet | bourbon | Staropolski trunek na bazie miodu pszczelego i przypraw korzennych.
+gin | Gin London Dry | alkohol | #eef6ff | 0.18 | 40 | 0.94 | clear | gin_rozowy | Wytrawny gin jałowcowy z nutami kolendry i cytrusów.
+gin_rozowy | Gin różowy | alkohol | #fda4af | 0.42 | 37.5 | 0.95 | sweet | gin | Aromatyczny gin o nutach truskawek, malin i czerwonej porzeczki.
+gin_sloe | Sloe Gin | alkohol | #881337 | 0.84 | 26 | 1.05 | sweet | gin_rozowy | Brytyjski gin macerowany owocami tarniny, rubinowy i lekko cierpki.
+rum_bialy | Rum biały | alkohol | #f8fafc | 0.18 | 40 | 0.94 | clear | rum_zloty | Lekki rum z trzciny cukrowej idealny do Mojito, Daiquiri i Piña Colady.
+rum_zloty | Rum złoty | alkohol | #eab308 | 0.46 | 40 | 0.95 | clear | rum_bialy, rum_ciemny | Krótko leżakowany rum o nutach karmelu, wanilii i owoców tropikalnych.
+rum_ciemny | Rum ciemny | alkohol | #7c2d12 | 0.84 | 40 | 0.96 | clear | rum_zloty, rum_spiced | Głęboki rum o aromacie melasy, dębu i przypraw, świetny do Tiki i floatów.
+rum_spiced | Rum korzenny Spiced | alkohol | #b45309 | 0.66 | 35 | 0.96 | spicy | rum_ciemny, rum_zloty | Rum przyprawiony cynamonem, wanilią, goździkami i gałką muszkatołową.
+rum_overproof | Rum Overproof | alkohol | #92400e | 0.72 | 63 | 0.91 | clear | rum_ciemny | Bardzo mocny rum karaibski używany do klasycznych miksów Tiki jak Zombie.
+malibu | Rum kokosowy Malibu | alkohol | #f8fafc | 0.30 | 21 | 1.02 | sweet | rum_bialy | Karaibski rum o wyraźnym słodkim smaku kokosa.
+cachaca | Cachaça | alkohol | #fefce8 | 0.22 | 40 | 0.94 | clear | rum_bialy | Brazylijski destylat ze świeżego soku z trzciny cukrowej, baza Caipirinhi.
+tequila_srebrna | Tequila Blanco | alkohol | #f1f5f9 | 0.18 | 38 | 0.95 | clear | tequila_zlota | Młoda meksykańska tequila z niebieskiej agawy o świeżym, pieprznym finiszu.
+tequila_zlota | Tequila Reposado | alkohol | #facc15 | 0.44 | 38 | 0.95 | clear | tequila_srebrna | Tequila dojrzewająca w beczkach z delikatną nutą dębu i wanilii.
+mezcal | Mezcal | alkohol | #e2e8f0 | 0.24 | 42 | 0.94 | clear | tequila_srebrna | Tradycyjny destylat z pieczonej agawy o wyrazistym, dymnym charakterze.
+bourbon | Bourbon Whiskey | alkohol | #b45309 | 0.68 | 40 | 0.95 | clear | whisky_zytnia, whisky_irlandzka | Amerykańska whiskey kukurydziana o nutach wanilii, karmelu i dębu.
+whisky_szkocka | Whisky szkocka | alkohol | #d97706 | 0.60 | 40 | 0.95 | clear | whisky_irlandzka, bourbon | Klasyczna szkocka whisky słodowo-zbożowa o zbalansowanym, wytrawnym profilu.
+whisky_torfowa | Whisky torfowa | alkohol | #a16207 | 0.64 | 43 | 0.95 | clear | whisky_szkocka | Intensywnie dymna szkocka whisky z wyspy Islay, świetna jako float w Penicillin.
+whisky_irlandzka | Whisky irlandzka | alkohol | #ca8a04 | 0.54 | 40 | 0.95 | clear | whisky_szkocka, bourbon | Potrójnie destylowana, gładka whisky do Irish Coffee i lekkich highballi.
+whisky_zytnia | Whisky żytnia Rye | alkohol | #9a3412 | 0.70 | 43 | 0.95 | spicy | bourbon | Bardziej pikantna i wytrawna amerykańska whiskey do Manhattanu i Sazeraca.
+whisky_japonska | Whisky japońska | alkohol | #eab308 | 0.50 | 43 | 0.95 | clear | whisky_szkocka | Precyzyjna, delikatnie kwiatowa whisky stworzona do japońskich Highballi.
+brandy | Brandy / Koniak | alkohol | #92400e | 0.72 | 40 | 0.95 | clear | bourbon | Destylat winny o bogatym aromacie suszonych owoców i dębiny.
+calvados | Calvados | alkohol | #d97706 | 0.58 | 40 | 0.95 | clear | brandy | Francuska brandy jabłkowa z Normandii o rześkim owocowym profilu.
+pisco | Pisco | alkohol | #f8fafc | 0.20 | 40 | 0.95 | clear | brandy | Południowoamerykański aromatyczny destylat z winogron, baza Pisco Sour.
+absynt | Absynt | alkohol | #84cc16 | 0.58 | 65 | 0.91 | bitter | sambuca | Mocny zielony trunek z piołunu, anyżu i kopru włoskiego.
+prosecco | Prosecco / Cava | alkohol | #fef9c3 | 0.34 | 11 | 1.00 | gaz | szampan, wino_biale | Lekkie włoskie wino musujące podstawa Spritzów i Bellini.
+szampan | Szampan wytrawny | alkohol | #fef08a | 0.36 | 12 | 1.00 | gaz | prosecco | Francuskie wytrawne wino musujące do French 75 i Kir Royale.
+wino_biale | Wino białe wytrawne | alkohol | #fef08a | 0.38 | 12 | 0.99 | clear | prosecco | Rześkie białe wino do białej Sangrii, Kiru i lekkich szprycerów.
+wino_czerwone | Wino czerwone wytrawne | alkohol | #7f1d1d | 0.88 | 13 | 0.99 | clear | - | Głębokie czerwone wino do Sangrii, Grzańca i warstw w New York Sour.
+wino_rozowe | Wino różowe | alkohol | #fda4af | 0.52 | 12 | 0.99 | clear | wino_biale | Lekkie owocowe wino różowe do letnich miksów i frosé.
+piwo_jasne | Piwo jasne Lager | alkohol | #facc15 | 0.54 | 5 | 1.01 | gaz, piana | cydr | Klasyczny jasny lager do Michelady, Radlera i Shandy.
+piwo_ciemne | Piwo ciemne Stout | alkohol | #1c1917 | 0.96 | 4.5 | 1.01 | gaz, piana | - | Kremowy ciemny stout o nutach palonej kawy do Black Velvet.
+cydr | Cydr jabłkowy | alkohol | #fde047 | 0.44 | 4.5 | 1.01 | gaz | piwo_jasne, sok_jablko | Lekki musujący napój fermentowany z jabłek.
+sake | Sake | alkohol | #f8fafc | 0.22 | 15 | 0.99 | clear | wino_biale | Tradycyjny japoński trunek ryżowy o łagodnym, umami profilu.
+soju | Soju | alkohol | #f1f5f9 | 0.16 | 17 | 0.98 | clear | wodka | Popularny koreański łagodny destylat świetnie łączący się z owocami i piwem.
+aquavit | Akvavit | alkohol | #fef3c7 | 0.28 | 40 | 0.95 | spicy | gin | Skandynawski destylat ziołowy z wyraźną nutą kminku i kopru.
+
+# --- LIKIERY, WERMUTY I BITTERY ---
+triple_sec | Triple Sec / Cointreau | likier | #f8fafc | 0.26 | 40 | 1.07 | sweet | grand_marnier, blue_curacao | Krystaliczny likier ze skórek słodkich i gorzkich pomarańczy.
+blue_curacao | Blue Curaçao | likier | #0284c7 | 0.84 | 20 | 1.09 | sweet | triple_sec, syrop_blue | Intensywnie błękitny likier pomarańczowy barwiący drinki na turkusowo.
+grand_marnier | Grand Marnier | likier | #d97706 | 0.66 | 40 | 1.06 | sweet | triple_sec | Szlachetny francuski likier pomarańczowy na bazie koniaku.
+aperol | Aperol | likier | #f97316 | 0.76 | 11 | 1.06 | bitter | campari | Lekki włoski likier aperitivo o smaku gorzkiej pomarańczy i rabarbaru.
+campari | Campari | likier | #dc2626 | 0.82 | 25 | 1.07 | bitter | aperol | Kultowy gorzki włoski bitter o głębokiej rubinowej barwie.
+kahlua | Likier kawowy Kahlúa | likier | #29150b | 0.96 | 20 | 1.15 | sweet, kawa | - | Gęsty meksykański likier kawowy na bazie rumu, idealny do warstw B-52.
+baileys | Likier śmietankowy Baileys | likier | #d6b892 | 0.98 | 17 | 1.06 | krem, sweet | advocaat | Irlandzki kremowy likier na bazie whiskey i śmietanki.
+amaretto | Amaretto | likier | #9a3412 | 0.74 | 28 | 1.09 | sweet | syrop_orgeat | Włoski likier o wyraźnym aromacie migdałów i pestek moreli.
+jagermeister | Jägermeister | likier | #3b1407 | 0.94 | 35 | 1.05 | bitter | becherovka, fernet | Niemiecki likier ziołowy z 56 ziół i korzeni.
+becherovka | Becherovka | likier | #eab308 | 0.56 | 38 | 1.04 | spicy | jagermeister | Czeski likier korzenno-ziołowy o nucie cynamonu, baza drinka Beton.
+sambuca | Sambuca | likier | #f8fafc | 0.28 | 38 | 1.12 | sweet | absynt | Gęsty włoski likier anyżowy używany do shotów i płonących kompozycji.
+midori | Likier melonowy Midori | likier | #22c55e | 0.82 | 20 | 1.10 | sweet | - | Japoński neonowo-zielony likier o smaku słodkiego melona.
+peach_schnapps | Likier brzoskwiniowy | likier | #fdba74 | 0.42 | 20 | 1.08 | sweet | sok_brzoskwinia | Owocowy likier brzoskwiniowy niezbędny do Sex on the Beach i Woo Woo.
+likier_malinowy | Likier malinowy Chambord | likier | #9f1239 | 0.86 | 16.5 | 1.12 | sweet | syrop_malina, wisniowka | Ciemny francuski likier z czarnych malin z nutą wanilii.
+passoa | Likier marakuja Passoa | likier | #f43f5e | 0.74 | 17 | 1.08 | sweet | syrop_marakuja | Czerwony likier z owoców marakui, kluczowy w Pornstar Martini.
+maraschino | Likier Maraschino | likier | #f1f5f9 | 0.24 | 32 | 1.08 | sweet | triple_sec | Wytrawno-słodki likier z gorzkich wiśni maraska i ich pestek.
+creme_de_cassis | Crème de Cassis | likier | #581c87 | 0.90 | 16 | 1.16 | sweet | sok_porzeczka | Gęsty likier z czarnej porzeczki do Kiru, Kir Royale i El Diablo.
+creme_de_menthe | Crème de Menthe | likier | #10b981 | 0.84 | 24 | 1.12 | sweet | syrop_mieta | Intensywnie szmaragdowy likier miętowy do Grasshoppera i Irish Flag.
+creme_de_cacao | Crème de Cacao | likier | #f5f5f4 | 0.34 | 24 | 1.11 | sweet | kahlua | Słodki likier czekoladowy z ziaren kakaowca do Brandy Alexandra.
+creme_de_violette | Crème de Violette | likier | #7c3aed | 0.80 | 20 | 1.10 | sweet | - | Kwiatowy fioletowy likier nadający Aviation charakterystyczną barwę.
+creme_de_mure | Crème de Mûre | likier | #4c1d95 | 0.88 | 18 | 1.14 | sweet | creme_de_cassis | Gęsty likier jeżynowy polewany z góry na kruszony lód w Bramble.
+chartreuse_ziel | Chartreuse Zielony | likier | #65a30d | 0.76 | 55 | 1.04 | bitter | chartreuse_zolt | Ziołowy likier klasztorny z 130 ziół, baza Last Word.
+chartreuse_zolt | Chartreuse Żółty | likier | #eab308 | 0.74 | 40 | 1.08 | sweet | chartreuse_ziel | Łagodniejsza, miodowo-ziołowa odmiana Chartreuse do Naked and Famous.
+st_germain | St-Germain (czarny bez) | likier | #fde68a | 0.44 | 20 | 1.08 | sweet | syrop_bez | Francuski likier z ręcznie zbieranych kwiatów czarnego bzu.
+galliano | Galliano | likier | #facc15 | 0.72 | 42 | 1.10 | sweet | syrop_wanilia | Włoski złocisty likier waniliowo-anyżowy do Harvey Wallbanger.
+limoncello | Limoncello | likier | #fde047 | 0.84 | 28 | 1.10 | sweet | wodka_cytr | Tradycyjny włoski likier ze skórek dojrzałych cytryn.
+fernet | Fernet-Branca | likier | #271209 | 0.94 | 39 | 1.02 | bitter | jagermeister | Bardzo wytrawny, intensywnie ziołowo-miętowy amaro z Mediolanu.
+pimms | Pimm's No. 1 | likier | #7c2d12 | 0.78 | 25 | 1.04 | bitter | wermut_czerwony | Brytyjski likier na bazie ginu z ziołami i karmelizowaną pomarańczą.
+drambuie | Drambuie | likier | #d97706 | 0.64 | 40 | 1.08 | sweet | krupnik_miod | Szkocki likier z whisky, miodu wrzosowego i ziół, baza Rusty Nail.
+southern_comfort | Southern Comfort | likier | #c2410c | 0.68 | 35 | 1.04 | sweet | bourbon | Amerykański likier o smaku whiskey, brzoskwiń i przypraw.
+aperitivo_nonino | Amaro Nonino | likier | #b45309 | 0.72 | 35 | 1.06 | bitter | aperol | Włoskie korzenne amaro na bazie grappy, kluczowe w Paper Plane.
+likier_banan | Likier bananowy | likier | #fde047 | 0.66 | 20 | 1.10 | sweet | - | Słodki likier z dojrzałych bananów do koktajli tropikalnych.
+likier_liczi | Likier liczi | likier | #f8fafc | 0.30 | 21 | 1.08 | sweet | sok_liczi | Kwiatowo-owocowy likier z azjatyckiego owocu liczi.
+likier_jablko | Likier zielone jabłko | likier | #4ade80 | 0.76 | 18 | 1.09 | sweet | sok_jablko | Kwaśno-słodki zielony likier do Appletini.
+wermut_wytrawny | Wermut biały wytrawny | likier | #fef9c3 | 0.28 | 18 | 1.00 | bitter | lillet_blanc | Aromatyzowane białe wino ziołowe do Dry Martini i Vespera.
+wermut_czerwony | Wermut czerwony słodki | likier | #7f1d1d | 0.84 | 16 | 1.05 | sweet | - | Włoski słodki wermut korzenny do Negroni, Manhattanu i Americano.
+lillet_blanc | Lillet Blanc | likier | #fef08a | 0.34 | 17 | 1.02 | sweet | wermut_wytrawny | Francuskie wino aperitif z nutami miodu i kandyzowanej pomarańczy.
+angostura | Angostura Bitters | likier | #7f1d1d | 0.92 | 44.7 | 1.02 | bitter | orange_bitters | Skoncentrowany aromatyczny bitter korzenny dodawany kroplami.
+peychauds | Peychaud's Bitters | likier | #dc2626 | 0.90 | 35 | 1.02 | bitter | angostura | Anyżowo-kwiatowy czerwony bitter z Nowego Orleanu do Sazeraca.
+orange_bitters | Orange Bitters | likier | #ea580c | 0.82 | 40 | 1.01 | bitter | angostura | Wytrawny bitter ze skórek gorzkich pomarańczy i kardamonu.
+advocaat | Advocaat | likier | #facc15 | 0.98 | 17 | 1.14 | krem, sweet | baileys | Gęsty holenderski likier jajeczny o intensywnym żółtym kolorze.
+salmiakki | Likier Salmiakki | likier | #111827 | 0.97 | 32 | 1.08 | spicy | sambuca | Fiński czarny likier ze słonej lukrecji.
+
+# --- SOKI, KAWA I NABIAŁ ---
+sok_limonka | Sok z limonki | sok | #bef264 | 0.62 | 0 | 1.03 | sour | sok_cytryna | Świeży kwaśny sok cytrusowy balansujący słodycz w większości koktajli.
+sok_cytryna | Sok z cytryny | sok | #fef08a | 0.60 | 0 | 1.03 | sour | sok_limonka | Klasyczny sok cytrynowy do drinków typu Sour, Collins i Fizz.
+sok_pom | Sok pomarańczowy | sok | #fb923c | 0.90 | 0 | 1.05 | sweet | sok_grejpfrut | Słodki, gęsty sok z pomarańczy do Tequila Sunrise, Mimosy i Garibaldiego.
+sok_grejpfrut | Sok z różowego grejpfruta | sok | #fb7185 | 0.84 | 0 | 1.04 | bitter | sok_pom | Lekko gorzki, orzeźwiający sok do Palomy, Sea Breeze i Hemingway Daiquiri.
+sok_ananas | Sok ananasowy | sok | #facc15 | 0.86 | 0 | 1.05 | sweet, piana | sok_pom | Egzotyczny słodki sok dający naturalną piankę po wstrząśnięciu.
+sok_zurawina | Sok żurawinowy | sok | #e11d48 | 0.78 | 0 | 1.04 | sour | sok_granat | Rubinowy, lekko cierpki sok do Cosmopolitan i Sex on the Beach.
+sok_jablko | Sok jabłkowy | sok | #eab308 | 0.56 | 0 | 1.05 | sweet | cydr | Złocisty sok jabłkowy, kluczowy składnik polskiej Szarlotki.
+sok_pomidor | Sok pomidorowy | sok | #dc2626 | 0.96 | 0 | 1.04 | spicy | sok_clamato | Gęsty wytrawny sok warzywny będący bazą Krwawej Mary.
+sok_clamato | Sok Clamato | sok | #b91c1c | 0.94 | 0 | 1.04 | spicy | sok_pomidor | Kanadyjski sok pomidorowy z nutą bulionu do koktajlu Caesar.
+sok_marakuja | Sok / puree z marakui | sok | #f59e0b | 0.90 | 0 | 1.07 | sour | syrop_marakuja | Aromatyczny tropikalny sok o intensywnym słodko-kwaśnym smaku.
+sok_mango | Sok / puree z mango | sok | #f97316 | 0.94 | 0 | 1.08 | sweet | sok_brzoskwinia | Gęsty, aksamitny nektar z dojrzałego mango.
+sok_brzoskwinia | Puree brzoskwiniowe | sok | #fdba74 | 0.90 | 0 | 1.07 | sweet | sok_mango | Delikatne puree z białych lub żółtych brzoskwiń, baza Bellini.
+sok_truskawka | Puree truskawkowe | sok | #e11d48 | 0.92 | 0 | 1.08 | sweet | syrop_truskawka | Gęste puree ze świeżych truskawek do Rossini i Strawberry Daiquiri.
+sok_malina | Puree malinowe | sok | #be123c | 0.92 | 0 | 1.08 | sour | syrop_malina | Intensywne puree z malin o głębokiej malinowej barwie.
+sok_granat | Sok z granatu | sok | #9f1239 | 0.86 | 0 | 1.06 | sour | sok_zurawina | Wytrawno-cierpki sok z owoców granatu.
+sok_wisnia | Sok wiśniowy | sok | #881337 | 0.86 | 0 | 1.05 | sour | sok_zurawina | Ciemnoczerwony sok z kwaśnych wiśni.
+sok_porzeczka | Sok z czarnej porzeczki | sok | #581c87 | 0.88 | 0 | 1.06 | sour | creme_de_cassis | Intensywny ciemny sok z czarnej porzeczki.
+sok_arbuz | Sok z arbuza | sok | #fb7185 | 0.78 | 0 | 1.03 | sweet | sok_truskawka | Lekki, wyjątkowo orzeźwiający letni sok z arbuza.
+sok_liczi | Sok z liczi | sok | #f1f5f9 | 0.62 | 0 | 1.05 | sweet | likier_liczi | Jasny, lekko mętny sok o subtelnym kwiatowym aromacie.
+sok_yuzu | Sok z yuzu | sok | #fde047 | 0.64 | 0 | 1.03 | sour | sok_limonka, sok_cytryna | Japoński aromatyczny sok cytrusowy między limonką a mandarynką.
+krem_kokos | Krem / mleczko kokosowe | sok | #fffbeb | 0.97 | 0 | 1.08 | krem, sweet | smietanka | Gęsty słodki krem kokosowy nadający Piña Coladzie aksamitną konsystencję.
+kawa_espresso | Świeże Espresso | sok | #26140c | 0.96 | 0 | 1.01 | kawa, piana | kawa_czarna | Intensywny shot espresso tworzący kremową piankę w Espresso Martini.
+kawa_czarna | Kawa czarna gorąca | sok | #29150b | 0.95 | 0 | 1.00 | hot, kawa | kawa_espresso | Świeżo zaparzona gorąca kawa do Irish Coffee.
+herbata_czarna | Herbata czarna | sok | #92400e | 0.66 | 0 | 1.00 | clear | - | Napar z czarnej herbaty do Arnold Palmera i gorących ponczów.
+matcha | Herbata Matcha | sok | #65a30d | 0.88 | 0 | 1.01 | clear | - | Zielona sproszkowana japońska herbata do bezalkoholowych i lekkich miksów.
+smietanka | Śmietanka 30% | sok | #fffdf7 | 0.98 | 0 | 1.01 | krem | mleko, krem_kokos | Słodka śmietanka nadająca deserowym koktajlom gęstość i jasny kolor.
+mleko | Mleko pełne | sok | #f8fafc | 0.95 | 0 | 1.03 | krem | smietanka | Klasyczne mleko do lekkich wersji White Russian i koktajli kawowych.
+
+# --- NAPOJE GAZOWANE I MIKSERY ---
+cola | Cola | gazowane | #2b130a | 0.86 | 0 | 1.04 | gaz | ginger_ale | Karmelowy napój gazowany, podstawa Cuba Libre, Long Island i Fernet con Coca.
+tonik | Tonik | gazowane | #e0f2fe | 0.20 | 0 | 1.02 | gaz, bitter | woda_gaz | Wytrawny napój gazowany z chininą do Gin & Tonic i Espresso Tonic.
+sprite | Sprite / 7Up | gazowane | #ecfeff | 0.22 | 0 | 1.04 | gaz, sweet | lemoniada, woda_gaz | Słodki, musujący napój cytrynowo-limonkowy.
+woda_gaz | Woda gazowana | gazowane | #e0f2fe | 0.14 | 0 | 1.00 | gaz | tonik | Czysta woda sodowa dopełniająca Mojito, Spritz, Collins i Highballe.
+ginger_ale | Ginger Ale | gazowane | #fcd34d | 0.40 | 0 | 1.04 | gaz, sweet | ginger_beer | Łagodny złocisty napój gazowany o słodkim aromacie imbiru.
+ginger_beer | Piwo imbirowe 0% | gazowane | #fde68a | 0.58 | 0 | 1.05 | gaz, spicy | ginger_ale | Intensywnie pikantny bezalkoholowy napój imbirowy do Moscow Mule i Dark 'n' Stormy.
+energetyk | Napój energetyczny | gazowane | #eab308 | 0.56 | 0 | 1.04 | gaz, sweet | sprite | Musujący napój energetyczny do Jägerbomby.
+lemoniada | Lemoniada cytrynowa | gazowane | #fef08a | 0.58 | 0 | 1.04 | gaz, sour | sprite | Orzeźwiająca musująca lemoniada z cytryn.
+woda | Woda niegazowana | gazowane | #e0f2fe | 0.12 | 0 | 1.00 | clear | woda_gaz | Czysta woda (zimna lub gorąca) do rozcieńczania i napojów na ciepło.
+yakult | Napój mleczny Yakult | gazowane | #fef3c7 | 0.86 | 0 | 1.05 | krem, sweet | mleko | Popularny azjatycki słodko-kwaśny napój jogurtowy do drinków z Soju.
+
+# --- SYROPY I SŁODZIKI ---
+syrop_cukr | Syrop cukrowy | syrop | #f8fafc | 0.26 | 0 | 1.24 | sweet | cukier, syrop_agawa | Uniwersalny płynny słodzik 1:1 (woda + cukier) szybko rozpuszczający się w lodzie.
+grenadyna | Grenadyna | syrop | #e11d48 | 0.90 | 0 | 1.32 | sweet | syrop_malina | Gęsty rubinowy syrop z granatu opadający na dno w Tequila Sunrise.
+syrop_agawa | Syrop z agawy | syrop | #d97706 | 0.68 | 0 | 1.30 | sweet | syrop_miod, syrop_cukr | Naturalny słodzik z agawy niezbędny w Tommy's Margaricie.
+syrop_malina | Syrop malinowy | syrop | #be123c | 0.90 | 0 | 1.30 | sweet | grenadyna | Gęsty polski syrop malinowy do Wściekłego Psa, Clover Club i mocktaili.
+syrop_truskawka | Syrop truskawkowy | syrop | #e11d48 | 0.86 | 0 | 1.28 | sweet | sok_truskawka | Słodki czerwony syrop truskawkowy.
+syrop_marakuja | Syrop z marakui | syrop | #f59e0b | 0.86 | 0 | 1.28 | sweet | sok_marakuja | Tropikalny, mocno aromatyczny syrop do drinków Tiki i Hurricane.
+syrop_mieta | Syrop miętowy | syrop | #10b981 | 0.86 | 0 | 1.28 | sweet | creme_de_menthe | Intensywnie zielony syrop do orzeźwiających mocktaili 0%.
+syrop_orgeat | Syrop migdałowy Orgeat | syrop | #fef3c7 | 0.92 | 0 | 1.29 | krem, sweet | amaretto | Klasyczny mlecznobiały syrop migdałowo-kwiatowy do oryginalnego Mai Tai.
+syrop_miod | Syrop miodowy | syrop | #f59e0b | 0.78 | 0 | 1.28 | sweet | syrop_agawa, syrop_cukr | Płynny miód rozcieńczony wodą do Bee's Knees, Gold Rush i Penicillin.
+syrop_klonowy | Syrop klonowy | syrop | #78350f | 0.84 | 0 | 1.31 | sweet | syrop_miod | Głęboki karmelowy syrop z Kanady świetnie pasujący do bourbonu.
+syrop_wanilia | Syrop waniliowy | syrop | #fde68a | 0.44 | 0 | 1.25 | sweet | syrop_cukr | Słodziutki syrop z lasek wanilii do Pornstar Martini i koktajli kawowych.
+syrop_cynamon | Syrop cynamonowy | syrop | #92400e | 0.78 | 0 | 1.26 | spicy, sweet | syrop_miod | Korzenny syrop do Zombie, grzańców i jesiennych koktajli.
+syrop_bez | Syrop z czarnego bzu | syrop | #fef9c3 | 0.42 | 0 | 1.25 | sweet | st_germain | Kwiatowy syrop niezbędny do Hugo Spritz i letnich bezalkoholowych lemoniad.
+syrop_imbir | Syrop imbirowy | syrop | #eab308 | 0.66 | 0 | 1.26 | spicy | ginger_beer | Pikantny syrop ze świeżego imbiru do Penicillin i Mule 0%.
+syrop_lawenda | Syrop lawendowy | syrop | #a855f7 | 0.78 | 0 | 1.26 | sweet | syrop_cukr | Fioletowy kwiatowy syrop do lawendowych lemoniad i ginowych spritzów.
+syrop_blue | Syrop Blue Curaçao 0% | syrop | #0284c7 | 0.88 | 0 | 1.28 | sweet | blue_curacao | Bezalkoholowy syrop o smaku pomarańczy i intensywnym błękitnym kolorze.
+cukier | Cukier trzcinowy | syrop | #d97706 | 0.50 | 0 | 1.22 | sweet | syrop_cukr | Cukier trzcinowy lub biały ugniatany z limonką w Caipirinhi i Mojito.
+
+# --- DODATKI PŁYNNE I KUCHENNE ---
+bialko | Białko jaja / Aquafaba | dodatek | #f8fafc | 0.65 | 0 | 1.03 | piana | - | Składnik tworzący gęstą, aksamitną białą piankę w koktajlach typu Sour.
+tabasco | Sos Tabasco | dodatek | #dc2626 | 0.92 | 0 | 1.06 | spicy | - | Ostry sos paprykowy dodawany kroplami do Wściekłego Psa i Bloody Mary.
+worcestershire | Sos Worcestershire | dodatek | #29150b | 0.94 | 0 | 1.08 | spicy | - | Wytrawny pikantny sos umami niezbędny do Bloody Mary i Michelady.
+sol | Sól / pieprz (szczypta) | dodatek | #e2e8f0 | 0.30 | 0 | 1.02 | spicy | - | Szczypta soli lub pieprzu podbijająca smak koktajli wytrawnych i cytrusowych.
+zalewa_oliwki | Zalewa z oliwek | dodatek | #bef264 | 0.42 | 0 | 1.03 | clear | - | Słona zalewa z zielonych oliwek nadająca Dirty Martini charakterystyczny smak.
+
+[DODATKI]
+# id | Nazwa | Podgrupa | Typ_SVG | KolorHEX | Kolor2HEX | Opis
+salt_rim | Crusta z soli | rant | rim | #f8fafc | #cbd5e1 | Solony rant podkreślający cytrusowe i wytrawne nuty drinka.
+sugar_rim | Crusta z cukru | rant | rim | #fef9c3 | #ffffff | Kryształki cukru na krawędzi szkła do słodko-kwaśnych koktajli.
+chili_rim | Crusta z chili (Tajin) | rant | rim | #dc2626 | #f97316 | Pikantno-cytrusowa posypka z chili i soli na rancie szkła.
+cocoa_rim | Crusta z kakao | rant | rim | #5c2d16 | #92400e | Czekoladowo-kakaowe wykończenie rantu do drinków deserowych.
+foam_white | Biała pianka Sour | pianka | foam | #f8fafc | #ffffff | Gęsta, aksamitna pianka z białka jaja lub aquafaby na wierzchu drinka.
+foam_coffee | Kawowa crema | pianka | foam | #d6b28b | #efe0ce | Kremowa beżowa pianka charakterystyczna dla Espresso Martini.
+whipped_cream | Bita śmietana | pianka | cream | #fffdf7 | #e2e8f0 | Puszysta czapka bitej śmietany do kaw po irlandzku i deserów.
+choc_swirl | Smugi czekolady | pianka | swirl | #451a03 | #78350f | Dekoracyjne smugi sosu czekoladowego spływające po ściankach szkła.
+lime_wheel | Plasterek limonki | cytrus | wheel | #65a30d | #bef264 | Świeży plasterek limonki osadzony na krawędzi szklanki.
+lime_wedge | Ćwiartki limonki | cytrus | wedge | #65a30d | #a3e635 | Soczyste cząstki limonki zatopione bezpośrednio w drinku.
+lemon_wheel | Plasterek cytryny | cytrus | wheel | #eab308 | #fef08a | Żółty plasterek świeżej cytryny na rancie szklanki.
+lemon_twist | Skórka cytryny (twist) | cytrus | twist | #facc15 | #fef9c3 | Spiralna skórka cytryny uwalniająca aromatyczne olejki eteryczne.
+orange_slice | Półplasterek pomarańczy | cytrus | slice | #ea580c | #fdba74 | Aromatyczny plasterek pomarańczy zanurzony w koktajlu.
+orange_twist | Skórka pomarańczy | cytrus | twist | #f97316 | #fed7aa | Wyciśnięta nad szklanką skórka pomarańczy do Old Fashioned i Negroni.
+grapefruit_slice | Plasterek grejpfruta | cytrus | slice | #f43f5e | #fda4af | Różowy grejpfrut podbijający świeżą goryczkę Palomy i Spritzów.
+cherry | Wisienka koktajlowa | owoce | cherry | #be123c | #f43f5e | Klasyczna wiśnia maraschino na szpadce koktajlowej.
+olives | Oliwki na wykałaczce | owoce | skewer | #65a30d | #ef4444 | Dwie zielone oliwki nadziewane papryką do wytrawnego Martini.
+pineapple_wedge | Trójkąt ananasa | owoce | pineapple_wedge | #facc15 | #fef08a | Soczysty kawałek ananasa na rancie szklanek tropikalnych.
+strawberry | Świeża truskawka | owoce | strawberry | #e11d48 | #22c55e | Czerwona truskawka nacięta i osadzona na brzegu kieliszka.
+watermelon | Trójkąt arbuza | owoce | watermelon | #f43f5e | #22c55e | Letnia dekoracja z soczystego kawałka arbuza.
+cucumber | Plastry ogórka | owoce | cucumber | #15803d | #bbf7d0 | Cienkie, chłodzące wstążki zielonego ogórka przy ściance szkła.
+berries | Owoce leśne | owoce | berries | #581c87 | #be123c | Jeżyny, maliny i borówki unoszące się w koktajlu.
+apple_slice | Wachlarz z jabłka | owoce | apple_slice | #dc2626 | #fef9c3 | Cienkie plasterki jabłka idealne do Szarlotki i Appletini.
+celery | Łodyga selera | owoce | celery | #65a30d | #a3e635 | Chrupiąca łodyga selera naciowego do Krwawej Mary i Caesara.
+mint | Gałązka mięty | ziola | sprig | #22c55e | #15803d | Bujna gałązka świeżej mięty na górze szkła.
+mint_leaves | Listki mięty w płynie | ziola | leaves | #22c55e | #166534 | Rozproszone w drinku listki mięty uwalniające aromat.
+rosemary | Gałązka rozmarynu | ziola | sprig | #15803d | #86efac | Żywiczny, aromatyczny rozmaryn do drinków na ginie i cytrusach.
+basil | Listki bazylii | ziola | leaves | #16a34a | #14532d | Świeża bazylia nadająca wytrawną zieloną nutę.
+cinnamon | Laska cynamonu | ziola | cinnamon | #92400e | #d97706 | Aromatyczna laska cynamonu do grzańców, Szarlotki i drinków Tiki.
+star_anise | Gwiazdka anyżu | ziola | spice | #78350f | #b45309 | Korzenna gwiazdka anyżu unosząca się na powierzchni drinka.
+coffee_beans | Ziarna kawy (3 szt.) | ziola | coffee_beans | #451a03 | #92400e | Trzy palone ziarna kawy ułożone na kawowej piance.
+nutmeg | Tarta gałka muszkatołowa | ziola | nutmeg | #92400e | #b45309 | Delikatna korzenna posypka na wierzchu Painkillera i Brandy Alexandra.
+straw | Słomka koktajlowa | akcesoria | straw | #38bdf8 | #bae6fd | Klasyczna słomka do długich i kruszonych drinków.
+umbrella | Parasolka Tiki | akcesoria | umbrella | #f43f5e | #facc15 | Kolorowa koktajlowa parasolka do egzotycznych drinków.
+
+[DRINKI]
+# Nazwa | Kraj | Trudność | Szkło | Metoda | Lód | Tryb | Składniki(id:ml) | Dodatki | Tagi | Instrukcja | Opcje
+
+# === POLSKA I EUROPA ŚRODKOWO-WSCHODNIA (30) ===
+Szarlotka | Polska | 1 | highball | budowany | cubes | mixed | zubrowka:50, sok_jablko:150 | apple_slice, cinnamon | klasyk, slodki, owocowy, korzenny | Wlej Żubrówkę na kostki lodu, dopełnij schłodzonym sokiem jabłkowym i delikatnie zamieszaj.
+Szarlotka na ciepło | Polska | 2 | irish_mug | na_cieplo | none | hot | zubrowka:50, sok_jablko:150, syrop_cynamon:10 | apple_slice, cinnamon, star_anise | korzenny, slodki, rozgrzewajacy | Podgrzej sok jabłkowy z syropem cynamonowym, przelej do szklanki i na końcu wlej Żubrówkę.
+Wściekły Pies | Polska | 2 | shot | warstwowy | none | layered | syrop_malina:15, tabasco:3, wodka:30 | - | shot, pikantny, slodki, warstwowy, klasyk | Wlej syrop malinowy na dno kieliszka, dodaj kilka kropel Tabasco, a po łyżeczce wlej schłodzoną wódkę.
+Terapeuta | Polska | 2 | shot | warstwowy | none | layered | syrop_malina:15, tabasco:3, zubrowka:30 | - | shot, pikantny, warstwowy | Zbuduj warstwowo jak Wściekłego Psa, zastępując czystą wódkę schłodzoną Żubrówką.
+Flaga Polski | Polska | 2 | shot | warstwowy | none | layered | syrop_malina:20, mleko:10, wodka:20 | - | shot, slodki, warstwowy | Na dno wlej gęsty syrop malinowy, a na górze ułóż delikatnie wymieszaną wódkę z odrobiną mleka.
+Wiśniówka Sour | Polska | 3 | rocks | shaker | big_cube | mixed | wisniowka:50, sok_cytryna:25, syrop_cukr:10, bialko:15 | foam_white, cherry | kwasny, owocowy, sour | Wstrząśnij wszystkie składniki najpierw na sucho, potem z lodem i przecedź na dużą kostkę.
+Wiśniówka z Colą | Polska | 1 | highball | budowany | cubes | mixed | wisniowka:50, cola:150 | cherry, lemon_wheel | slodki, prosty, klasyk | Wlej wiśniówkę do szklanki z lodem, dopełnij colą i udekoruj plasterkiem cytryny.
+Cytrynówka Spritz | Polska | 1 | copa | budowany | cubes | mixed | wodka_cytr:40, prosecco:90, woda_gaz:30 | lemon_wheel, mint | orzezwiajacy, cytrusowy, lekki | Zbuduj w kieliszku na lodzie, delikatnie zamieszaj raz łyżką i udekoruj cytryną oraz miętą.
+Krupnik na ciepło | Polska | 1 | irish_mug | na_cieplo | none | hot | krupnik_miod:50, herbata_czarna:140, sok_cytryna:15 | lemon_wheel, cinnamon | korzenny, slodki, rozgrzewajacy | Zaparz mocną herbatę, wlej krupnik miodowy oraz sok z cytryny i zamieszaj laską cynamonu.
+Grzaniec Korzenny | Polska | 2 | irish_mug | na_cieplo | none | hot | wino_czerwone:180, syrop_miod:20, syrop_cynamon:10, sok_pom:30 | orange_slice, cinnamon, star_anise | korzenny, slodki, rozgrzewajacy | Podgrzej czerwone wino z miodem, sokiem pomarańczowym i cynamonem bez doprowadzania do wrzenia.
+Grzaniec z Cydru | Polska | 2 | irish_mug | na_cieplo | none | hot | cydr:180, rum_spiced:35, syrop_cynamon:15 | apple_slice, cinnamon | korzenny, owocowy, rozgrzewajacy | Podgrzej cydr z syropem cynamonowym, przelej do kubka i dolej rum korzenny.
+Smurf | Polska | 2 | highball | budowany | cubes | mixed | wodka:40, blue_curacao:20, sprite:120, sok_cytryna:15 | lemon_wheel, straw | slodki, owocowy, orzezwiajacy | Wlej wódkę, Blue Curaçao i sok z cytryny na lód, następnie dopełnij Sprite'em.
+Zielona Żabka | Polska | 2 | rocks | budowany | cubes | mixed | wodka:40, blue_curacao:20, sok_pom:120 | orange_slice | slodki, owocowy | Wlej składniki na lód i wymieszaj — niebieski likier z sokiem pomarańczowym da intensywną zieleń.
+Malinowy Chruśniak | Polska | 2 | collins | budowany | crushed | mixed | wodka_malin:45, sok_limonka:20, syrop_malina:15, woda_gaz:100 | berries, mint, straw | owocowy, orzezwiajacy, slodki | Zbuduj wszystkie składniki na kruszonym lodzie i udekoruj świeżymi owocami oraz miętą.
+Żubrówka Tonic | Polska | 1 | highball | budowany | cubes | mixed | zubrowka:50, tonik:140, sok_limonka:10 | lime_wheel, apple_slice | orzezwiajacy, wytrawny, ziolowy | Wlej Żubrówkę na lód, dopełnij tonikiem i wyciśnij odrobinę limonki.
+Pijany Misiek | Polska | 2 | shot | warstwowy | none | layered | syrop_malina:15, krupnik_miod:20, wodka:15 | - | shot, slodki, warstwowy | Ułóż powoli warstwami: syrop malinowy, krupnik miodowy i czystą wódkę.
+Biały Rosjanin (White Russian) | Rosja | 1 | rocks | budowany | big_cube | float | wodka:50, kahlua:25, smietanka:30 | coffee_beans | iba, klasyk, kremowy, kawowy, slodki | Wlej wódkę i likier kawowy na lód, zamieszaj, a na wierzch delikatnie wlej śmietankę.
+Czarny Rosjanin (Black Russian) | Rosja | 1 | rocks | budowany | big_cube | mixed | wodka:50, kahlua:25 | - | iba, klasyk, kawowy, mocny | Wlej wódkę i Kahlúę bezpośrednio do szklanki z dużą kostką lodu i krótko zamieszaj.
+Beton | Czechy | 1 | highball | budowany | cubes | mixed | becherovka:45, tonik:150, sok_cytryna:10 | lemon_wheel | klasyk, gorzki, korzenny, orzezwiajacy | Wlej Becherovkę na lód, dodaj sok z cytryny i dopełnij schłodzonym tonikiem.
+B-Celebration | Czechy | 2 | collins | budowany | cubes | mixed | becherovka:40, sok_jablko:90, ginger_ale:80 | apple_slice, mint | korzenny, orzezwiajacy, owocowy | Połącz Becherovkę z sokiem jabłkowym na lodzie i dopełnij Ginger Ale.
+Hugo Spritz | Austria | 1 | copa | budowany | cubes | mixed | prosecco:120, syrop_bez:25, woda_gaz:40, sok_limonka:10 | mint_leaves, lime_wheel | klasyk, orzezwiajacy, slodki, lekki | Wrzuć listki mięty i lód do kieliszka, wlej syrop z czarnego bzu, prosecco oraz wodę gazowaną.
+Hugo Royale | Austria | 2 | copa | budowany | cubes | mixed | prosecco:120, st_germain:30, woda_gaz:40 | mint, lime_wheel | orzezwiajacy, kwiatowy, lekki | Zbuduj w kieliszku Copa z lodem na bazie likieru St-Germain zamiast syropu.
+Radler Cytrynowy | Niemcy | 1 | collins | budowany | none | mixed | piwo_jasne:160, lemoniada:160 | lemon_wheel | orzezwiajacy, lekki, cytrusowy | Wlej schłodzoną lemoniadę do wysokiej szklanki i delikatnie dopełnij jasnym lagerem.
+Diesel | Niemcy | 1 | collins | budowany | none | mixed | piwo_jasne:170, cola:150 | - | lekki, slodki, prosty | Połącz jasne piwo z colą w proporcji pół na pół w schłodzonej wysokiej szklance.
+Jäger Tonic | Niemcy | 1 | highball | budowany | cubes | mixed | jagermeister:45, tonik:140 | orange_slice | gorzki, ziolowy, orzezwiajacy | Wlej dobrze schłodzonego Jägermeistera na lód, dopełnij tonikiem i włóż plasterek pomarańczy.
+Jäger Mule | Niemcy | 2 | copper_mug | budowany | cubes | mixed | jagermeister:45, ginger_beer:130, sok_limonka:15 | lime_wheel, mint | pikantny, ziolowy, orzezwiajacy | Połącz Jägermeistera z sokiem z limonki w kubku z lodem i dopełnij piwem imbirowym.
+Surfer on Acid | Niemcy | 2 | rocks | shaker | cubes | mixed | jagermeister:30, malibu:30, sok_ananas:60 | pineapple_wedge | owocowy, slodki, ziolowy | Wstrząśnij wszystkie składniki energicznie z lodem i przelej do niskiej szklanki.
+Advocaat Bombardino | Włochy / Alpy | 2 | irish_mug | na_cieplo | none | hot | advocaat:80, brandy:40 | whipped_cream, cinnamon | kremowy, slodki, rozgrzewajacy | Podgrzej delikatnie ajerkoniak z brandy, przelej do szklanki i przykryj bitą śmietaną.
+Borscht Mary | Ukraina | 3 | highball | mieszany | cubes | mixed | wodka:50, sok_pomidor:110, sok_cytryna:15, worcestershire:8, tabasco:4, sol:2 | celery, lemon_wheel, salt_rim | pikantny, wytrawny | Wymieszaj składniki z lodem i przelej do szklanki z solonym rantem i łodygą selera.
+Tatanka | Polska | 1 | highball | budowany | cubes | mixed | zubrowka:50, sok_jablko:120, sok_cytryna:15 | apple_slice, cinnamon | klasyk, owocowy, orzezwiajacy | Klasyczna polska wersja Szarlotki przełamana świeżym sokiem z cytryny dla lepszego balansu.
+
+# === USA I KANADA (65) ===
+Old Fashioned | USA | 2 | rocks | mieszany | big_cube | mixed | bourbon:60, syrop_cukr:10, angostura:4 | orange_twist, cherry | iba, klasyk, mocny, gorzki | Wymieszaj bourbon, syrop i Angosturę w szklance z dużą bryłą lodu przez 20 sekund i wyciśnij skórkę pomarańczy.
+Manhattan | USA | 2 | martini | mieszany | none | mixed | whisky_zytnia:50, wermut_czerwony:25, angostura:3 | cherry | iba, klasyk, mocny, wytrawny | Wymieszaj składniki w szklanicy z lodem do mocnego schłodzenia i przecedź do kieliszka Martini.
+Perfect Manhattan | USA | 2 | martini | mieszany | none | mixed | whisky_zytnia:50, wermut_czerwony:15, wermut_wytrawny:15, angostura:3 | lemon_twist, cherry | klasyk, mocny, wytrawny | Wymieszaj whiskey z oboma wermutami na lodzie i przecedź do schłodzonego kieliszka.
+Whisky Sour | USA | 3 | rocks | shaker | big_cube | mixed | bourbon:50, sok_cytryna:25, syrop_cukr:15, bialko:15 | foam_white, cherry, orange_slice | iba, klasyk, kwasny, sour | Wstrząśnij składniki najpierw bez lodu dla gęstej piany, potem z lodem i przecedź na dużą kostkę.
+New York Sour | USA | 4 | rocks | shaker | big_cube | float | bourbon:50, sok_cytryna:25, syrop_cukr:20, wino_czerwone:20 | lemon_wheel | iba, kwasny, wytrawny, sour | Przygotuj Whisky Sour, przecedź na lód, a na wierzch powoli wlej czerwone wino po łyżeczce.
+Boston Sour | USA | 3 | coupe | shaker | none | mixed | bourbon:50, sok_cytryna:25, syrop_cukr:15, bialko:20 | foam_white, lemon_twist | klasyk, kwasny, sour | Wstrząśnij podwójnie z białkiem jaja i przecedź bez lodu do schłodzonego kieliszka Coupe.
+Mint Julep | USA | 2 | rocks | budowany | crushed | mixed | bourbon:60, syrop_cukr:15 | mint, mint_leaves, straw | iba, klasyk, orzezwiajacy, mocny | Delikatnie rozgnieć miętę z syropem, zasyp kruszonym lodem, wlej bourbon i zamieszaj do oszronienia szkła.
+Cosmopolitan | USA | 2 | martini | shaker | none | mixed | wodka_cytr:40, triple_sec:15, sok_zurawina:30, sok_limonka:15 | orange_twist | iba, klasyk, owocowy, kwasny | Wstrząśnij wszystkie składniki energicznie z lodem i przecedź do schłodzonego kieliszka Martini.
+Long Island Iced Tea | USA | 3 | collins | budowany | cubes | mixed | wodka:15, gin:15, rum_bialy:15, tequila_srebrna:15, triple_sec:15, sok_cytryna:25, syrop_cukr:15, cola:80 | lemon_wheel, straw | iba, klasyk, mocny, orzezwiajacy | Wlej wszystkie alkohole, cytrynę i syrop na lód, dopełnij colą i delikatnie wymieszaj.
+Long Beach Iced Tea | USA | 3 | collins | budowany | cubes | mixed | wodka:15, gin:15, rum_bialy:15, tequila_srebrna:15, triple_sec:15, sok_cytryna:25, sok_zurawina:80 | lemon_wheel, straw | mocny, owocowy, orzezwiajacy | Wersja Long Island, w której colę zastępuje się cierpkim sokiem żurawinowym.
+Electric Iced Tea | USA | 3 | collins | budowany | cubes | mixed | wodka:15, gin:15, rum_bialy:15, tequila_srebrna:15, blue_curacao:20, sok_cytryna:25, sprite:80 | lemon_wheel, cherry, straw | mocny, slodki, owocowy | Zbuduj na lodzie z Blue Curaçao zamiast Triple Sec i dopełnij Sprite'em.
+Sex on the Beach | USA | 2 | hurricane | budowany | cubes | gradient | wodka:40, peach_schnapps:20, sok_pom:80, sok_zurawina:60 | orange_slice, cherry, straw | iba, klasyk, slodki, owocowy | Wlej wódkę, likier brzoskwiniowy i sok pomarańczowy na lód, na koniec powoli dolej sok żurawinowy.
+Bloody Mary | USA | 3 | highball | mieszany | cubes | mixed | wodka:45, sok_pomidor:110, sok_cytryna:15, worcestershire:8, tabasco:4, sol:2 | celery, lemon_wheel, salt_rim | iba, klasyk, pikantny, wytrawny | Przelej składniki między szklankami z lodem (rolling), podawaj w szkle z solonym rantem i selerem.
+Red Snapper | USA | 3 | highball | mieszany | cubes | mixed | gin:45, sok_pomidor:110, sok_cytryna:15, worcestershire:8, tabasco:4, sol:2 | celery, lemon_wheel, salt_rim | pikantny, wytrawny | Klasyczna Bloody Mary na wytrawnym ginie zamiast wódki.
+Moscow Mule | USA | 1 | copper_mug | budowany | cubes | mixed | wodka:50, ginger_beer:130, sok_limonka:15 | lime_wheel, mint | iba, klasyk, pikantny, orzezwiajacy | Wlej wódkę i sok z limonki do miedzianego kubka z lodem, dopełnij piwem imbirowym.
+Kentucky Mule | USA | 1 | copper_mug | budowany | cubes | mixed | bourbon:50, ginger_beer:130, sok_limonka:15 | lime_wheel, mint | pikantny, orzezwiajacy | Połącz bourbon z sokiem z limonki na lodzie i dopełnij pikantnym piwem imbirowym.
+Irish Mule | USA | 1 | copper_mug | budowany | cubes | mixed | whisky_irlandzka:50, ginger_beer:130, sok_limonka:15 | lime_wheel | pikantny, orzezwiajacy | Gładka wersja Mule na bazie potrójnie destylowanej whisky irlandzkiej.
+Gin Gin Mule | USA | 2 | copper_mug | shaker | cubes | mixed | gin:45, ginger_beer:90, sok_limonka:20, syrop_cukr:15 | mint, lime_wheel | pikantny, orzezwiajacy, ziolowy | Wstrząśnij gin, limonkę, syrop i miętę, przecedź na lód i dopełnij piwem imbirowym.
+Paper Plane | USA | 3 | coupe | shaker | none | mixed | bourbon:25, aperol:25, aperitivo_nonino:25, sok_cytryna:25 | lemon_twist | iba, gorzki, kwasny, klasyk | Wstrząśnij wszystkie cztery składniki w równych proporcjach z lodem i przecedź do Coupe.
+Boulevardier | USA | 2 | rocks | mieszany | big_cube | mixed | bourbon:45, campari:30, wermut_czerwony:30 | orange_twist | iba, klasyk, gorzki, mocny | Wymieszaj składniki z lodem i przecedź do szklanki Rocks na dużą kostkę lodu.
+Sazerac | USA | 4 | rocks | mieszany | none | mixed | whisky_zytnia:55, absynt:5, syrop_cukr:10, peychauds:4 | lemon_twist | iba, klasyk, mocny, wytrawny | Opłucz schłodzoną szklankę absyntem, a resztę składników wymieszaj z lodem i przecedź bez lodu.
+Clover Club | USA | 3 | coupe | shaker | none | mixed | gin:45, syrop_malina:15, sok_cytryna:15, wermut_wytrawny:15, bialko:15 | foam_white, berries | iba, kwasny, owocowy, klasyk | Wstrząśnij mocno najpierw na sucho, potem z lodem i przecedź do schłodzonego Coupe.
+Aviation | USA | 3 | coupe | shaker | none | mixed | gin:45, maraschino:15, sok_cytryna:15, creme_de_violette:8 | cherry | iba, klasyk, kwiatowy, kwasny | Wstrząśnij wszystkie składniki z lodem i podwójnie przecedź do kieliszka Coupe.
+Last Word | USA | 3 | coupe | shaker | none | mixed | gin:25, chartreuse_ziel:25, maraschino:25, sok_limonka:25 | cherry | iba, klasyk, ziolowy, mocny | Wstrząśnij cztery równe części z lodem i przecedź do schłodzonego kieliszka.
+Corpse Reviver #2 | USA | 3 | coupe | shaker | none | mixed | gin:25, triple_sec:25, lillet_blanc:25, sok_cytryna:25, absynt:3 | lemon_twist | iba, klasyk, kwasny, wytrawny | Wstrząśnij składniki z lodem, przelej do kieliszka opłukanego kroplą absyntu.
+Tom Collins | USA | 1 | collins | budowany | cubes | mixed | gin:45, sok_cytryna:25, syrop_cukr:15, woda_gaz:100 | lemon_wheel, cherry, straw | iba, klasyk, orzezwiajacy, cytrusowy | Wlej gin, sok z cytryny i syrop na lód, dopełnij wodą gazowaną i lekko zamieszaj.
+John Collins | USA | 1 | collins | budowany | cubes | mixed | bourbon:45, sok_cytryna:25, syrop_cukr:15, woda_gaz:100 | lemon_wheel, cherry, straw | iba, orzezwiajacy, cytrusowy | Klasyczny Collins przygotowany na amerykańskim bourbonie zamiast ginu.
+Vodka Collins | USA | 1 | collins | budowany | cubes | mixed | wodka:45, sok_cytryna:25, syrop_cukr:15, woda_gaz:100 | lemon_wheel, straw | orzezwiajacy, cytrusowy, prosty | Lekka i czysta wariacja Collinsa na wódce z cytryną i wodą sodową.
+Gin Fizz | USA | 3 | highball | shaker | none | mixed | gin:45, sok_cytryna:30, syrop_cukr:15, woda_gaz:80, bialko:15 | foam_white, lemon_wheel | iba, klasyk, orzezwiajacy, kwasny | Wstrząśnij gin, cytrynę, syrop i białko z lodem, przecedź do szklanki i dopełnij wodą gazowaną.
+Ramos Gin Fizz | USA | 4 | collins | shaker | none | mixed | gin:45, sok_cytryna:15, sok_limonka:15, syrop_cukr:20, smietanka:40, bialko:20, woda_gaz:50 | foam_white | iba, kremowy, cytrusowy, klasyk | Wstrząsaj bardzo długo do uzyskania wysokiej piany, przecedź i dopełnij cienkim strumieniem wody sodowej.
+Penicillin | USA | 4 | rocks | shaker | big_cube | float | whisky_szkocka:50, sok_cytryna:20, syrop_miod:15, syrop_imbir:15, whisky_torfowa:10 | lemon_twist | iba, pikantny, kwasny, mocny | Wstrząśnij bazę ze szkockiej, cytryny, miodu i imbiru, przecedź na lód, a na wierzch wlej torfową whisky.
+Gold Rush | USA | 2 | rocks | shaker | big_cube | mixed | bourbon:60, sok_cytryna:25, syrop_miod:20 | lemon_twist | kwasny, slodki, klasyk | Wstrząśnij bourbon, sok z cytryny i syrop miodowy z lodem, przecedź na dużą kostkę.
+Amaretto Sour | USA | 3 | rocks | shaker | cubes | mixed | amaretto:45, bourbon:20, sok_cytryna:30, syrop_cukr:10, bialko:15 | foam_white, cherry, lemon_wheel | klasyk, slodki, kwasny, sour | Wstrząśnij podwójnie z białkiem jaja i odrobiną bourbonu dla głębi, podawaj na lodzie.
+Godmother | USA | 1 | rocks | budowany | big_cube | mixed | wodka:45, amaretto:25 | - | prosty, slodki, mocny | Wlej wódkę i Amaretto na dużą kostkę lodu i delikatnie zamieszaj.
+French Connection | USA | 1 | rocks | budowany | big_cube | mixed | brandy:40, amaretto:40 | - | iba, slodki, mocny, prosty | Połącz koniak i Amaretto w równych proporcjach w szklance Rocks na lodzie.
+Brandy Alexander | USA | 2 | coupe | shaker | none | mixed | brandy:35, creme_de_cacao:35, smietanka:35 | nutmeg | iba, klasyk, kremowy, deserowy, slodki | Wstrząśnij mocno składniki z lodem, przecedź do Coupe i posyp startą gałką muszkatołową.
+Grasshopper | USA | 2 | coupe | shaker | none | mixed | creme_de_menthe:30, creme_de_cacao:30, smietanka:30 | mint | iba, kremowy, slodki, deserowy | Wstrząśnij trzy równe części z lodem do schłodzenia i przecedź do kieliszka Coupe.
+Mudslide | USA | 2 | rocks | shaker | cubes | mixed | wodka:30, kahlua:30, baileys:30, smietanka:40 | choc_swirl, whipped_cream, cocoa_rim | kremowy, kawowy, deserowy, slodki | Ozdób szklankę sosem czekoladowym, wstrząśnij składniki z lodem i podawaj z bitą śmietaną.
+Screwdriver | USA | 1 | highball | budowany | cubes | mixed | wodka:50, sok_pom:140 | orange_slice | iba, klasyk, prosty, owocowy | Wlej wódkę do wysokiej szklanki z lodem, dopełnij świeżym sokiem pomarańczowym i zamieszaj.
+Harvey Wallbanger | USA | 2 | highball | budowany | cubes | float | wodka:45, sok_pom:120, galliano:15 | orange_slice, cherry | iba, owocowy, slodki | Zbuduj klasycznego Screwdriva na lodzie, a na wierzch powoli wlej likier Galliano.
+Sea Breeze | USA | 1 | highball | budowany | cubes | mixed | wodka:45, sok_zurawina:90, sok_grejpfrut:45 | lime_wheel, straw | iba, orzezwiajacy, owocowy | Wlej wszystkie składniki na lód i delikatnie zamieszaj.
+Bay Breeze | USA | 1 | highball | budowany | cubes | mixed | wodka:45, sok_zurawina:80, sok_ananas:60 | lime_wheel, pineapple_wedge | owocowy, slodki, orzezwiajacy | Połącz wódkę z sokiem żurawinowym i ananasowym w wysokiej szklance z lodem.
+Cape Codder | USA | 1 | highball | budowany | cubes | mixed | wodka:50, sok_zurawina:140, sok_limonka:10 | lime_wedge | prosty, owocowy, orzezwiajacy | Wlej wódkę na lód, dopełnij sokiem żurawinowym i wyciśnij ćwiartkę limonki.
+Madras | USA | 1 | highball | budowany | cubes | gradient | wodka:45, sok_zurawina:90, sok_pom:60 | lime_wheel | owocowy, slodki, prosty | Zbuduj warstwowo na lodzie wódkę, sok żurawinowy oraz sok pomarańczowy.
+Woo Woo | USA | 1 | highball | budowany | cubes | mixed | wodka:40, peach_schnapps:25, sok_zurawina:110 | lime_wheel, straw | slodki, owocowy, prosty | Wlej składniki do wysokiej szklanki wypełnionej lodem i krótko zamieszaj.
+Greyhound | USA | 1 | rocks | budowany | cubes | mixed | wodka:50, sok_grejpfrut:130 | grapefruit_slice | prosty, gorzki, orzezwiajacy | Wlej wódkę i świeży sok z różowego grejpfruta do szklanki z lodem.
+Salty Dog | USA | 1 | rocks | budowany | cubes | mixed | gin:50, sok_grejpfrut:130 | salt_rim, grapefruit_slice | gorzki, wytrawny, orzezwiajacy | Przygotuj solony rant na szklance, wrzuć lód i wlej gin z sokiem grejpfrutowym.
+Lynchburg Lemonade | USA | 2 | collins | budowany | cubes | mixed | bourbon:45, triple_sec:25, sok_cytryna:25, sprite:110 | lemon_wheel, straw | orzezwiajacy, cytrusowy, slodki | Wlej bourbon, Triple Sec i sok z cytryny na lód, następnie dopełnij Sprite'em.
+Alabama Slammer | USA | 2 | highball | shaker | cubes | mixed | southern_comfort:30, amaretto:20, gin_sloe:20, sok_pom:90 | orange_slice, cherry | slodki, owocowy | Wstrząśnij wszystkie składniki z lodem i przelej do wysokiej szklanki.
+Rusty Nail | USA | 1 | rocks | budowany | big_cube | mixed | whisky_szkocka:45, drambuie:25 | lemon_twist | iba, klasyk, mocny, slodki | Wlej whisky szkocką i miodowy Drambuie na dużą kostkę lodu i wolno zamieszaj.
+Whiskey & Cola | USA | 1 | highball | budowany | cubes | mixed | bourbon:50, cola:150 | lime_wedge | prosty, klasyk, slodki | Wlej bourbon do szklanki wypełnionej lodem, dopełnij colą i wciśnij limonkę.
+Seven and Seven | USA | 1 | highball | budowany | cubes | mixed | bourbon:50, sprite:150 | lemon_wheel | prosty, orzezwiajacy, slodki | Połącz amerykańską whiskey ze schłodzonym Sprite'em na kostkach lodu.
+Presbyterian | USA | 1 | highball | budowany | cubes | mixed | bourbon:50, ginger_ale:80, woda_gaz:70 | lemon_twist | orzezwiajacy, lekki | Wlej bourbon na lód i dopełnij po równo Ginger Ale oraz wodą gazowaną.
+Whiskey Smash | USA | 2 | rocks | shaker | crushed | mixed | bourbon:55, sok_cytryna:25, syrop_cukr:15 | mint, mint_leaves, lemon_wheel | orzezwiajacy, cytrusowy | Wstrząśnij mocno bourbon z cytryną, syropem i listkami mięty, przelej na kruszony lód.
+Maple Old Fashioned | Kanada | 2 | rocks | mieszany | big_cube | mixed | bourbon:60, syrop_klonowy:12, angostura:4 | orange_twist, cinnamon | mocny, slodki, korzenny | Zastąp syrop cukrowy prawdziwym syropem klonowym i wymieszaj z bourbonem na dużej bryle lodu.
+Bloody Caesar | Kanada | 3 | highball | mieszany | cubes | mixed | wodka:45, sok_clamato:120, sok_limonka:15, worcestershire:8, tabasco:4, sol:2 | celery, lime_wheel, salt_rim | klasyk, pikantny, wytrawny | Narodowy koktajl Kanady — wymieszaj składniki z lodem i podawaj z solonym rantem i selerem.
+Appletini | USA | 2 | martini | shaker | none | mixed | wodka:45, likier_jablko:25, sok_jablko:30, sok_cytryna:15 | apple_slice | owocowy, slodki, kwasny | Wstrząśnij składniki z lodem i przecedź do mocno schłodzonego kieliszka Martini.
+Lemon Drop Martini | USA | 2 | martini | shaker | none | mixed | wodka_cytr:50, triple_sec:20, sok_cytryna:25, syrop_cukr:15 | sugar_rim, lemon_wheel | iba, kwasny, cytrusowy, slodki | Zrób cukrowy rant, wstrząśnij składniki z lodem i przecedź do kieliszka Martini.
+Tequila Mockingbird | USA | 3 | rocks | shaker | cubes | mixed | tequila_srebrna:50, sok_arbuz:60, sok_limonka:20, syrop_agawa:15, tabasco:2 | watermelon, chili_rim | pikantny, owocowy, orzezwiajacy | Wstrząśnij tequilę, sok z arbuza, limonkę, agawę i kroplę ostrości, podawaj z rantem z chili.
+Southside | USA | 2 | coupe | shaker | none | mixed | gin:55, sok_limonka:25, syrop_cukr:20 | mint | klasyk, orzezwiajacy, cytrusowy | Wstrząśnij gin z limonką, syropem i liśćmi mięty, następnie podwójnie przecedź do Coupe.
+Southside Fizz | USA | 2 | collins | shaker | cubes | mixed | gin:50, sok_limonka:25, syrop_cukr:15, woda_gaz:80 | mint, lime_wheel | orzezwiajacy, cytrusowy | Przygotuj bazę Southside, przelej na lód do Collinsa i dopełnij wodą gazowaną.
+B-52 | Kanada | 3 | shot | warstwowy | none | layered | kahlua:15, baileys:15, grand_marnier:15 | - | iba, shot, slodki, kremowy, warstwowy, kawowy | Wlewaj powoli po grzbiecie łyżeczki od najcięższego: Kahlúa, Baileys, Grand Marnier.
+Vieux Carré | USA | 3 | rocks | mieszany | big_cube | mixed | whisky_zytnia:30, brandy:30, wermut_czerwony:30, peychauds:3, angostura:3 | lemon_twist, cherry | iba, klasyk, mocny, gorzki | Wymieszaj wszystkie składniki w szklanicy z lodem i przecedź na dużą kostkę.
+Ward Eight | USA | 3 | coupe | shaker | none | mixed | whisky_zytnia:50, sok_cytryna:15, sok_pom:15, grenadyna:15 | cherry, orange_slice | klasyk, owocowy, kwasny | Wstrząśnij składniki z lodem i przecedź do schłodzonego kieliszka Coupe.
+Vodka Soda | USA | 1 | highball | budowany | cubes | mixed | wodka:50, woda_gaz:150, sok_limonka:10 | lime_wedge | prosty, orzezwiajacy, lekki | Wlej wódkę do szklanki z lodem, dopełnij wodą gazowaną i wyciśnij świeżą limonkę.
+
+# === KUBA, KARAIBY I AMERYKA POŁUDNIOWA (60) ===
+Mojito | Kuba | 2 | collins | budowany | crushed | mixed | rum_bialy:50, sok_limonka:25, syrop_cukr:15, woda_gaz:90 | mint, mint_leaves, lime_wedge, straw | iba, klasyk, orzezwiajacy, cytrusowy | Ugnieć lekko miętę z syropem i limonką, zasyp kruszonym lodem, wlej rum i dopełnij wodą sodową.
+Mojito Truskawkowe | Kuba | 2 | collins | budowany | crushed | mixed | rum_bialy:50, sok_truskawka:35, sok_limonka:25, syrop_cukr:10, woda_gaz:80 | strawberry, mint_leaves, straw | owocowy, orzezwiajacy, slodki | Połącz puree truskawkowe, limonkę i miętę na dnie szklanki, zasyp lodem, dodaj rum i wodę gazowaną.
+Mojito Mango | Kuba | 2 | collins | budowany | crushed | mixed | rum_bialy:50, sok_mango:45, sok_limonka:25, syrop_cukr:10, woda_gaz:75 | mint, lime_wheel, straw | owocowy, tropikalny, orzezwiajacy | Zbuduj na kruszonym lodzie z dodatkiem gęstego puree z mango i świeżej mięty.
+Mojito Marakuja | Kuba | 2 | collins | budowany | crushed | mixed | rum_bialy:50, sok_marakuja:35, sok_limonka:20, syrop_cukr:15, woda_gaz:80 | mint, lime_wedge, straw | owocowy, tropikalny, kwasny | Wersja klasycznego Mojito wzbogacona aromatycznym puree z marakui.
+Mojito Malinowe | Kuba | 2 | collins | budowany | crushed | mixed | rum_bialy:50, sok_malina:35, sok_limonka:25, syrop_cukr:10, woda_gaz:80 | berries, mint, straw | owocowy, orzezwiajacy | Zbuduj klasyczne Mojito z dodatkiem puree malinowego na kruszonym lodzie.
+Mojito Ciemne (Dark Mojito) | Kuba | 2 | collins | budowany | crushed | float | rum_ciemny:50, sok_limonka:25, syrop_cukr:15, woda_gaz:90 | mint, lime_wedge, straw | orzezwiajacy, korzenny | Zbuduj bazę na kruszonym lodzie i na wierzchu ułóż aromatyczny ciemny rum.
+Royal Mojito | Kuba | 2 | collins | budowany | crushed | mixed | rum_bialy:45, sok_limonka:25, syrop_cukr:15, prosecco:80 | mint, lime_wheel | orzezwiajacy, elegancki | Zamiast zwykłej wody sodowej dopełnij Mojito dobrze schłodzonym Prosecco.
+Daiquiri | Kuba | 2 | coupe | shaker | none | mixed | rum_bialy:60, sok_limonka:25, syrop_cukr:15 | lime_wheel | iba, klasyk, kwasny, orzezwiajacy | Wstrząśnij mocno rum, świeży sok z limonki i syrop z lodem, przecedź do schłodzonego Coupe.
+Hemingway Daiquiri | Kuba | 3 | coupe | shaker | none | mixed | rum_bialy:55, sok_grejpfrut:35, sok_limonka:15, maraschino:15 | lime_wheel | iba, klasyk, wytrawny, kwasny | Wstrząśnij wszystkie składniki z lodem i podwójnie przecedź bez cukru.
+Strawberry Daiquiri | Kuba | 2 | margarita | blender | frozen | mixed | rum_bialy:50, sok_truskawka:55, sok_limonka:25, syrop_cukr:15 | strawberry, straw | owocowy, slodki, tropikalny | Zblenduj wszystkie składniki z lodem na gładki owocowy sorbet.
+Banana Daiquiri | Kuba | 2 | hurricane | blender | frozen | mixed | rum_bialy:50, likier_banan:25, sok_limonka:25, syrop_cukr:15 | cherry, straw | slodki, owocowy, tropikalny | Zblenduj rum, likier bananowy i limonkę z lodem na jednolity koktajl frozen.
+Mango Daiquiri | Kuba | 2 | margarita | blender | frozen | mixed | rum_bialy:50, sok_mango:60, sok_limonka:25, syrop_cukr:15 | lime_wheel, straw | owocowy, tropikalny, slodki | Zblenduj składniki z kostkami lodu do uzyskania kremowej konsystencji.
+Cuba Libre | Kuba | 1 | highball | budowany | cubes | mixed | rum_bialy:50, cola:140, sok_limonka:15 | lime_wedge | iba, klasyk, prosty, orzezwiajacy | Wlej rum i świeży sok z limonki na lód, dopełnij colą i lekko zamieszaj.
+Cubata | Kuba | 1 | highball | budowany | cubes | mixed | rum_ciemny:50, cola:140, sok_limonka:15 | lime_wedge | prosty, slodki, korzenny | Bogatsza wersja Cuba Libre przygotowana na ciemnym lub złotym rumie.
+El Presidente | Kuba | 3 | coupe | mieszany | none | mixed | rum_bialy:45, wermut_wytrawny:25, triple_sec:15, grenadyna:8 | orange_twist, cherry | klasyk, mocny, wytrawny | Wymieszaj składniki w szklanicy z lodem i przecedź do schłodzonego Coupe.
+Mary Pickford | Kuba | 2 | coupe | shaker | none | mixed | rum_bialy:45, sok_ananas:45, maraschino:10, grenadyna:8 | cherry | iba, klasyk, owocowy, slodki | Wstrząśnij wszystkie składniki z lodem i przecedź do kieliszka Coupe.
+Canchanchara | Kuba | 2 | rocks | budowany | cubes | mixed | rum_zloty:55, sok_limonka:25, syrop_miod:20, woda:15 | lime_wedge | klasyk, kwasny, slodki | Rozpuść syrop miodowy z limonką i wodą, wrzuć lód i wlej rum.
+Piña Colada | Portoryko | 2 | hurricane | blender | frozen | mixed | rum_bialy:50, krem_kokos:50, sok_ananas:110 | pineapple_wedge, cherry, umbrella, straw | iba, klasyk, kremowy, slodki, tropikalny | Zblenduj rum, krem kokosowy i sok ananasowy z lodem na gładki tropikalny krem.
+Chi Chi | Portoryko | 2 | hurricane | blender | frozen | mixed | wodka:50, krem_kokos:50, sok_ananas:110 | pineapple_wedge, cherry, umbrella, straw | kremowy, slodki, tropikalny | Wariacja Piña Colady przygotowana na czystej wódce zamiast rumu.
+Miami Vice | Karaiby | 4 | hurricane | blender | frozen | layered | rum_bialy:40, sok_truskawka:65, sok_limonka:15, krem_kokos:45, sok_ananas:75 | strawberry, pineapple_wedge, umbrella, straw | tropikalny, slodki, kremowy | Zblenduj osobno bazę truskawkową i kokosową, wlej warstwowo do wysokiej szklanki Hurricane.
+Mai Tai | Karaiby | 3 | tiki | shaker | crushed | float | rum_zloty:35, triple_sec:15, sok_limonka:25, syrop_orgeat:15, rum_ciemny:20 | mint, lime_wheel, straw | iba, klasyk, tropikalny, tiki, mocny | Wstrząśnij złoty rum, Triple Sec, limonkę i Orgeat, przelej na kruszony lód i dopełnij ciemnym rumem na wierzch.
+Zombie | Karaiby | 4 | tiki | shaker | crushed | mixed | rum_zloty:35, rum_ciemny:35, rum_overproof:20, sok_limonka:20, sok_grejpfrut:20, syrop_cynamon:15, grenadyna:10, angostura:3 | mint, cherry, umbrella, straw | iba, tiki, mocny, tropikalny | Wstrząśnij trzy rodzaje rumu z cytrusami i syropem cynamonowym, podawaj na kruszonym lodzie.
+Hurricane | Karaiby | 3 | hurricane | shaker | cubes | mixed | rum_bialy:30, rum_ciemny:30, sok_marakuja:50, sok_pom:50, sok_limonka:20, grenadyna:15 | orange_slice, cherry, umbrella, straw | klasyk, tropikalny, owocowy, slodki | Wstrząśnij mocno oba rumy z sokami i grenadyną, przelej do wysokiej szklanki Hurricane z lodem.
+Dark 'n' Stormy | Bermudy | 1 | highball | budowany | cubes | float | ginger_beer:120, sok_limonka:15, rum_ciemny:55 | lime_wedge, straw | iba, klasyk, pikantny, orzezwiajacy | Wlej piwo imbirowe i limonkę na lód, a na wierzch ostrożnie nalej ciemny rum tworząc burzową chmurę.
+Painkiller | Wyspy Dziewicze | 2 | tiki | shaker | cubes | mixed | rum_ciemny:55, sok_ananas:90, sok_pom:30, krem_kokos:30 | pineapple_wedge, nutmeg, straw | tiki, kremowy, tropikalny, slodki | Wstrząśnij wszystkie składniki z lodem, przelej do kubka i posyp tartą gałką muszkatołową.
+Planter's Punch | Jamajka | 3 | hurricane | shaker | cubes | mixed | rum_ciemny:55, sok_pom:45, sok_ananas:45, sok_limonka:20, grenadyna:15, angostura:3 | orange_slice, cherry, mint, straw | iba, klasyk, owocowy, tropikalny | Wstrząśnij wszystkie składniki z lodem i podawaj w wysokiej szklance z owocami.
+Jungle Bird | Malezja / Tiki | 3 | rocks | shaker | cubes | mixed | rum_ciemny:45, campari:20, sok_ananas:45, sok_limonka:15, syrop_cukr:15 | pineapple_wedge | iba, tiki, gorzki, tropikalny | Wstrząśnij ciemny rum, gorzkie Campari i ananas z lodem, przelej do szklanki Rocks.
+Bahama Mama | Bahamy | 3 | hurricane | shaker | crushed | gradient | rum_ciemny:25, rum_spiced:20, malibu:20, sok_ananas:75, sok_pom:60, grenadyna:15 | pineapple_wedge, cherry, umbrella, straw | tropikalny, owocowy, slodki | Wstrząśnij rumy i soki z lodem, przelej na kruszony lód i dopełnij grenadyną.
+Blue Hawaiian | Hawaje | 2 | hurricane | shaker | cubes | mixed | rum_bialy:40, blue_curacao:25, sok_ananas:80, krem_kokos:35 | pineapple_wedge, cherry, umbrella, straw | tropikalny, kremowy, slodki | Wstrząśnij rum, Blue Curaçao, sok ananasowy i krem kokosowy z lodem do uzyskania błękitnego kremu.
+Blue Lagoon | Karaiby | 1 | hurricane | budowany | cubes | mixed | wodka:45, blue_curacao:25, lemoniada:130 | lemon_wheel, cherry, straw | klasyk, slodki, orzezwiajacy | Wlej wódkę i Blue Curaçao na lód, dopełnij schłodzoną lemoniadą.
+Rum Punch | Karaiby | 2 | hurricane | budowany | cubes | mixed | rum_zloty:45, rum_ciemny:20, sok_ananas:60, sok_pom:60, sok_limonka:20, grenadyna:15 | orange_slice, cherry, nutmeg, straw | owocowy, tropikalny, slodki | Zbuduj na lodzie w szklance Hurricane i posyp odrobiną gałki muszkatołowej.
+Yellow Bird | Karaiby | 3 | coupe | shaker | none | mixed | rum_bialy:35, galliano:15, triple_sec:15, sok_limonka:20 | lime_wheel | iba, klasyk, cytrusowy, slodki | Wstrząśnij wszystkie składniki z lodem i przecedź do schłodzonego kieliszka Coupe.
+Barracuda | Karaiby | 3 | flute | shaker | none | mixed | rum_zloty:45, galliano:15, sok_ananas:60, sok_limonka:10, prosecco:60 | pineapple_wedge | iba, tropikalny, owocowy | Wstrząśnij rum, Galliano i soki z lodem, przelej do kieliszka i dopełnij Prosecco.
+Corn 'n' Oil | Barbados | 2 | rocks | budowany | crushed | float | rum_ciemny:55, sok_limonka:15, syrop_cynamon:15, angostura:3 | lime_wedge | korzenny, mocny, tropikalny | Zbuduj na kruszonym lodzie syrop, limonkę i bittersy, a na wierzch nalej ciemny rum.
+Ti' Punch | Martynika | 1 | rocks | budowany | none | mixed | rum_bialy:55, syrop_cukr:10, sok_limonka:10 | lime_wedge | klasyk, mocny, prosty | Wyciśnij cząstkę limonki z syropem w szklance, wlej biały rum i zamieszaj.
+Malibu Sunrise | Karaiby | 1 | highball | budowany | cubes | gradient | malibu:50, sok_pom:120, grenadyna:15 | orange_slice, cherry, straw | slodki, owocowy, prosty | Wlej Malibu i sok pomarańczowy na lód, na końcu powoli dodaj grenadynę dla efektu zachodu słońca.
+Malibu Bay Breeze | Karaiby | 1 | highball | budowany | cubes | gradient | malibu:50, sok_ananas:80, sok_zurawina:60 | pineapple_wedge, lime_wheel | slodki, owocowy, tropikalny | Wlej Malibu i sok ananasowy na lód, a z góry dopełnij sokiem żurawinowym.
+Malibu Cola | Karaiby | 1 | highball | budowany | cubes | mixed | malibu:50, cola:150, sok_limonka:10 | lime_wedge | prosty, slodki | Wlej rum kokosowy na kostki lodu, dopełnij colą i wyciśnij limonkę.
+Rum & Ginger | Karaiby | 1 | highball | budowany | cubes | mixed | rum_spiced:50, ginger_ale:140, sok_limonka:10 | lime_wedge | prosty, korzenny, orzezwiajacy | Połącz rum korzenny ze schłodzonym Ginger Ale na lodzie.
+Cable Car | USA / Karaiby | 3 | coupe | shaker | none | mixed | rum_spiced:45, triple_sec:25, sok_cytryna:25, syrop_cukr:15 | sugar_rim, orange_twist | korzenny, kwasny, slodki | Zrób cukrowo-cynamonowy rant, wstrząśnij wszystkie składniki z lodem i przecedź do Coupe.
+Caipirinha | Brazylia | 2 | rocks | budowany | crushed | mixed | cachaca:55, sok_limonka:25, cukier:15 | lime_wedge, straw | iba, klasyk, orzezwiajacy, cytrusowy | Ugnieć cząstki limonki z cukrem trzcinowym, zasyp kruszonym lodem, wlej Cachaçę i dobrze zamieszaj.
+Caipiroska | Brazylia | 2 | rocks | budowany | crushed | mixed | wodka:55, sok_limonka:25, cukier:15 | lime_wedge, straw | klasyk, orzezwiajacy, cytrusowy | Brazylijska wariacja Caipirinhi przygotowana na czystej wódce.
+Caipirissima | Brazylia | 2 | rocks | budowany | crushed | mixed | rum_bialy:55, sok_limonka:25, cukier:15 | lime_wedge, straw | orzezwiajacy, cytrusowy | Wersja Caipirinhi oparta na jasnym karaibskim rumie zamiast Cachaçy.
+Caipirinha Truskawkowa | Brazylia | 2 | rocks | budowany | crushed | mixed | cachaca:50, sok_truskawka:35, sok_limonka:20, cukier:12 | strawberry, lime_wedge, straw | owocowy, orzezwiajacy, slodki | Ugnieć limonkę z cukrem i puree truskawkowym, zasyp kruszonym lodem i wlej Cachaçę.
+Caipirinha Marakuja | Brazylia | 2 | rocks | budowany | crushed | mixed | cachaca:50, sok_marakuja:35, sok_limonka:20, cukier:12 | lime_wedge, straw | owocowy, tropikalny, kwasny | Połącz Cachaçę z aromatyczną marakują, limonką i cukrem na kruszonym lodzie.
+Batida de Coco | Brazylia | 2 | hurricane | blender | frozen | mixed | cachaca:50, krem_kokos:60, mleko:50, syrop_cukr:15 | cherry, straw | kremowy, slodki, tropikalny | Zblenduj Cachaçę, mleczko kokosowe, mleko i syrop z lodem na jedwabisty krem.
+Batida de Maracujá | Brazylia | 2 | hurricane | shaker | cubes | mixed | cachaca:50, sok_marakuja:60, mleko:45, syrop_cukr:20 | lime_wheel, straw | kremowy, owocowy, tropikalny | Wstrząśnij mocno wszystkie składniki z lodem i przelej do wysokiej szklanki.
+Rabo de Galo | Brazylia | 1 | rocks | mieszany | big_cube | mixed | cachaca:50, wermut_czerwony:25, angostura:2 | orange_twist | klasyk, mocny, wytrawny | Wymieszaj brazylijską Cachaçę ze słodkim wermutem w szklance z dużą kostką lodu.
+Pisco Sour | Peru | 3 | coupe | shaker | none | mixed | pisco:60, sok_limonka:25, syrop_cukr:20, bialko:20, angostura:2 | foam_white | iba, klasyk, kwasny, sour | Wstrząśnij najpierw na sucho dla puszystej piany, potem z lodem; skrop pianę kroplami Angostury.
+Chilcano | Peru | 1 | highball | budowany | cubes | mixed | pisco:50, ginger_ale:130, sok_limonka:15, angostura:3 | lime_wheel | klasyk, orzezwiajacy, lekki | Wlej Pisco i sok z limonki na lód, dopełnij Ginger Ale i dodaj krople Angostury.
+Pisco Punch | Peru | 2 | coupe | shaker | none | mixed | pisco:55, sok_ananas:40, sok_cytryna:20, syrop_cukr:15 | pineapple_wedge | owocowy, kwasny, klasyk | Wstrząśnij wszystkie składniki z lodem i przecedź do schłodzonego Coupe.
+Fernet con Coca | Argentyna | 1 | highball | budowany | cubes | mixed | fernet:45, cola:150 | lemon_wheel | klasyk, gorzki, ziolowy, prosty | Kultowy argentyński drink — wlej Fernet-Branca na lód i powoli dopełnij colą pod kątem.
+Clericó | Argentyna | 2 | copa | budowany | cubes | mixed | wino_biale:120, sok_pom:40, sok_ananas:30, triple_sec:15, sprite:40 | orange_slice, apple_slice, berries | owocowy, orzezwiajacy, lekki | Połącz białe wino z sokami i owocami w kieliszku z lodem, dopełnij odrobiną Sprite'a.
+Piscola | Chile | 1 | highball | budowany | cubes | mixed | pisco:55, cola:140 | lemon_wheel | prosty, klasyk, slodki | Najpopularniejszy koktajl Chile: wlej Pisco na kostki lodu i dopełnij schłodzoną colą.
+Terremoto | Chile | 2 | hurricane | budowany | none | float | wino_biale:140, sok_ananas:60, grenadyna:15, fernet:10 | straw | slodki, owocowy | Połącz schłodzone białe wino z sokiem ananasowym, polej grenadyną i kroplą Fernetu.
+Aguardiente Sour | Kolumbia | 3 | rocks | shaker | cubes | mixed | sambuca:45, sok_limonka:25, syrop_cukr:15, bialko:15 | foam_white, lime_wheel | kwasny, anyzowy, sour | Wstrząśnij podwójnie z białkiem i podawaj na lodzie.
+Rum Runner | Karaiby | 3 | hurricane | shaker | crushed | mixed | rum_bialy:25, rum_ciemny:25, likier_banan:20, creme_de_mure:20, sok_ananas:60, sok_pom:50, grenadyna:15 | cherry, pineapple_wedge, umbrella, straw | tiki, owocowy, slodki, tropikalny | Wstrząśnij wszystkie składniki z lodem i przelej do szklanki Hurricane pełnej kruszonego lodu.
+Shark Bite | Karaiby | 2 | hurricane | budowany | crushed | float | rum_spiced:45, blue_curacao:25, sok_limonka:20, sprite:110, grenadyna:12 | cherry, straw | slodki, tropikalny, efektowny | Wlej rum, Blue Curaçao, limonkę i Sprite na lód, a na sam koniec zakrop grenadyną z góry.
+Goombay Smash | Bahamy | 2 | tiki | shaker | cubes | mixed | rum_zloty:30, rum_ciemny:20, malibu:25, sok_ananas:90, sok_pom:30 | pineapple_wedge, cherry, straw | tropikalny, slodki, owocowy | Wstrząśnij trzy rumy z sokiem ananasowym i pomarańczowym, przelej do kubka Tiki.
+Kingston Negroni | Jamajka | 2 | rocks | mieszany | big_cube | mixed | rum_ciemny:30, campari:30, wermut_czerwony:30 | orange_twist | gorzki, mocny, klasyk | Karaibska wariacja Negroni z intensywnym ciemnym rumem zamiast ginu.
+# === MEKSYK (25) ===
+Margarita | Meksyk | 2 | margarita | shaker | none | mixed | tequila_srebrna:50, triple_sec:25, sok_limonka:25 | salt_rim, lime_wheel | iba, klasyk, kwasny, cytrusowy | Zrób solony rant na kieliszku, wstrząśnij tequilę, Triple Sec i limonkę z lodem, przecedź.
+Tommy's Margarita | Meksyk | 2 | rocks | shaker | cubes | mixed | tequila_zlota:55, sok_limonka:25, syrop_agawa:15 | salt_rim, lime_wheel | iba, klasyk, kwasny, wytrawny | Wstrząśnij tequilę, świeży sok z limonki i syrop z agawy z lodem, podawaj na lodzie z solonym rantem.
+Cadillac Margarita | Meksyk | 3 | margarita | shaker | none | float | tequila_zlota:50, triple_sec:15, sok_limonka:25, syrop_agawa:10, grand_marnier:15 | salt_rim, lime_wheel | mocny, kwasny, elegancki | Przygotuj klasyczną Margaritę i na wierzchu ułóż cienką warstwę koniakowego Grand Marnier.
+Blue Margarita | Meksyk | 2 | margarita | shaker | none | mixed | tequila_srebrna:50, blue_curacao:25, sok_limonka:25, syrop_cukr:10 | salt_rim, lime_wheel | owocowy, cytrusowy, slodki | Wstrząśnij tequilę z Blue Curaçao, limonką i syropem, przecedź do kieliszka z solonym rantem.
+Strawberry Margarita | Meksyk | 2 | margarita | blender | frozen | mixed | tequila_srebrna:50, triple_sec:20, sok_truskawka:55, sok_limonka:25 | sugar_rim, strawberry, straw | owocowy, slodki, frozen | Zblenduj wszystkie składniki z lodem na gładki sorbet i podaj w kieliszku z cukrowym rantem.
+Mango Margarita | Meksyk | 2 | margarita | blender | frozen | mixed | tequila_srebrna:50, triple_sec:20, sok_mango:60, sok_limonka:25 | chili_rim, lime_wheel, straw | owocowy, tropikalny, pikantny | Zblenduj tequilę, mango i limonkę z lodem; rant z chili świetnie podbija słodycz mango.
+Spicy Margarita | Meksyk | 3 | rocks | shaker | cubes | mixed | tequila_srebrna:50, triple_sec:20, sok_limonka:25, syrop_agawa:15, tabasco:4 | chili_rim, lime_wheel | pikantny, kwasny, orzezwiajacy | Wstrząśnij składniki z kilkoma kroplami Tabasco i przecedź na lód do szklanki z rantem chili.
+Mezcal Margarita | Meksyk | 2 | rocks | shaker | cubes | mixed | mezcal:50, triple_sec:20, sok_limonka:25, syrop_agawa:10 | chili_rim, lime_wheel | dymny, kwasny, wytrawny | Zastąp tequilę dymnym mezcalem, wstrząśnij z lodem i podawaj z rantem z soli i chili.
+Paloma | Meksyk | 1 | highball | budowany | cubes | mixed | tequila_srebrna:50, sok_grejpfrut:90, sok_limonka:15, woda_gaz:60, syrop_agawa:10 | salt_rim, grapefruit_slice | iba, klasyk, orzezwiajacy, gorzki | Przygotuj solony rant, wlej tequilę, grejpfrut, limonkę i agawę na lód, dopełnij wodą gazowaną.
+Mezcal Paloma | Meksyk | 1 | highball | budowany | cubes | mixed | mezcal:50, sok_grejpfrut:90, sok_limonka:15, woda_gaz:60, syrop_agawa:10 | chili_rim, grapefruit_slice | dymny, orzezwiajacy, gorzki | Klasyczna Paloma w dymnej odsłonie z mezcalem i pikantnym rantem chili.
+Tequila Sunrise | Meksyk | 1 | highball | budowany | cubes | gradient | tequila_srebrna:45, sok_pom:120, grenadyna:15 | orange_slice, cherry, straw | iba, klasyk, slodki, owocowy | Wlej tequilę i sok pomarańczowy na lód, a na końcu powoli dolej grenadynę po ściance — nie mieszaj.
+Tequila Sunset | Meksyk | 2 | highball | budowany | cubes | float | tequila_zlota:45, sok_pom:120, creme_de_mure:15 | orange_slice, berries, straw | owocowy, slodki | Wlej tequilę z sokiem pomarańczowym na lód, a na wierzch wlej powoli ciemny likier jeżynowy.
+Naked and Famous | Meksyk | 3 | coupe | shaker | none | mixed | mezcal:25, aperol:25, chartreuse_zolt:25, sok_limonka:25 | lime_wheel | iba, dymny, gorzki, kwasny | Wstrząśnij cztery równe części z lodem i podwójnie przecedź do schłodzonego kieliszka Coupe.
+El Diablo | Meksyk | 2 | collins | shaker | cubes | float | tequila_zlota:45, sok_limonka:15, ginger_beer:110, creme_de_cassis:15 | lime_wedge, berries, straw | klasyk, pikantny, owocowy | Wstrząśnij tequilę z limonką, przelej na lód, dopełnij piwem imbirowym i polej Crème de Cassis.
+Mexican Mule | Meksyk | 1 | copper_mug | budowany | cubes | mixed | tequila_srebrna:50, ginger_beer:130, sok_limonka:15 | lime_wheel, mint | pikantny, orzezwiajacy, prosty | Wlej tequilę i limonkę do kubka z lodem, dopełnij pikantnym piwem imbirowym.
+Mezcal Mule | Meksyk | 1 | copper_mug | budowany | cubes | mixed | mezcal:50, ginger_beer:130, sok_limonka:15 | lime_wheel, chili_rim | pikantny, dymny, orzezwiajacy | Połącz dymny mezcal z limonką i piwem imbirowym w lodowatym kubku.
+Michelada | Meksyk | 2 | collins | budowany | cubes | mixed | piwo_jasne:200, sok_limonka:25, worcestershire:8, tabasco:5, sol:2 | chili_rim, lime_wedge | klasyk, pikantny, wytrawny, orzezwiajacy | Zrób rant z chili i soli, wlej przyprawy oraz limonkę na lód, a następnie dopełnij jasnym lagerem.
+Vampiro | Meksyk | 2 | highball | budowany | cubes | mixed | tequila_srebrna:50, sok_pomidor:70, sok_pom:50, sok_limonka:15, tabasco:4, sol:2 | salt_rim, lime_wedge | pikantny, wytrawny | Połącz wszystkie składniki w wysokiej szklance z lodem i solonym rantem.
+Matador | Meksyk | 2 | coupe | shaker | none | mixed | tequila_srebrna:50, sok_ananas:75, sok_limonka:15 | pineapple_wedge | owocowy, tropikalny, orzezwiajacy | Wstrząśnij energicznie tequilę, sok ananasowy i limonkę z lodem dla lekkiej pianki, przecedź.
+Ranch Water | Meksyk | 1 | collins | budowany | cubes | mixed | tequila_srebrna:50, sok_limonka:20, woda_gaz:150 | lime_wedge | prosty, orzezwiajacy, lekki | Zbuduj na dużej ilości lodu z mocno gazowaną wodą sodową i świeżą limonką.
+Charro Negro | Meksyk | 1 | highball | budowany | cubes | mixed | tequila_zlota:50, cola:140, sok_limonka:15, sol:1 | salt_rim, lime_wedge | prosty, slodki, klasyk | Meksykańska odpowiedź na Cuba Libre — tequila na lodzie z colą, limonką i szczyptą soli.
+Juan Collins | Meksyk | 1 | collins | budowany | cubes | mixed | tequila_srebrna:45, sok_cytryna:25, syrop_agawa:15, woda_gaz:100 | lemon_wheel, straw | orzezwiajacy, cytrusowy | Klasyczny Collins na bazie tequili blanco i syropu z agawy.
+Siesta | Meksyk | 3 | coupe | shaker | none | mixed | tequila_srebrna:45, campari:15, sok_grejpfrut:20, sok_limonka:15, syrop_cukr:15 | grapefruit_slice | gorzki, kwasny, orzezwiajacy | Wstrząśnij wszystkie składniki z lodem i podwójnie przecedź do schłodzonego Coupe.
+Oaxaca Old Fashioned | Meksyk | 2 | rocks | mieszany | big_cube | mixed | tequila_zlota:45, mezcal:15, syrop_agawa:10, angostura:3 | orange_twist | dymny, mocny, klasyk | Wymieszaj tequilę reposado, mezcal, agawę i Angosturę na dużej bryle lodu.
+Tequila Tonic | Meksyk | 1 | highball | budowany | cubes | mixed | tequila_srebrna:50, tonik:140, sok_limonka:10 | lime_wheel | prosty, wytrawny, orzezwiajacy | Wlej tequilę na kostki lodu, dopełnij schłodzonym tonikiem i dodaj plasterek limonki.
+
+# === WŁOCHY, FRANCJA I HISZPANIA (48) ===
+Aperol Spritz | Włochy | 1 | copa | budowany | cubes | mixed | prosecco:90, aperol:60, woda_gaz:30 | orange_slice | iba, klasyk, gorzki, orzezwiajacy, lekki | Zbuduj w dużym kieliszku na lodzie w złotej proporcji 3:2:1 — Prosecco, Aperol i chlust wody gazowanej.
+Campari Spritz | Włochy | 1 | copa | budowany | cubes | mixed | prosecco:90, campari:50, woda_gaz:30 | orange_slice | gorzki, wytrawny, orzezwiajacy | Wytrawniejsza i intensywniej rubinowa wersja włoskiego Spritza na bazie Campari.
+Limoncello Spritz | Włochy | 1 | copa | budowany | cubes | mixed | prosecco:90, limoncello:50, woda_gaz:30 | lemon_wheel, mint | cytrusowy, slodki, orzezwiajacy | Wlej Limoncello, Prosecco i wodę gazowaną na lód, delikatnie zamieszaj i udekoruj cytryną.
+Negroni | Włochy | 1 | rocks | mieszany | big_cube | mixed | gin:30, campari:30, wermut_czerwony:30 | orange_twist | iba, klasyk, gorzki, mocny | Wymieszaj równe części ginu, Campari i słodkiego wermutu bezpośrednio na dużej kostce lodu.
+Negroni Sbagliato | Włochy | 1 | rocks | budowany | cubes | mixed | campari:30, wermut_czerwony:30, prosecco:60 | orange_slice | klasyk, gorzki, lekki, orzezwiajacy | Słynne „pomyłkowe” Negroni z Prosecco zamiast ginu — lżejsze i musujące.
+White Negroni | Francja | 2 | rocks | mieszany | big_cube | mixed | gin:40, lillet_blanc:30, triple_sec:20, orange_bitters:3 | lemon_twist | gorzki, mocny, wytrawny | Jasna, elegancka interpretacja Negroni mieszana z lodem i skórką cytryny.
+Americano | Włochy | 1 | highball | budowany | cubes | mixed | campari:35, wermut_czerwony:35, woda_gaz:90 | orange_slice, lemon_twist | iba, klasyk, gorzki, lekki, orzezwiajacy | Wlej Campari i czerwony wermut na kostki lodu, dopełnij schłodzoną wodą gazowaną.
+Milano-Torino | Włochy | 1 | rocks | budowany | big_cube | mixed | campari:40, wermut_czerwony:40 | orange_slice | klasyk, gorzki, prosty | Historyczny przodek Americano i Negroni — równe proporcje Campari i słodkiego wermutu na lodzie.
+Bellini | Włochy | 1 | flute | budowany | none | mixed | sok_brzoskwinia:50, prosecco:100 | - | iba, klasyk, owocowy, slodki, lekki | Wlej schłodzone puree brzoskwiniowe na dno szampanówki i powoli dopełnij Prosecco.
+Rossini | Włochy | 1 | flute | budowany | none | mixed | sok_truskawka:50, prosecco:100 | strawberry | klasyk, owocowy, slodki, lekki | Włoski musujący koktajl na bazie świeżego puree truskawkowego i Prosecco.
+Puccini | Włochy | 1 | flute | budowany | none | mixed | sok_pom:50, prosecco:100 | orange_twist | owocowy, cytrusowy, lekki | Połącz świeży sok pomarańczowy lub mandarynkowy ze schłodzonym Prosecco.
+Tintoretto | Włochy | 1 | flute | budowany | none | mixed | sok_granat:45, prosecco:105 | - | owocowy, wytrawny, lekki | Rubinowa wariacja Bellini na cierpkim soku z granatu i winie musującym.
+Garibaldi | Włochy | 1 | highball | budowany | cubes | mixed | campari:45, sok_pom:130 | orange_slice | klasyk, gorzki, owocowy, prosty | Wlej Campari na lód i dopełnij mocno napowietrzonym, świeżo wyciśniętym sokiem pomarańczowym.
+Godfather | Włochy | 1 | rocks | budowany | big_cube | mixed | whisky_szkocka:45, amaretto:25 | orange_twist | klasyk, mocny, slodki, prosty | Wlej szkocką whisky i likier migdałowy Amaretto na dużą bryłę lodu i lekko zamieszaj.
+Espresso Tonic | Włochy | 1 | highball | budowany | cubes | float | tonik:140, kawa_espresso:40 | orange_twist, coffee_beans | kawowy, gorzki, orzezwiajacy, 0% | Nalej schłodzony tonik na lód, a po kostce powoli wlej świeże espresso tworząc dwuwarstwowy efekt.
+Bicicletta | Włochy | 1 | copa | budowany | cubes | mixed | wino_biale:90, campari:45, woda_gaz:40 | orange_slice | gorzki, lekki, orzezwiajacy | Połącz białe wino wytrawne z Campari na lodzie i dopełnij odrobiną wody sodowej.
+Sgroppino | Włochy | 2 | flute | mieszany | frozen | mixed | wodka_cytr:25, limoncello:20, prosecco:80, smietanka:25 | lemon_twist | deserowy, kremowy, cytrusowy | Wenecki deserowy koktajl łączący cytrynową świeżość z delikatną kremowością i bąbelkami.
+Amaro Spritz | Włochy | 1 | copa | budowany | cubes | mixed | prosecco:90, aperitivo_nonino:50, woda_gaz:30 | orange_slice, rosemary | gorzki, korzenny, orzezwiajacy | Zbuduj Spritz na bazie włoskiego Amaro Nonino z aromatyczną gałązką rozmarynu.
+Campari Soda | Włochy | 1 | rocks | budowany | cubes | mixed | campari:50, woda_gaz:100 | orange_slice | prosty, gorzki, lekki | Najprostszy włoski aperitif — gorzkie Campari na lodzie dopełnione mocno gazowaną wodą.
+Limoncello Tonic | Włochy | 1 | highball | budowany | cubes | mixed | limoncello:45, tonik:140 | lemon_wheel, basil | cytrusowy, orzezwiajacy, slodki | Wlej lodowate Limoncello na lód, dopełnij tonikiem i dodaj świeże listki bazylii.
+Negroni Sour | Włochy | 3 | rocks | shaker | big_cube | mixed | gin:30, campari:25, wermut_czerwony:25, sok_cytryna:20, syrop_cukr:10, bialko:15 | foam_white, orange_twist | gorzki, kwasny, sour | Wstrząśnij klasyczny skład Negroni z cytryną, syropem i białkiem na gęstą pianę.
+Espresso Martini Włoskie | Włochy | 2 | martini | shaker | none | mixed | wodka:40, amaretto:20, kawa_espresso:35, syrop_cukr:10 | foam_coffee, coffee_beans | kawowy, slodki | Wariacja Espresso Martini z migdałowym Amaretto zamiast likieru kawowego.
+French 75 | Francja | 2 | flute | shaker | none | mixed | gin:35, sok_cytryna:15, syrop_cukr:15, szampan:90 | lemon_twist | iba, klasyk, cytrusowy, orzezwiajacy | Wstrząśnij gin, cytrynę i syrop z lodem, przecedź do szampanówki i dopełnij szampanem.
+French 76 | Francja | 2 | flute | shaker | none | mixed | wodka:35, sok_cytryna:15, syrop_cukr:15, szampan:90 | lemon_twist | cytrusowy, orzezwiajacy, elegancki | Czysta odmiana French 75 przygotowana na bazie wódki zamiast ginu.
+French 77 | Francja | 2 | flute | shaker | none | mixed | st_germain:30, sok_cytryna:15, szampan:100 | lemon_twist | kwiatowy, slodki, elegancki | Zastąp gin francuskim likierem z czarnego bzu St-Germain i dopełnij wytrawnym szampanem.
+French Martini | Francja | 2 | martini | shaker | none | mixed | wodka:45, likier_malinowy:15, sok_ananas:45 | berries | iba, owocowy, slodki, klasyk | Wstrząśnij energicznie z lodem do powstania delikatnej ananasowej pianki, przecedź do Martini.
+Sidecar | Francja | 2 | coupe | shaker | none | mixed | brandy:50, triple_sec:25, sok_cytryna:25 | sugar_rim, orange_twist | iba, klasyk, kwasny, mocny | Zrób cukrowy rant na połowie kieliszka, wstrząśnij koniak, Triple Sec i cytrynę z lodem, przecedź.
+Kir | Francja | 1 | copa | budowany | none | mixed | creme_de_cassis:20, wino_biale:120 | - | iba, klasyk, owocowy, lekki, prosty | Wlej likier z czarnej porzeczki na dno kieliszka i dopełnij dobrze schłodzonym białym winem.
+Kir Royale | Francja | 1 | flute | budowany | none | mixed | creme_de_cassis:15, szampan:120 | berries | iba, klasyk, owocowy, elegancki | Królewska wersja Kiru — porzeczkowy Crème de Cassis dopełniony wytrawnym szampanem.
+Mimosa | Francja | 1 | flute | budowany | none | mixed | sok_pom:75, szampan:75 | orange_twist | iba, klasyk, owocowy, lekki, prosty | Klasyczny drink śniadaniowy: równe proporcje schłodzonego soku pomarańczowego i szampana.
+Buck's Fizz | Francja | 1 | flute | budowany | none | mixed | sok_pom:50, szampan:100 | orange_twist | owocowy, lekki, orzezwiajacy | Bardziej wytrawna i musująca siostra Mimosy w proporcji dwie części szampana na jedną soku.
+St-Germain Spritz | Francja | 1 | copa | budowany | cubes | mixed | prosecco:90, st_germain:45, woda_gaz:45 | lemon_twist, mint | kwiatowy, orzezwiajacy, lekki | Zbuduj w pękatym kieliszku z lodem, delikatnie zamieszaj i udekoruj skórką cytryny.
+Champs-Élysées | Francja | 3 | coupe | shaker | none | mixed | brandy:50, chartreuse_ziel:15, sok_cytryna:20, syrop_cukr:10, angostura:2 | lemon_twist | klasyk, ziolowy, kwasny, mocny | Wstrząśnij koniak z ziołowym Chartreuse i cytryną, podwójnie przecedź do schłodzonego Coupe.
+Between the Sheets | Francja | 2 | coupe | shaker | none | mixed | rum_bialy:30, brandy:30, triple_sec:25, sok_cytryna:20 | lemon_twist | iba, klasyk, mocny, kwasny | Wstrząśnij równo rum, koniak, Triple Sec i sok z cytryny z lodem, przecedź do Coupe.
+Stinger | Francja | 2 | rocks | mieszany | crushed | mixed | brandy:50, creme_de_menthe:25 | mint | iba, klasyk, mocny, orzezwiajacy | Wymieszaj koniak z likierem miętowym i podawaj na kruszonym lodzie jako digestif.
+Corpse Reviver #1 | Francja | 2 | coupe | mieszany | none | mixed | brandy:40, calvados:20, wermut_czerwony:20 | orange_twist | klasyk, mocny, wytrawny | Wymieszaj koniak, jabłkowy Calvados i słodki wermut z lodem, przecedź do schłodzonego kieliszka.
+Bijou | Francja | 3 | coupe | mieszany | none | mixed | gin:30, wermut_czerwony:30, chartreuse_ziel:25, orange_bitters:3 | cherry, lemon_twist | klasyk, ziolowy, mocny | „Klejnot” w szklance — wymieszaj gin, czerwony wermut i zielony Chartreuse na lodzie.
+Lillet Vive | Francja | 1 | copa | budowany | cubes | mixed | lillet_blanc:50, tonik:100 | cucumber, strawberry, mint | orzezwiajacy, lekki, kwiatowy | Wlej schłodzony Lillet Blanc na lód, dopełnij tonikiem i udekoruj ogórkiem, truskawką i miętą.
+Lillet Spritz | Francja | 1 | copa | budowany | cubes | mixed | lillet_blanc:60, prosecco:80, woda_gaz:30 | orange_slice, mint | lekki, orzezwiajacy, elegancki | Lekki francuski aperitif na winie Lillet Blanc i Prosecco.
+Normandy Cider Punch | Francja | 2 | highball | budowany | cubes | mixed | calvados:40, cydr:120, sok_cytryna:15, syrop_miod:10 | apple_slice, cinnamon | owocowy, orzezwiajacy, korzenny | Połącz Calvados z cydrem jabłkowym, odrobiną cytryny i miodu w szklance z lodem.
+Sangria Czerwona | Hiszpania | 2 | copa | budowany | cubes | mixed | wino_czerwone:130, brandy:25, triple_sec:15, sok_pom:45, sprite:40 | orange_slice, apple_slice, berries, cinnamon | klasyk, owocowy, slodki | Połącz czerwone wino z brandy, Triple Sec, sokiem pomarańczowym i owocami, dopełnij Sprite'em.
+Sangria Biała | Hiszpania | 2 | copa | budowany | cubes | mixed | wino_biale:130, peach_schnapps:25, sok_brzoskwinia:35, sok_cytryna:10, woda_gaz:50 | apple_slice, lemon_wheel, mint | owocowy, orzezwiajacy, lekki | Schłodzone białe wino z nutą brzoskwini i świeżych owoców dopełnione wodą gazowaną.
+Sangria Cava | Hiszpania | 2 | copa | budowany | cubes | mixed | prosecco:130, brandy:20, triple_sec:15, sok_pom:40 | orange_slice, strawberry, mint | owocowy, orzezwiajacy, elegancki | Musująca katalońska Sangria przygotowana na bazie Cavy / Prosecco.
+Tinto de Verano | Hiszpania | 1 | highball | budowany | cubes | mixed | wino_czerwone:110, lemoniada:110 | lemon_wheel, orange_slice | klasyk, prosty, lekki, orzezwiajacy | Najpopularniejszy letni drink Hiszpanii — czerwone wino pół na pół z cytrynową lemoniadą na lodzie.
+Agua de Valencia | Hiszpania | 2 | copa | mieszany | cubes | mixed | prosecco:90, sok_pom:80, wodka:20, gin:20, syrop_cukr:10 | orange_slice | klasyk, owocowy, mocny | Tradycyjny koktajl z Walencji łączący świeży sok z pomarańczy z musującą Cavą, wódką i ginem.
+Kalimotxo | Hiszpania | 1 | highball | budowany | cubes | mixed | wino_czerwone:110, cola:110 | lemon_wheel | prosty, slodki, lekki | Baskijski klasyk imprezowy: czerwone wino wytrawne wymieszane z colą w proporcji 1:1 na lodzie.
+Rebujito | Hiszpania | 1 | highball | budowany | cubes | mixed | wino_biale:80, sprite:120 | mint, lime_wheel | orzezwiajacy, lekki, prosty | Andaluzyjski orzeźwiający miks wytrawnego białego wina ze Sprite'em i świeżą miętą.
+Clara | Hiszpania | 1 | collins | budowany | none | mixed | piwo_jasne:150, sprite:110 | lemon_wheel | prosty, lekki, orzezwiajacy | Hiszpańskie jasne piwo podawane w wysokiej szklance z dodatkiem cytrynowego napoju gazowanego.
+
+# === WIELKA BRYTANIA, IRLANDIA I SKANDYNAWIA (30) ===
+Gin & Tonic | Wielka Brytania | 1 | copa | budowany | cubes | mixed | gin:50, tonik:150 | lime_wheel | klasyk, prosty, gorzki, orzezwiajacy | Wlej gin na dużą ilość lodu w kieliszku Copa, delikatnie dopełnij tonikiem i udekoruj limonką.
+Gin & Tonic Ogórkowy | Wielka Brytania | 1 | copa | budowany | cubes | mixed | gin:50, tonik:150 | cucumber, mint | orzezwiajacy, wytrawny, lekki | Zbuduj klasyczny G&T i ułóż wzdłuż ścianek szkła cienkie plastry chłodzącego ogórka.
+Gin & Tonic Grejpfrutowy | Wielka Brytania | 1 | copa | budowany | cubes | mixed | gin:50, tonik:120, sok_grejpfrut:40 | grapefruit_slice, rosemary | gorzki, cytrusowy, orzezwiajacy | Połącz gin z tonikiem i odrobiną świeżego grejpfruta, wykończ gałązką rozmarynu.
+Pink Gin & Tonic | Wielka Brytania | 1 | copa | budowany | cubes | mixed | gin_rozowy:50, tonik:150 | strawberry, berries | owocowy, orzezwiajacy, lekki | Owocowy różowy gin na lodzie z tonikiem i świeżymi truskawkami.
+Espresso Martini | Wielka Brytania | 3 | martini | shaker | none | mixed | wodka:50, kahlua:25, kawa_espresso:30, syrop_cukr:10 | foam_coffee, coffee_beans | iba, klasyk, kawowy, mocny | Wstrząśnij mocno z lodem, aby wytworzyć gęstą kawową cremę, przecedź i połóż 3 ziarna kawy.
+Pornstar Martini | Wielka Brytania | 3 | coupe | shaker | none | mixed | wodka_wanil:45, passoa:20, sok_marakuja:35, sok_limonka:15, syrop_wanilia:10, prosecco:40 | lime_wheel | iba, klasyk, owocowy, tropikalny, slodki | Wstrząśnij bazę z marakują i wódką waniliową na lodzie, przecedź i dopełnij (lub podaj obok) Prosecco.
+Bramble | Wielka Brytania | 2 | rocks | shaker | crushed | float | gin:50, sok_cytryna:25, syrop_cukr:15, creme_de_mure:15 | berries, lemon_wheel, straw | iba, klasyk, owocowy, kwasny | Wstrząśnij gin, cytrynę i syrop, przelej na kruszony lód i polej z góry likierem jeżynowym.
+Pimm's Cup | Wielka Brytania | 2 | collins | budowany | cubes | mixed | pimms:50, lemoniada:140, sok_cytryna:10 | cucumber, strawberry, orange_slice, mint, straw | klasyk, owocowy, orzezwiajacy, lekki | Zbuduj na lodzie z obfitym bukietem ogórka, pomarańczy, truskawek i świeżej mięty.
+Dry Martini | Wielka Brytania | 2 | martini | mieszany | none | mixed | gin:60, wermut_wytrawny:12 | olives | iba, klasyk, mocny, wytrawny | Wymieszaj gin i wytrawny wermut z dużą ilością lodu do lodowatej temperatury, przecedź bez lodu.
+Dirty Martini | Wielka Brytania | 2 | martini | mieszany | none | mixed | gin:60, wermut_wytrawny:10, zalewa_oliwki:15 | olives | klasyk, wytrawny, mocny | Wytrawne Martini wzbogacone słoną zalewą z zielonych oliwek.
+Vodka Martini | Wielka Brytania | 2 | martini | shaker | none | mixed | wodka:60, wermut_wytrawny:12 | lemon_twist, olives | klasyk, mocny, wytrawny | Wstrząśnięte, niezmieszane — klasyczne Martini na czystej wódce.
+Vesper Martini | Wielka Brytania | 2 | martini | shaker | none | mixed | gin:45, wodka:15, lillet_blanc:10 | lemon_twist | iba, klasyk, mocny, wytrawny | Kultowy koktajl Jamesa Bonda łączący gin, wódkę oraz francuski Lillet Blanc.
+Gimlet | Wielka Brytania | 2 | coupe | shaker | none | mixed | gin:60, sok_limonka:25, syrop_cukr:20 | lime_wheel | klasyk, kwasny, cytrusowy | Wstrząśnij gin, świeży sok z limonki i syrop z lodem, podwójnie przecedź do Coupe.
+Vodka Gimlet | Wielka Brytania | 2 | coupe | shaker | none | mixed | wodka:60, sok_limonka:25, syrop_cukr:20 | lime_wheel | kwasny, cytrusowy, prosty | Gładka odmiana Gimleta oparta na czystej wódce.
+Bee's Knees | Wielka Brytania | 2 | coupe | shaker | none | mixed | gin:55, sok_cytryna:25, syrop_miod:20 | lemon_twist | iba, klasyk, slodki, kwasny | Wstrząśnij gin, sok z cytryny i syrop miodowy z lodem, przecedź do schłodzonego kieliszka.
+Hanky Panky | Wielka Brytania | 2 | coupe | mieszany | none | mixed | gin:45, wermut_czerwony:45, fernet:8 | orange_twist | iba, klasyk, gorzki, ziolowy, mocny | Klasyk z hotelu Savoy — wymieszaj gin, czerwony wermut i odrobinę Fernet-Branca na lodzie.
+White Lady | Wielka Brytania | 3 | coupe | shaker | none | mixed | gin:45, triple_sec:25, sok_cytryna:20, bialko:15 | foam_white, lemon_twist | iba, klasyk, kwasny, sour | Wstrząśnij podwójnie z białkiem jaja i przecedź do schłodzonego Coupe.
+Gin Rickey | Wielka Brytania | 1 | highball | budowany | cubes | mixed | gin:50, sok_limonka:20, woda_gaz:140 | lime_wedge | prosty, wytrawny, orzezwiajacy | Bez dodatku cukru — sam gin, świeża limonka i woda sodowa na lodzie.
+Fitzgerald | Wielka Brytania | 2 | rocks | shaker | big_cube | mixed | gin:50, sok_cytryna:25, syrop_cukr:20, angostura:3 | lemon_wheel | kwasny, orzezwiajacy, klasyk | Wstrząśnij składniki z lodem i przecedź na dużą bryłę lodu.
+Army & Navy | Wielka Brytania | 2 | coupe | shaker | none | mixed | gin:55, sok_cytryna:25, syrop_orgeat:20, angostura:2 | lemon_twist | kwasny, slodki, klasyk | Wstrząśnij gin z cytryną, mlecznym syropem migdałowym Orgeat i bittersami.
+Gin Basil Smash | Niemcy | 3 | rocks | shaker | cubes | mixed | gin:55, sok_cytryna:25, syrop_cukr:20 | basil, lemon_wheel | ziolowy, orzezwiajacy, kwasny | Rozgnieć garść świeżej bazylii w shakerze z ginem, cytryną i syropem, mocno wstrząśnij i podwójnie przecedź.
+Irish Coffee | Irlandia | 3 | irish_mug | na_cieplo | none | float | whisky_irlandzka:45, kawa_czarna:120, syrop_cukr:15, smietanka:30 | whipped_cream, coffee_beans | iba, klasyk, kawowy, rozgrzewajacy, kremowy | Połącz gorącą kawę, irlandzką whisky i syrop, a na wierzch powoli wlej lekko ubitą śmietankę.
+Black Velvet | Irlandia | 2 | flute | warstwowy | none | layered | szampan:80, piwo_ciemne:80 | - | klasyk, warstwowy, wytrawny | Wlej schłodzony szampan do połowy kieliszka, a na wierzchu po łyżeczce ułóż ciemny stout.
+Hot Toddy | Szkocja | 1 | irish_mug | na_cieplo | none | hot | whisky_szkocka:50, woda:120, syrop_miod:20, sok_cytryna:15 | lemon_wheel, cinnamon, star_anise | klasyk, korzenny, rozgrzewajacy | Rozpuść miód w gorącej wodzie, dodaj szkocką whisky, sok z cytryny i przyprawy korzenne.
+Rob Roy | Szkocja | 2 | martini | mieszany | none | mixed | whisky_szkocka:50, wermut_czerwony:25, angostura:3 | cherry | klasyk, mocny, wytrawny | Szkocki odpowiednik Manhattanu przygotowany na bazie whisky szkockiej.
+Blood and Sand | Szkocja | 3 | coupe | shaker | none | mixed | whisky_szkocka:25, wermut_czerwony:25, wisniowka:25, sok_pom:25 | orange_twist, cherry | klasyk, owocowy, zlozony | Wstrząśnij cztery równe części z lodem i podwójnie przecedź do schłodzonego Coupe.
+Glögg | Szwecja | 2 | irish_mug | na_cieplo | none | hot | wino_czerwone:150, aquavit:25, syrop_cynamon:15, sok_pom:25 | orange_slice, cinnamon, star_anise | korzenny, slodki, rozgrzewajacy | Skandynawski grzaniec z czerwonego wina, korzennego Akvavitu i zimowych przypraw.
+Fjellbekk | Norwegia | 1 | highball | budowany | cubes | mixed | aquavit:25, wodka:25, sok_limonka:15, sprite:120 | lime_wheel | orzezwiajacy, ziolowy, prosty | Norweski „Górski Strumień” — akvavit z wódką, limonką i Sprite'em na lodzie.
+Salmiakki Koskenkorva | Finlandia | 1 | shot | mieszany | none | mixed | wodka:25, salmiakki:25 | - | shot, pikantny, mocny | Kultowy czarny fiński shot z wódki i słonego likieru lukrecjowego podawany bardzo zimny.
+Nordic Tonic | Dania | 1 | copa | budowany | cubes | mixed | aquavit:50, tonik:150 | cucumber, lemon_wheel | orzezwiajacy, ziolowy, wytrawny | Skandynawska alternatywa dla Gin & Tonic z kminkowym akvavitem i świeżym ogórkiem.
+
+# === AZJA I AUSTRALIA (20) ===
+Singapore Sling | Singapur | 4 | hurricane | shaker | cubes | mixed | gin:30, wisniowka:15, triple_sec:10, sok_ananas:90, sok_limonka:15, grenadyna:10, angostura:2 | pineapple_wedge, cherry, straw | iba, klasyk, owocowy, tropikalny | Wstrząśnij wszystkie składniki energicznie z lodem, przelej do wysokiej szklanki z ananasem i wisienką.
+Japanese Slipper | Australia | 2 | martini | shaker | none | mixed | midori:30, triple_sec:30, sok_cytryna:30 | cherry | klasyk, slodki, owocowy | Neonowo-zielony klasyk z Melbourne: wstrząśnij równe części Midori, Triple Sec i soku z cytryny.
+Tokyo Tea | Japonia | 3 | collins | budowany | cubes | mixed | wodka:15, gin:15, rum_bialy:15, tequila_srebrna:15, midori:25, sok_cytryna:25, sprite:80 | lemon_wheel, cherry, straw | mocny, slodki, owocowy | Zielona wariacja Long Island z melonowym likierem Midori i Sprite'em.
+Midori Sour | Japonia | 2 | rocks | shaker | cubes | mixed | midori:45, wodka:20, sok_cytryna:25, sok_limonka:15, syrop_cukr:10, woda_gaz:40 | lemon_wheel, cherry | slodki, kwasny, owocowy | Wstrząśnij Midori, wódkę i cytrusy z lodem, przecedź na lód i lekko dopełnij wodą sodową.
+Midori Illusion | Australia | 2 | hurricane | shaker | cubes | mixed | midori:35, wodka:20, triple_sec:15, sok_ananas:70, sok_cytryna:15 | pineapple_wedge, straw | owocowy, slodki, tropikalny | Wstrząśnij składniki z lodem i przelej do wysokiej szklanki.
+Japoński Whisky Highball | Japonia | 1 | collins | budowany | cubes | mixed | whisky_japonska:45, woda_gaz:150 | lemon_twist | klasyk, prosty, orzezwiajacy, lekki | Schłodź mocno szklankę i lód, wlej japońską whisky, powoli dopełnij bardzo gazowaną wodą i zamieszaj raz.
+Yuzu Gin Fizz | Japonia | 2 | collins | shaker | cubes | mixed | gin:45, sok_yuzu:25, syrop_cukr:15, woda_gaz:100 | lemon_wheel, mint | cytrusowy, orzezwiajacy | Wstrząśnij gin z japońskim yuzu i syropem, przecedź na lód i dopełnij wodą gazowaną.
+Yuzu Whisky Sour | Japonia | 3 | rocks | shaker | big_cube | mixed | whisky_japonska:50, sok_yuzu:25, syrop_cukr:15, bialko:15 | foam_white, lemon_twist | kwasny, cytrusowy, sour | Elegancki Whisky Sour z aromatycznym sokiem z yuzu i puszystą białą pianką.
+Lychee Martini | Azja | 2 | martini | shaker | none | mixed | wodka:45, likier_liczi:25, sok_liczi:40, sok_limonka:10 | lime_wheel | slodki, kwiatowy, owocowy | Wstrząśnij mocno składniki z lodem i przecedź do schłodzonego kieliszka Martini.
+Saketini | Japonia | 2 | martini | mieszany | none | mixed | gin:45, sake:30 | cucumber | wytrawny, lekki, klasyk | Japońska wersja Martini — wymieszaj gin i wytrawne sake na lodzie, udekoruj ogórkiem.
+Sake Spritz | Japonia | 1 | copa | budowany | cubes | mixed | sake:60, prosecco:90, sok_yuzu:15, woda_gaz:30 | lemon_wheel, mint | lekki, orzezwiajacy, cytrusowy | Zbuduj na lodzie w dużym kieliszku dla lekkiego, cytrusowo-ryżowego aperitifu.
+Matcha Highball | Japonia | 2 | collins | budowany | cubes | mixed | whisky_japonska:40, matcha:60, syrop_cukr:10, woda_gaz:90 | lemon_twist | orzezwiajacy, ziolowy | Połącz schłodzoną matchę z japońską whisky na lodzie i dopełnij wodą gazowaną.
+Matcha Vodka Cream | Japonia | 2 | rocks | shaker | cubes | mixed | wodka:45, matcha:50, mleko:60, syrop_wanilia:15 | - | kremowy, slodki, deserowy | Wstrząśnij wódkę, zimną matchę, mleko i syrop waniliowy z lodem.
+Thai Basil Smash | Tajlandia | 3 | rocks | shaker | cubes | mixed | gin:50, sok_limonka:25, syrop_imbir:15, syrop_cukr:10 | basil, lime_wheel | pikantny, ziolowy, orzezwiajacy | Wstrząśnij gin ze świeżą bazylią, limonką i pikantnym syropem imbirowym.
+Soju Yakult | Korea Południowa | 1 | highball | budowany | cubes | mixed | soju:60, yakult:65, sprite:70 | straw | prosty, kremowy, slodki | Hit koreańskich barów — wlej Soju, jogurtowy Yakult i Sprite na lód, delikatnie zamieszaj.
+Soju Melona | Korea Południowa | 1 | highball | budowany | cubes | mixed | soju:55, midori:25, sprite:110 | lime_wheel, straw | slodki, owocowy, prosty | Połącz koreańskie Soju z melonowym likierem i schłodzonym Sprite'em.
+Somaek | Korea Południowa | 1 | collins | budowany | none | mixed | piwo_jasne:150, soju:45 | - | klasyk, prosty, lekki | Popularna koreańska „bomba” z jasnego piwa i porcji schłodzonego Soju.
+Soju Peach Fizz | Korea Południowa | 1 | highball | budowany | cubes | mixed | soju:55, peach_schnapps:20, sok_brzoskwinia:40, woda_gaz:80 | mint, straw | owocowy, lekki, slodki | Lekki, brzoskwiniowy highball z koreańskim Soju i wodą sodową.
+Bamboo | Japonia | 2 | coupe | mieszany | none | mixed | wermut_wytrawny:45, wino_biale:45, orange_bitters:3, angostura:2 | lemon_twist | klasyk, wytrawny, lekki | Historyczny niskoalkoholowy aperitif powstały w Jokohamie — wymieszany z lodem i skórką cytryny.
+Japanese Cocktail | Japonia / USA | 2 | coupe | mieszany | none | mixed | brandy:60, syrop_orgeat:15, angostura:4 | lemon_twist | klasyk, mocny, slodki | Wymieszaj koniak, migdałowy syrop Orgeat i bittersy w szklanicy z lodem, przecedź.
+
+# === SHOTY IMPREZOWE I WARSTWOWE (22) ===
+B-53 | Kanada | 3 | shot | warstwowy | none | layered | kahlua:15, sambuca:15, wodka:15 | - | shot, mocny, warstwowy, kawowy | Ułóż powoli po łyżeczce: gęsta Kahlúa na dnie, w środku Sambuca, na górze schłodzona wódka.
+B-55 | Kanada | 3 | shot | warstwowy | none | layered | kahlua:15, baileys:15, absynt:15 | - | shot, mocny, warstwowy, kremowy | Najmocniejsza odmiana B-52 zwieńczona na górze zieloną warstwą absyntu.
+Baby Guinness | Irlandia | 2 | shot | warstwowy | none | layered | kahlua:35, baileys:12 | - | shot, kawowy, kremowy, warstwowy, klasyk | Wlej Kahlúę do 3/4 kieliszka, a na górze delikatnie ułóż warstwę Baileys udającą pianę piwa.
+Kamikaze | USA | 1 | shot | shaker | none | mixed | wodka:20, triple_sec:15, sok_limonka:15 | - | shot, klasyk, kwasny, cytrusowy | Wstrząśnij energicznie składniki z lodem i rozlej lodowate do kieliszków.
+Blue Kamikaze | USA | 1 | shot | shaker | none | mixed | wodka:20, blue_curacao:15, sok_limonka:15 | - | shot, kwasny, slodki | Błękitna odmiana klasycznego Kamikaze z Blue Curaçao zamiast Triple Sec.
+Kamikaze Malinowe | Polska | 1 | shot | shaker | none | mixed | wodka:20, syrop_malina:15, sok_cytryna:15 | - | shot, slodki, kwasny, owocowy | Popularna owocowa wariacja Kamikaze wstrząśnięta na lodzie z syropem malinowym.
+Brain Hemorrhage | USA | 3 | shot | warstwowy | none | layered | peach_schnapps:25, baileys:15, grenadyna:5 | - | shot, slodki, kremowy, warstwowy | Wlej likier brzoskwiniowy, po łyżeczce ułóż Baileys i zakrop na środku grenadyną dla efektu chmury.
+Slippery Nipple | USA | 2 | shot | warstwowy | none | layered | sambuca:25, baileys:20 | - | shot, slodki, kremowy, warstwowy | Na dno wlej gęstą Sambucę, a na wierzchu powoli połóż kremowy Baileys.
+Irish Flag | Irlandia | 3 | shooter | warstwowy | none | layered | creme_de_menthe:15, baileys:15, grand_marnier:15 | - | shot, warstwowy, slodki, kremowy | Trójkolorowa flaga Irlandii: zielony likier miętowy, biały Baileys i pomarańczowy Grand Marnier.
+Traffic Light | Świat | 3 | shooter | warstwowy | none | layered | grenadyna:15, advocaat:15, midori:15 | - | shot, warstwowy, slodki, owocowy | Sygnalizacja świetlna w kieliszku: czerwona grenadyna, żółty Advocaat i zielone Midori.
+Jägerbomb | Niemcy | 1 | highball | budowany | none | mixed | jagermeister:40, energetyk:120 | - | shot, ziolowy, slodki, klasyk | Wlej dobrze schłodzony energetyk do szklanki i wrzuć (lub dolej) kieliszek lodowatego Jägermeistera.
+Lemon Drop Shot | USA | 1 | shot | shaker | none | mixed | wodka_cytr:30, sok_cytryna:15, syrop_cukr:10 | sugar_rim | shot, kwasny, cytrusowy | Wstrząśnij z lodem i przelej do kieliszka z cukrowym rantem.
+Green Tea Shot | Irlandia | 1 | shot | shaker | none | mixed | whisky_irlandzka:18, peach_schnapps:18, sok_cytryna:10, sprite:10 | - | shot, owocowy, slodki | Mimo nazwy nie zawiera herbaty — wstrząśnij whisky, brzoskwinię i cytrynę, na końcu dodaj kroplę Sprite'a.
+Tequila Slammer | Meksyk | 1 | shooter | budowany | none | mixed | tequila_zlota:30, sprite:35 | - | shot, prosty, orzezwiajacy | Wlej tequilę i Sprite do grubego kieliszka, przykryj dłonią, lekko stuknij o blat i wypij w pianie.
+Orgasm Shot | USA | 2 | shot | shaker | none | mixed | kahlua:15, baileys:15, amaretto:15 | - | shot, kremowy, slodki, kawowy | Wstrząśnij równe porcje likieru kawowego, śmietankowego i migdałowego z lodem.
+Duck Fart | USA | 3 | shooter | warstwowy | none | layered | kahlua:15, baileys:15, bourbon:15 | - | shot, warstwowy, kremowy, mocny | Klasyk z Alaski układany warstwowo: Kahlúa na dnie, Baileys w środku i bourbon na górze.
+Flatliner | Wielka Brytania | 3 | shot | warstwowy | none | layered | sambuca:20, tabasco:4, tequila_srebrna:20 | - | shot, pikantny, warstwowy, mocny | Na dno wlej Sambucę, delikatnie ułóż przezroczystą tequilę i wpuść krople Tabasco pośrodku.
+Bob Marley | Jamajka | 3 | shooter | warstwowy | none | layered | grenadyna:15, likier_banan:15, creme_de_menthe:15 | - | shot, warstwowy, slodki | Kolory reggae układane powoli: czerwona grenadyna, żółty banan i zielona mięta.
+Bazooka Joe | USA | 3 | shooter | warstwowy | none | layered | blue_curacao:15, likier_banan:15, baileys:15 | - | shot, warstwowy, slodki, kremowy | Smakuje jak guma balonowa — ułóż warstwowo Blue Curaçao, likier bananowy i Baileys.
+After Eight | Wielka Brytania | 3 | shooter | warstwowy | none | layered | kahlua:15, creme_de_menthe:15, baileys:15 | - | shot, warstwowy, deserowy, kremowy | Czekoladowo-miętowy deser w kieliszku: Kahlúa, zielona mięta i warstwa Baileys.
+Washington Apple | USA | 1 | shot | shaker | none | mixed | bourbon:20, likier_jablko:15, sok_zurawina:15 | - | shot, owocowy, slodki | Wstrząśnij bourbon z likierem zielone jabłko i żurawiną na lodzie.
+Melon Ball Shot | Japonia | 1 | shot | shaker | none | mixed | midori:20, wodka:15, sok_ananas:15 | - | shot, owocowy, slodki | Wstrząśnij Midori, wódkę i sok ananasowy z lodem, przecedź do kieliszka.
+# === MOCKTAILE 0% — BEZALKOHOLOWE (30) ===
+Virgin Mojito | Kuba | 1 | collins | budowany | crushed | mixed | sok_limonka:30, syrop_cukr:20, woda_gaz:160 | mint, mint_leaves, lime_wedge, straw | 0%, klasyk, orzezwiajacy, cytrusowy | Ugnieć lekko miętę z limonką i syropem, zasyp kruszonym lodem i dopełnij wodą gazowaną. | abv=0
+Virgin Mojito Truskawkowe | Kuba | 1 | collins | budowany | crushed | mixed | sok_truskawka:45, sok_limonka:25, syrop_cukr:15, woda_gaz:130 | strawberry, mint_leaves, straw | 0%, owocowy, orzezwiajacy, slodki | Połącz puree truskawkowe z miętą i limonką na kruszonym lodzie, dopełnij wodą sodową. | abv=0
+Virgin Mojito Mango | Kuba | 1 | collins | budowany | crushed | mixed | sok_mango:50, sok_limonka:25, syrop_cukr:10, woda_gaz:130 | mint, lime_wheel, straw | 0%, owocowy, tropikalny, orzezwiajacy | Egzotyczne bezalkoholowe Mojito na gęstym puree z mango i świeżej mięcie. | abv=0
+Virgin Mojito Malinowe | Kuba | 1 | collins | budowany | crushed | mixed | sok_malina:45, sok_limonka:25, syrop_cukr:15, woda_gaz:130 | berries, mint, straw | 0%, owocowy, orzezwiajacy | Zbuduj na kruszonym lodzie z malinami, limonką i wodą gazowaną. | abv=0
+Virgin Piña Colada | Portoryko | 2 | hurricane | blender | frozen | mixed | sok_ananas:140, krem_kokos:60, sok_limonka:10 | pineapple_wedge, cherry, umbrella, straw | 0%, klasyk, kremowy, slodki, tropikalny | Zblenduj sok ananasowy, gęsty krem kokosowy i kroplę limonki z lodem na aksamitny krem. | abv=0
+Shirley Temple | USA | 1 | highball | budowany | cubes | gradient | ginger_ale:170, grenadyna:25, sok_limonka:10 | cherry, orange_slice, straw | 0%, klasyk, slodki, prosty | Najsłynniejszy mocktail świata — wlej Ginger Ale i limonkę na lód, a na końcu dodaj grenadynę. | abv=0
+Roy Rogers | USA | 1 | highball | budowany | cubes | mixed | cola:180, grenadyna:25 | cherry, straw | 0%, klasyk, slodki, prosty | Wlej colę na kostki lodu, dodaj grenadynę i udekoruj wisienką koktajlową. | abv=0
+Safe Sex on the Beach | USA | 1 | hurricane | budowany | cubes | gradient | sok_pom:90, sok_brzoskwinia:50, sok_zurawina:70 | orange_slice, cherry, straw | 0%, owocowy, slodki | Bezalkoholowa wersja klasyka: sok pomarańczowy z brzoskwinią i warstwą żurawiny. | abv=0
+Virgin Mary | USA | 2 | highball | mieszany | cubes | mixed | sok_pomidor:160, sok_cytryna:20, worcestershire:10, tabasco:4, sol:2 | celery, lemon_wheel, salt_rim | 0%, pikantny, wytrawny, klasyk | Wytrawna Krwawa Mary w wersji 0% ze wszystkimi przyprawami, selerem i solonym rantem. | abv=0
+Arnold Palmer | USA | 1 | collins | budowany | cubes | gradient | herbata_czarna:110, lemoniada:110 | lemon_wheel, mint | 0%, klasyk, prosty, orzezwiajacy | Klasyczne amerykańskie połączenie mrożonej czarnej herbaty i cytrynowej lemoniady pół na pół. | abv=0
+Sunset Cooler 0% | Meksyk | 1 | highball | budowany | cubes | gradient | sok_pom:130, sok_ananas:50, grenadyna:20 | orange_slice, cherry, straw | 0%, owocowy, slodki | Bezalkoholowy zachód słońca w szklance z sokiem pomarańczowym, ananasem i grenadyną. | abv=0
+Citrus Spritz 0% | Włochy | 1 | copa | budowany | cubes | mixed | sok_grejpfrut:70, sok_pom:50, tonik:90, syrop_cukr:10 | orange_slice, rosemary | 0%, gorzki, orzezwiajacy, cytrusowy | Gorzko-cytrusowy bezalkoholowy odpowiednik włoskiego Spritza na toniku i grejpfrucie. | abv=0
+Ginger Lime Mule 0% | USA | 1 | copper_mug | budowany | cubes | mixed | ginger_beer:160, sok_limonka:25, syrop_imbir:10 | lime_wheel, mint | 0%, pikantny, orzezwiajacy | Lodowaty pikantny Mule bez alkoholu ze wzmocnioną nutą świeżego imbiru i limonki. | abv=0
+Berry Smash 0% | Wielka Brytania | 2 | rocks | shaker | crushed | mixed | sok_malina:45, sok_zurawina:60, sok_cytryna:20, syrop_cukr:15, woda_gaz:50 | berries, mint, straw | 0%, owocowy, kwasny, orzezwiajacy | Wstrząśnij owoce z cytryną i syropem, przelej na kruszony lód i dopełnij wodą gazowaną. | abv=0
+Tropical Punch 0% | Karaiby | 2 | tiki | shaker | cubes | mixed | sok_ananas:80, sok_mango:50, sok_marakuja:40, sok_limonka:15, grenadyna:15 | pineapple_wedge, umbrella, straw | 0%, tropikalny, owocowy, slodki | Wstrząśnij egzotyczne soki z lodem i podawaj w kubku Tiki z parasolką. | abv=0
+Blue Lagoon 0% | Karaiby | 1 | hurricane | budowany | cubes | mixed | syrop_blue:25, lemoniada:160, sok_cytryna:15 | lemon_wheel, cherry, straw | 0%, slodki, orzezwiajacy | Intensywnie błękitna bezalkoholowa Laguna na bazie syropu Blue Curaçao 0% i lemoniady. | abv=0
+Cucumber Mint Fizz | Wielka Brytania | 1 | collins | budowany | cubes | mixed | sok_limonka:25, syrop_cukr:15, tonik:150 | cucumber, mint_leaves, lime_wheel | 0%, orzezwiajacy, lekki | Bardzo rześki bezalkoholowy drink z wstążkami ogórka, miętą, limonką i tonikiem. | abv=0
+Lavender Lemonade | Francja | 1 | collins | budowany | cubes | mixed | syrop_lawenda:25, sok_cytryna:30, woda_gaz:160 | lemon_wheel, mint | 0%, kwiatowy, orzezwiajacy, slodki | Fioletowa lemoniada lawendowa z cytryną i musującą wodą na kostkach lodu. | abv=0
+Spiced Apple Cider 0% | Polska | 1 | irish_mug | na_cieplo | none | hot | sok_jablko:180, syrop_cynamon:20, sok_cytryna:15 | apple_slice, cinnamon, star_anise | 0%, korzenny, slodki, rozgrzewajacy | Gorący korzenny grzaniec jabłkowy bez alkoholu idealny na zimowe wieczory. | abv=0
+Watermelon Agua Fresca | Meksyk | 1 | collins | budowany | crushed | mixed | sok_arbuz:140, sok_limonka:25, syrop_agawa:10, woda_gaz:50 | watermelon, mint, straw | 0%, owocowy, orzezwiajacy, lekki | Meksykański orzeźwiający napój z arbuza, limonki i odrobiny agawy na kruszonym lodzie. | abv=0
+Hugo 0% | Austria | 1 | copa | budowany | cubes | mixed | syrop_bez:30, sok_limonka:15, woda_gaz:160 | mint_leaves, lime_wheel | 0%, kwiatowy, orzezwiajacy, prosty | Bezalkoholowy Hugo Spritz z kwiatami czarnego bzu, miętą i limonką. | abv=0
+Virgin Cuba Libre | Kuba | 1 | highball | budowany | cubes | mixed | cola:170, sok_limonka:20, syrop_cynamon:10 | lime_wedge | 0%, prosty, slodki | Korzenna bezalkoholowa cola przełamana dużą porcją świeżej limonki i nutą cynamonu. | abv=0
+Passion Fruit Fizz 0% | Brazylia | 1 | highball | budowany | cubes | mixed | sok_marakuja:60, syrop_wanilia:15, sok_limonka:15, woda_gaz:110 | lime_wheel, straw | 0%, tropikalny, kwasny, orzezwiajacy | Aromatyczna marakuja z nutą wanilii i bąbelkami wody sodowej. | abv=0
+Matcha Tonic 0% | Japonia | 1 | highball | budowany | cubes | float | tonik:140, syrop_cukr:10, matcha:55 | lime_wheel | 0%, ziolowy, gorzki, orzezwiajacy | Dwubarwny japoński miks schłodzonego toniku z warstwą zielonej matchy na górze. | abv=0
+Cherry Cola Craft | USA | 1 | highball | budowany | cubes | mixed | cola:150, sok_wisnia:45, syrop_wanilia:10 | cherry, lemon_wheel | 0%, slodki, owocowy, prosty | Rzemieślnicza wiśniowo-waniliowa cola na kostkach lodu. | abv=0
+Grapefruit Rosemary Spritz 0% | Włochy | 1 | copa | budowany | cubes | mixed | sok_grejpfrut:100, syrop_miod:15, woda_gaz:100 | grapefruit_slice, rosemary | 0%, gorzki, orzezwiajacy, ziolowy | Świeży grejpfrut z kroplą miodu, wodą gazowaną i aromatycznym rozmarynem. | abv=0
+Pineapple Ginger Cooler | Karaiby | 1 | collins | budowany | cubes | mixed | sok_ananas:110, ginger_beer:90, sok_limonka:15 | pineapple_wedge, mint, straw | 0%, tropikalny, pikantny, orzezwiajacy | Słodki ananas przełamany pikantnym piwem imbirowym 0% i limonką. | abv=0
+Strawberry Basil Lemonade | Włochy | 2 | collins | shaker | cubes | mixed | sok_truskawka:55, sok_cytryna:25, syrop_cukr:15, woda_gaz:110 | strawberry, basil, straw | 0%, owocowy, ziolowy, orzezwiajacy | Wstrząśnij puree truskawkowe ze świeżą bazylią i cytryną, przelej na lód i dopełnij wodą gazowaną. | abv=0
+Yuzu Soda Cooler | Japonia | 1 | highball | budowany | cubes | mixed | sok_yuzu:30, syrop_miod:15, woda_gaz:160 | lemon_twist, mint | 0%, cytrusowy, orzezwiajacy, lekki | Japońska cytrusowa soda z yuzu i syropem miodowym na dużej ilości lodu. | abv=0
+Green Mint Cooler 0% | Polska | 1 | highball | budowany | crushed | mixed | syrop_mieta:25, sok_cytryna:25, sok_jablko:90, woda_gaz:80 | mint, apple_slice, straw | 0%, orzezwiajacy, slodki | Intensywnie zielony, chłodzący bezalkoholowy miks jabłka, mięty i cytryny. | abv=0
