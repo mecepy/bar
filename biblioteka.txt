@@ -851,17 +851,17 @@ Hot Spiced Hibiscus 0% | Polska | 1 | punch_cup | na_cieplo | none | hot | herba
 
 [SZKLO]
 # id | Nazwa | Pojemność_ml | Typ_SVG | Kolor_akcentu | AutoSkala | Opis
-glencairn | Kieliszek Glencairn | 190 | copa | #d97706 | nie | Degustacyjny kieliszek w kształcie tulipana skupiający aromat whisky i nalewek.
-tulip | Kieliszek Tulip | 210 | flute | #f472b6 | nie | Smukły kieliszek o lekko rozszerzanej górze do win musujących i lekkich spritzów.
-coconut_shell | Łupina kokosa | 360 | tiki | #92400e | nie | Egzotyczne naczynie z wydrążonego kokosa stworzone do kremowych drinków plażowych.
-mason_jar | Słoik barowy (Mason Jar) | 450 | irish_mug | #38bdf8 | tak | Modny słoik z uchem do domowych lemoniad, ponczów i bogatych Bloody Mary.
-beer_stein | Kufel barowy | 500 | irish_mug | #eab308 | tak | Ciężki półlitrowy kufel z grubego szkła do miksów piwnych, Shandy i Radlerów.
-musztardowka | Musztardówka PRL | 200 | rocks | #94a3b8 | nie | Kultowa szklanka po musztardzie — klasyk działkowy, w którym wszystko smakuje jak w latach 80.
-plastik_kubek | Czerwony kubek imprezowy | 400 | highball | #ef4444 | nie | Plastikowy kubek z amerykańskich domówek, idealny do piwnego ponga i szybkich miksów.
-butelka_pet | Obcięta butelka PET | 600 | collins | #60a5fa | nie | Survivalowe naczynie z uciętą górą na wyjazdy pod namiot, kiedy zapomnisz szklanek.
-sloik_ogorki | Słoik po ogórkach kiszonych | 900 | pitcher | #84cc16 | nie | Legendarny litrowy słoik po kiszonych — zakręcany, pojemny i lekko pachnący czosnkiem.
-konewka | Konewka działkowa | 2500 | pitcher | #22c55e | nie | Ogrodowe naczynie z długą wylewką do rozlewania ponczu całej ekipie przy grillu.
-wiadro | Wiadro budowlane 5 L | 5000 | pitcher | #f59e0b | nie | Absolutny finał imprezy — pięciolitrowe wiadro, kiedy dzbanek okazuje się za mały.
+glencairn | Kieliszek Glencairn | 190 | glencairn | #d97706 | nie | Degustacyjny kieliszek w kształcie tulipana skupiający aromat whisky i nalewek.
+tulip | Kieliszek Tulip | 210 | tulip | #f472b6 | nie | Smukły kieliszek o lekko rozszerzanej górze do win musujących i lekkich spritzów.
+coconut_shell | Łupina kokosa | 360 | coconut_shell | #92400e | nie | Egzotyczne naczynie z wydrążonego kokosa stworzone do kremowych drinków plażowych.
+mason_jar | Słoik barowy (Mason Jar) | 450 | mason_jar | #38bdf8 | tak | Modny słoik z uchem do domowych lemoniad, ponczów i bogatych Bloody Mary.
+beer_stein | Kufel barowy | 500 | beer_stein | #eab308 | tak | Ciężki półlitrowy kufel z grubego szkła do miksów piwnych, Shandy i Radlerów.
+musztardowka | Musztardówka PRL | 200 | musztardowka | #94a3b8 | nie | Kultowa szklanka po musztardzie — klasyk działkowy, w którym wszystko smakuje jak w latach 80.
+plastik_kubek | Czerwony kubek imprezowy | 400 | plastik_kubek | #ef4444 | nie | Plastikowy kubek z amerykańskich domówek, idealny do piwnego ponga i szybkich miksów.
+butelka_pet | Obcięta butelka PET | 600 | butelka_pet | #60a5fa | nie | Survivalowe naczynie z uciętą górą na wyjazdy pod namiot, kiedy zapomnisz szklanek.
+sloik_ogorki | Słoik po ogórkach kiszonych | 900 | sloik_ogorki | #84cc16 | nie | Legendarny litrowy słoik po kiszonych — zakręcany, pojemny i lekko pachnący czosnkiem.
+konewka | Konewka działkowa | 2500 | konewka | #22c55e | nie | Ogrodowe naczynie z długą wylewką do rozlewania ponczu całej ekipie przy grillu.
+wiadro | Wiadro budowlane 5 L | 5000 | wiadro | #f59e0b | nie | Absolutny finał imprezy — pięciolitrowe wiadro, kiedy dzbanek okazuje się za mały.
 
 [SKLADNIKI]
 # id | Nazwa | Kategoria | KolorHEX | Krycie | ABV% | Gęstość | Flagi | Zamienniki | Opis
