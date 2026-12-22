@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <div class="mb-bg-glow" aria-hidden="true"></div>
@@ -122,9 +122,7 @@
     <!-- GŁÓWNA ZAWARTOŚĆ -->
     <main class="mb-main mb-panel">
 
-      <!-- ================================================================
-           SEGMENT 1: KATALOG DRINKÓW (300+ PRZEPISÓW)
-           ================================================================ -->
+      <!-- SEGMENT 1: KATALOG DRINKÓW -->
       <section class="mb-view active" id="view-catalog" aria-labelledby="titleCatalog">
         <div class="mb-view-head">
           <div>
@@ -143,7 +141,6 @@
           </div>
         </div>
 
-        <!-- Pasek wyszukiwania, sortowania i filtrów -->
         <div class="mb-box">
           <div class="mb-toolbar">
             <div class="mb-search-wrap">
@@ -165,7 +162,6 @@
             <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCatResetFilters">Wyczyść filtry</button>
           </div>
 
-          <!-- Podział na prostotę wykonania -->
           <div class="mb-filter-row">
             <span class="mb-filter-lbl">Trudność:</span>
             <div class="mb-chips" id="catDiffChips">
@@ -177,13 +173,11 @@
             </div>
           </div>
 
-          <!-- Baza alkoholowa / 0% -->
           <div class="mb-filter-row">
             <span class="mb-filter-lbl">Baza:</span>
             <div class="mb-chips" id="catBaseChips"></div>
           </div>
 
-          <!-- Filtry szczegółowe -->
           <div class="mb-select-grid">
             <select id="catCountryFilter" class="mb-select" aria-label="Kraj pochodzenia">
               <option value="all">Kraj: Wszystkie</option>
@@ -224,9 +218,7 @@
         <div class="mb-drink-grid" id="catGrid"></div>
       </section>
 
-      <!-- ================================================================
-           SEGMENT 2: KREATOR DRINKA (WŁASNE MIKSY + ANIMACJE NALEWANIA)
-           ================================================================ -->
+      <!-- SEGMENT 2: KREATOR DRINKA -->
       <section class="mb-view" id="view-creator" aria-labelledby="titleCreator">
         <div class="mb-view-head">
           <div>
@@ -246,7 +238,6 @@
         </div>
 
         <div class="mb-creator-split">
-          <!-- LEWA KOLUMNA: SCENA SZKLANKI I PARAMETRY NA ŻYWO -->
           <div class="mb-creator-left">
             <div class="mb-stage" id="creatorStage">
               <div class="mb-stage-top">
@@ -258,13 +249,9 @@
                 </div>
               </div>
 
-              <!-- Miejsce na wizualizację SVG + animowany strumień nalewania -->
               <div class="mb-glass-arena" id="creatorGlassMount"></div>
-
-              <!-- Powiadomienie o automatycznym powiększeniu szkła -->
               <div class="mb-scale-notice" id="creatorScaleNotice" style="display:none;"></div>
 
-              <!-- Pasek zapełnienia pojemności -->
               <div class="mb-vol-wrap">
                 <div class="mb-vol-head">
                   <span>Zapełnienie naczynia</span>
@@ -275,7 +262,6 @@
                 </div>
               </div>
 
-              <!-- 3 metryki na żywo -->
               <div class="mb-cr-metrics">
                 <div class="mb-metric-tile">
                   <span>Szacowana moc</span>
@@ -291,7 +277,6 @@
                 </div>
               </div>
 
-              <!-- Lód + przełącznik Auto-rozmiaru szkła -->
               <div class="mb-cr-options">
                 <div class="mb-filter-row" style="width:100%;">
                   <span class="mb-filter-lbl">Lód:</span>
@@ -316,7 +301,6 @@
                 </label>
               </div>
 
-              <!-- Akcje końcowe Kreatora -->
               <div class="mb-btn-row" style="width:100%;justify-content:center;">
                 <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCrReplay">
                   <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -333,7 +317,6 @@
               </div>
             </div>
 
-            <!-- Lista wlanych składników i dodatków -->
             <div class="mb-box">
               <div class="mb-box-head">
                 <span class="mb-box-label">Aktualna zawartość szklanki</span>
@@ -346,7 +329,6 @@
             </div>
           </div>
 
-          <!-- PRAWA KOLUMNA: SKŁADNIKI, SZKŁO, DODATKI I ZAPISANE PRZEPISY -->
           <div class="mb-box mb-creator-right">
             <div class="mb-seg" id="crRightTabs" style="width:100%;flex-wrap:wrap;">
               <button type="button" class="mb-seg-btn active" data-cr-tab="ingredients" style="flex:1;">Składniki</button>
@@ -355,7 +337,6 @@
               <button type="button" class="mb-seg-btn" data-cr-tab="saved" style="flex:1;">Moje (<span id="crSavedTabCount">0</span>)</button>
             </div>
 
-            <!-- Wybór dawki nalewania (widoczny dla zakładki Składniki) -->
             <div id="crDoseWrap" class="mb-dose-bar">
               <span class="mb-filter-lbl">Porcja na kliknięcie:</span>
               <div class="mb-seg" id="crDoseSeg">
@@ -367,7 +348,6 @@
               </div>
             </div>
 
-            <!-- Wyszukiwarka + kolorowe kategorie -->
             <div id="crFilterWrap" style="display:flex;flex-direction:column;gap:8px;">
               <div class="mb-search-wrap">
                 <svg class="mb-search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -376,10 +356,8 @@
               <div class="mb-chips" id="crCatChips"></div>
             </div>
 
-            <!-- Siatka wyboru składników / dodatków / szkła -->
             <div class="mb-picker-grid" id="crPickerGrid"></div>
 
-            <!-- Panel zapisanych własnych drinków -->
             <div id="crSavedPane" style="display:none;flex-direction:column;gap:10px;">
               <div class="mb-box-head">
                 <span class="mb-muted-sm">Twoje autorskie przepisy zapisane w tej przeglądarce</span>
@@ -391,9 +369,7 @@
         </div>
       </section>
 
-      <!-- ================================================================
-           SEGMENT 3: MÓJ BAREK (CO MAM W KUCHNI / LODÓWCE)
-           ================================================================ -->
+      <!-- SEGMENT 3: MÓJ BAREK -->
       <section class="mb-view" id="view-bar" aria-labelledby="titleBar">
         <div class="mb-view-head">
           <div>
@@ -409,7 +385,6 @@
           </div>
         </div>
 
-        <!-- Wybór składników w kuchni / lodówce -->
         <div class="mb-box">
           <div class="mb-box-head">
             <span class="mb-box-label">Zaznaczone w Twoim barku: <strong id="barSelectedCount" style="color:var(--mb-accent);">0</strong></span>
@@ -456,7 +431,6 @@
           </div>
         </div>
 
-        <!-- Asystent Zakupów (co dokupić, żeby odblokować najwięcej drinków) -->
         <div class="mb-box mb-shopping-box" id="barShoppingBox">
           <div class="mb-box-head">
             <span class="mb-box-label" style="color:var(--mb-ok);">Asystent zakupów — co warto dokupić?</span>
@@ -465,7 +439,6 @@
           <div class="mb-shopping-list" id="barShoppingList"></div>
         </div>
 
-        <!-- Zakładki wyników dopasowania -->
         <div class="mb-box">
           <div class="mb-box-head">
             <div class="mb-seg" id="barResTabs" style="flex-wrap:wrap;">
@@ -507,9 +480,7 @@
     MECEPY BAR — interaktywny katalog drinków, kreator z animacją nalewania i wyszukiwarka składników. Baza w jednym pliku biblioteka.txt.
   </footer>
 
-  <!-- ================================================================
-       MODAL 1: SZCZEGÓŁY DRINKA (WIZUALIZACJA, WARSTWY, PORCJE, SKŁAD)
-       ================================================================ -->
+  <!-- MODAL 1: SZCZEGÓŁY DRINKA -->
   <div class="mb-modal-backdrop" id="drinkModal" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
     <div class="mb-modal-box mb-modal-wide">
       <div class="mb-modal-head">
@@ -521,7 +492,6 @@
       </div>
 
       <div class="mb-dm-split">
-        <!-- Lewa strona modalu: szklanka + sterowanie wizualizacją -->
         <div class="mb-dm-visual">
           <div class="mb-glass-arena mb-glass-arena-lg" id="dmVisualMount"></div>
           <div class="mb-btn-row" style="justify-content:center;">
@@ -531,7 +501,6 @@
           <div class="mb-dm-legend" id="dmLayerLegend"></div>
         </div>
 
-        <!-- Prawa strona modalu: porcje, metryki, składniki, instrukcja -->
         <div class="mb-dm-info">
           <div class="mb-dm-metrics" id="dmMetrics"></div>
 
@@ -564,9 +533,7 @@
     </div>
   </div>
 
-  <!-- ================================================================
-       MODAL 2: GENERATOR LINIJKI DO biblioteka.txt
-       ================================================================ -->
+  <!-- MODAL 2: GENERATOR LINIJKI DO biblioteka.txt -->
   <div class="mb-modal-backdrop" id="txtGenModal" role="dialog" aria-modal="true" aria-labelledby="tgTitle">
     <div class="mb-modal-box">
       <div class="mb-modal-head">
@@ -609,9 +576,7 @@
     </div>
   </div>
 
-  <!-- ================================================================
-       MODAL 3: AWARYJNE WCZYTANIE biblioteka.txt (LOKALNE file:// LUB RĘCZNE)
-       ================================================================ -->
+  <!-- MODAL 3: AWARYJNE WCZYTANIE biblioteka.txt -->
   <div class="mb-modal-backdrop" id="offlineModal" role="dialog" aria-modal="true" aria-labelledby="offTitle">
     <div class="mb-modal-box">
       <div class="mb-modal-head">
@@ -628,16 +593,13 @@
     </div>
   </div>
 
-  <!-- KONTENER POWIADOMIEŃ TOAST -->
   <div class="mb-toast-host" id="mbToastHost" aria-live="polite"></div>
 
-  <!-- INTEGRACJA Z MOTYWAMI STRONY GŁÓWNEJ (BEZPIECZNY FALLBACK) -->
   <script src="../motywy.js" defer onerror="this.dataset.missing='1'"></script>
 
-  <!-- MODUŁY APLIKACJI (KOLEJNOŚĆ ŁADOWANIA MA ZNACZENIE) -->
-  <script src="art-svg.js?v=1"></script>
-  <script src="parser.js?v=1"></script>
-  <script src="visualizer.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="art-svg.js?v=5"></script>
+  <script src="parser.js?v=5"></script>
+  <script src="visualizer.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
