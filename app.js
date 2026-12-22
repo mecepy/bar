@@ -1,7 +1,10 @@
 /* ==========================================================================
    MECEPY BAR — Główny Kontroler Aplikacji (Katalog, Kreator, Mój Barek, Motywy)
-   + Pełna zgodność z motywy.js (mecepy_themes_disabled + MECEPY_THEMES.resetAuto)
+   + Silnik ocen gwiazdkowych i 5 kategorii (window.BarRating)
+   + Pełna zgodność z motywy.js (mecepy_themes_disabled + MECEPY_THEMES)
    + Regulamin 18+ (2 kroki), 3 tryby żartów (plain / marked / hidden)
+   Eksport globalny: window.MecepyBar
+   Zależności: window.BarParser, window.BarArt, window.BarVisualizer, window.BarRating
    ========================================================================== */
 (function () {
   'use strict';
@@ -178,6 +181,129 @@
         visibility: hidden !important;
         pointer-events: none !important;
       }
+
+      /* Oceny silnika (karty + 5 rzędów w Modalu i Kreatorze) */
+      .mb-stars {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.5px;
+        flex-shrink: 0;
+        line-height: 0;
+      }
+      .mb-card-rating {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 2px;
+        font-size: 0.72rem;
+        line-height: 1.1;
+        min-width: 0;
+      }
+      .mb-card-rating strong {
+        font-variant-numeric: tabular-nums;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .mb-card-rating-v {
+        color: var(--mb-text-muted, #94a3b8);
+        font-size: 0.65rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .mb-rating-box {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .mb-rating-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .mb-rating-head-left {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .mb-rating-verdict {
+        font-size: 0.66rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+      }
+      .mb-rating-score-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .mb-rating-num {
+        font-size: 0.96rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .mb-rating-max {
+        font-size: 0.72rem;
+        color: var(--mb-text-muted, #94a3b8);
+        font-weight: 600;
+      }
+      .mb-rating-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .mb-rating-row {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .mb-rating-row-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.74rem;
+      }
+      .mb-rating-row-lbl {
+        color: #e2e8f0;
+        font-weight: 600;
+      }
+      .mb-rating-row-val {
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.72rem;
+      }
+      .mb-rating-bar {
+        width: 100%;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.14);
+        overflow: hidden;
+      }
+      .mb-rating-bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 0.28s ease;
+      }
+      .mb-rating-row-note {
+        font-size: 0.68rem;
+        line-height: 1.35;
+        color: var(--mb-text-muted, #94a3b8);
+      }
+      .mb-rating-summary {
+        margin-top: 2px;
+        padding-top: 7px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.73rem;
+        line-height: 1.42;
+        color: #cbd5e1;
+      }
+
+      /* Dyskretne ostrzeżenia i regulamin */
       .mb-joke-pill { display:inline-flex;align-items:center;gap:5px;align-self:flex-start;padding:2px 7px;border-radius:6px;font-size:0.64rem;font-weight:600;color:#cbd5e1;background:rgba(148,163,184,0.08);border:1px dashed rgba(148,163,184,0.28);opacity:0.86; }
       .mb-joke-pill.is-danger { color:#fca5a5;background:rgba(248,113,113,0.09);border-color:rgba(248,113,113,0.36); }
       .mb-joke-pill svg { width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0; }
@@ -219,13 +345,27 @@
       meta.className = 'mb-footer-meta';
       footer.appendChild(meta);
     }
-    const modeLabel = state.jokeMode === 'hidden' ? 'Żarty: ukryte' : (state.jokeMode === 'marked' ? 'Żarty: oznaczone' : 'Żarty: normalnie');
+    const modeLabel = state.jokeMode === 'hidden'
+      ? 'Żarty: ukryte'
+      : (state.jokeMode === 'marked' ? 'Żarty: oznaczone' : 'Żarty: normalnie');
     meta.innerHTML = `
       <span>18+ · Symulator barmański (pozycje żartobliwe wyłącznie dla zabawy).</span>
       <button type="button" class="mb-footer-rules-btn" id="btnOpenRulesSettings">Regulamin i tryb żartów (${esc(modeLabel)})</button>
     `;
   }
 
+  // --- HELPERY SILNIKA OCEN ---
+  function getDrinkRating(spec, db) {
+    if (!window.BarRating || !spec) return null;
+    return window.BarRating.evaluateDrinkCached(spec, db || state.db);
+  }
+
+  function getDrinkScore(drink) {
+    const r = getDrinkRating(drink, state.db);
+    return r && !r.empty ? r.overall : 0;
+  }
+
+  // --- DETEKTOR POZYCJI ŻARTOBLIWYCH I NIEZDATNYCH DO PICIA ---
   function classifyIngredient(ing) {
     if (!ing) return null;
     const blob = norm(`${ing.id || ''} ${ing.name || ''} ${ing.desc || ''} ${(ing.flags || []).join(' ')}`);
@@ -328,6 +468,7 @@
     el.innerHTML = `${WARN_SVG}<span>${esc(info.full)}</span>`;
   }
 
+  // --- DWUETAPOWY REGULAMIN 18+ I TRYB ŻARTÓW ---
   function openRulesModal(startStep = 1) {
     let bd = document.getElementById('mbRulesBackdrop');
     if (!bd) {
@@ -422,6 +563,7 @@
     if (state.modal.drink && $('#drinkModal') && $('#drinkModal').classList.contains('open')) renderDrinkModal();
   }
 
+  // --- ZAPIS I ODCZYT W localStorage ---
   function loadStorage() {
     try {
       const owned = JSON.parse(localStorage.getItem(STORAGE_KEYS.barOwned) || '[]');
@@ -463,6 +605,7 @@
     } catch (e) {}
   }
 
+  // --- INTEGRACJA Z ../motywy.js (BEZ PĘTLI I BEZ MODYFIKACJI motywy.js) ---
   function detectSiteTheme() {
     const root = document.documentElement;
     const season = String(root.getAttribute('data-season') || '').toLowerCase();
@@ -477,35 +620,52 @@
     return { color: null, label: 'Motyw barowy (domyślny)' };
   }
 
-  function syncWithMecepyThemes(enabled) {
+  function syncBarThemeWithSite(enabled, userTriggered) {
     if (isApplyingTheme) return;
     isApplyingTheme = true;
     try {
-      try {
-        if (enabled) localStorage.removeItem(THEME_DISABLED_KEY);
-        else localStorage.setItem(THEME_DISABLED_KEY, '1');
-      } catch (e) {}
-
       const api = window.MECEPY_THEMES;
-      if (api && typeof api.resetAuto === 'function') {
-        api.resetAuto();
-      }
+      const MANUAL_KEY = 'mecepy_manual_season';
 
-      // Awaryjne posprzątanie pozostałości motywy.js po wyłączeniu (bez ruszania samego pliku motywy.js)
       if (!enabled) {
+        let prevManual = null;
+        try { prevManual = sessionStorage.getItem(MANUAL_KEY); } catch (e) {}
+
+        if (api && typeof api.previewSpecial === 'function') {
+          api.previewSpecial('__none__');
+        }
+
+        try {
+          localStorage.setItem(THEME_DISABLED_KEY, '1');
+          if (prevManual && prevManual !== '__none__') sessionStorage.setItem(MANUAL_KEY, prevManual);
+          else sessionStorage.removeItem(MANUAL_KEY);
+        } catch (e) {}
+
         const sc = document.getElementById('seasonCanvas');
         if (sc) sc.remove();
         document.querySelectorAll('.season-injected').forEach((el) => el.remove());
         document.documentElement.removeAttribute('data-season');
         document.documentElement.removeAttribute('data-season-dyn');
         document.documentElement.removeAttribute('data-season-fx');
+      } else {
+        try { localStorage.removeItem(THEME_DISABLED_KEY); } catch (e) {}
+
+        if (userTriggered && api) {
+          let savedManual = null;
+          try { savedManual = sessionStorage.getItem(MANUAL_KEY); } catch (e) {}
+          if (savedManual && savedManual !== '__none__' && api.THEMES && api.THEMES[savedManual] && typeof api.previewSpecial === 'function') {
+            api.previewSpecial(savedManual);
+          } else if (typeof api.resetAuto === 'function') {
+            api.resetAuto();
+          }
+        }
       }
     } finally {
-      setTimeout(() => { isApplyingTheme = false; }, 0);
+      isApplyingTheme = false;
     }
   }
 
-  function applyThemeSync() {
+  function applyBarThemeSync(userTriggered = false) {
     const root = document.documentElement;
     root.dataset.themeSync = state.themeSync ? 'on' : 'off';
 
@@ -519,7 +679,7 @@
     }
     if (lbl) lbl.textContent = state.themeSync ? 'Motyw: WŁ' : 'Motyw: WYŁ';
 
-    syncWithMecepyThemes(state.themeSync);
+    syncBarThemeWithSite(state.themeSync, userTriggered);
 
     if (!state.themeSync) {
       root.style.removeProperty('--mb-accent');
@@ -533,6 +693,7 @@
     if (sideName) sideName.textContent = detected ? detected.label : 'Motyw domyślny';
   }
 
+  // --- NAWIGACJA I LICZNIKI ---
   function switchView(viewName) {
     if (!['catalog', 'creator', 'bar'].includes(viewName)) return;
     state.view = viewName;
@@ -584,12 +745,16 @@
     if (btnBarClr) btnBarClr.disabled = (barCnt === 0 && state.barGarnishes.size === 0);
   }
 
+  // --- KARTA DRINKA (Z OCENĄ GWIAZDKOWĄ SILNIKA) ---
   function renderDrinkCard(drink, matchInfo = null) {
     const db = state.db;
     const isFav = state.favorites.has(drink.id);
     const diffCol = (drink.diffMeta && drink.diffMeta.color) || '#38bdf8';
     const cardAcc = drink.isZero ? 'var(--c-zero)' : diffCol;
     const jokeInfo = getVisibleDrinkNotice(drink, db);
+    const rating = getDrinkRating(drink, db);
+    const ratingHtml = window.BarRating && rating ? window.BarRating.renderCardBadge(rating) : '';
+
     const svg = window.BarVisualizer.renderDrinkSvg(drink, db, { compact: true });
     const ingPreview = drink.ingredients.slice(0, 4).map((i) => { const d = db.ingredientMap.get(i.id); return d ? d.name : i.id; }).join(', ') + (drink.ingredients.length > 4 ? ` +${drink.ingredients.length - 4}` : '');
 
@@ -618,6 +783,7 @@
         <div class="mb-card-glass-box">${svg}</div>
         <div class="mb-card-meta-row"><span>${esc(drink.country)}</span><span>${esc(drink.glassName)}</span></div>
         <div class="mb-card-title" title="${esc(drink.name)}">${esc(drink.name)}</div>
+        ${ratingHtml}
         <div class="mb-card-ing-preview">${esc(ingPreview)}</div>
         ${matchBadges ? `<div class="mb-card-badges">${matchBadges}</div>` : ''}
         ${jokeBadgeHtml}
@@ -629,6 +795,9 @@
     `;
   }
 
+  // =========================================================================
+  // SEGMENT 1: KATALOG DRINKÓW
+  // =========================================================================
   function populateCatalogFilters() {
     const db = state.db;
     if (!db) return;
@@ -696,14 +865,16 @@
     });
     list.sort((a, b) => {
       switch (c.sort) {
-        case 'alpha_desc': return b.name.localeCompare(a.name, 'pl');
-        case 'diff_asc':   return a.difficulty - b.difficulty || a.name.localeCompare(b.name, 'pl');
-        case 'diff_desc':  return b.difficulty - a.difficulty || a.name.localeCompare(b.name, 'pl');
-        case 'abv_asc':    return a.abv - b.abv || a.name.localeCompare(b.name, 'pl');
-        case 'abv_desc':   return b.abv - a.abv || a.name.localeCompare(b.name, 'pl');
-        case 'ing_asc':    return a.ingredients.length - b.ingredients.length || a.name.localeCompare(b.name, 'pl');
-        case 'vol_desc':   return b.liquidMl - a.liquidMl || a.name.localeCompare(b.name, 'pl');
-        default:           return a.name.localeCompare(b.name, 'pl');
+        case 'alpha_desc':  return b.name.localeCompare(a.name, 'pl');
+        case 'rating_desc': return getDrinkScore(b) - getDrinkScore(a) || a.name.localeCompare(b.name, 'pl');
+        case 'rating_asc':  return getDrinkScore(a) - getDrinkScore(b) || a.name.localeCompare(b.name, 'pl');
+        case 'diff_asc':    return a.difficulty - b.difficulty || a.name.localeCompare(b.name, 'pl');
+        case 'diff_desc':   return b.difficulty - a.difficulty || a.name.localeCompare(b.name, 'pl');
+        case 'abv_asc':     return a.abv - b.abv || a.name.localeCompare(b.name, 'pl');
+        case 'abv_desc':    return b.abv - a.abv || a.name.localeCompare(b.name, 'pl');
+        case 'ing_asc':     return a.ingredients.length - b.ingredients.length || a.name.localeCompare(b.name, 'pl');
+        case 'vol_desc':    return b.liquidMl - a.liquidMl || a.name.localeCompare(b.name, 'pl');
+        default:            return a.name.localeCompare(b.name, 'pl');
       }
     });
     return list;
@@ -742,84 +913,7 @@
     updateGlobalCounters(); renderCatalogGrid();
   }
    // =========================================================================
-  // BEZPIECZNA SYNCHRONIZACJA Z motywy.js (BEZ PĘTLI I BEZ PSUCIA CSS)
-  // =========================================================================
-  function syncBarThemeWithSite(enabled, userTriggered) {
-    if (isApplyingTheme) return;
-    isApplyingTheme = true;
-    try {
-      const api = window.MECEPY_THEMES;
-      const MANUAL_KEY = 'mecepy_manual_season';
-
-      if (!enabled) {
-        let prevManual = null;
-        try { prevManual = sessionStorage.getItem(MANUAL_KEY); } catch (e) {}
-
-        // Wywołanie nieistniejącego klucza uruchamia w motywy.js stopEffect() + cleanupSeasonDOM()
-        if (api && typeof api.previewSpecial === 'function') {
-          api.previewSpecial('__none__');
-        }
-
-        try {
-          localStorage.setItem(THEME_DISABLED_KEY, '1');
-          if (prevManual && prevManual !== '__none__') sessionStorage.setItem(MANUAL_KEY, prevManual);
-          else sessionStorage.removeItem(MANUAL_KEY);
-        } catch (e) {}
-
-        const sc = document.getElementById('seasonCanvas');
-        if (sc) sc.remove();
-        document.querySelectorAll('.season-injected').forEach((el) => el.remove());
-        document.documentElement.removeAttribute('data-season');
-        document.documentElement.removeAttribute('data-season-dyn');
-        document.documentElement.removeAttribute('data-season-fx');
-      } else {
-        try { localStorage.removeItem(THEME_DISABLED_KEY); } catch (e) {}
-
-        if (userTriggered && api) {
-          let savedManual = null;
-          try { savedManual = sessionStorage.getItem(MANUAL_KEY); } catch (e) {}
-          if (savedManual && savedManual !== '__none__' && api.THEMES && api.THEMES[savedManual] && typeof api.previewSpecial === 'function') {
-            api.previewSpecial(savedManual);
-          } else if (typeof api.resetAuto === 'function') {
-            api.resetAuto();
-          }
-        }
-      }
-    } finally {
-      isApplyingTheme = false;
-    }
-  }
-
-  function applyBarThemeSync(userTriggered = false) {
-    const root = document.documentElement;
-    root.dataset.themeSync = state.themeSync ? 'on' : 'off';
-
-    const btn = $('#btnThemeSync');
-    const lbl = $('#themeSyncLabel');
-    const sideName = $('#sidebarThemeName');
-
-    if (btn) {
-      btn.classList.toggle('is-active', state.themeSync);
-      btn.setAttribute('aria-pressed', state.themeSync ? 'true' : 'false');
-    }
-    if (lbl) lbl.textContent = state.themeSync ? 'Motyw: WŁ' : 'Motyw: WYŁ';
-
-    syncBarThemeWithSite(state.themeSync, userTriggered);
-
-    if (!state.themeSync) {
-      root.style.removeProperty('--mb-accent');
-      if (sideName) sideName.textContent = 'Motyw: WYŁ (bazowy)';
-      return;
-    }
-
-    const detected = detectSiteTheme();
-    if (detected && detected.color) root.style.setProperty('--mb-accent', detected.color);
-    else root.style.removeProperty('--mb-accent');
-    if (sideName) sideName.textContent = detected ? detected.label : 'Motyw domyślny';
-  }
-
-  // =========================================================================
-  // SEGMENT 2: KREATOR DRINKA (ANIMACJE NALEWANIA + AUTO-ROZMIAR SZKŁA)
+  // SEGMENT 2: KREATOR DRINKA (ANIMACJE NALEWANIA + AUTO-ROZMIAR + OCENA LIVE)
   // =========================================================================
   function snapshotCreator() {
     const cr = state.creator;
@@ -1093,6 +1187,13 @@
     $$('#crIceSeg [data-cr-ice]').forEach((b) => b.classList.toggle('active', b.dataset.crIce === cr.ice));
     if ($('#crAutoScale')) $('#crAutoScale').checked = cr.autoScale;
 
+    // Panel oceny na żywo (5 rzędów kategorii + gwiazdki i werdykt)
+    const ratingMount = $('#crRatingMount');
+    if (ratingMount && window.BarRating) {
+      const liveRating = getDrinkRating(spec, db);
+      ratingMount.innerHTML = window.BarRating.renderRatingPanel(liveRating, false);
+    }
+
     const matchHint = $('#crRecipeMatchHint');
     if (matchHint) {
       const match = findClosestCatalogMatch();
@@ -1212,7 +1313,9 @@
       : state.customDrinks.map((entry, idx) => {
           const g = state.db && state.db.glassMap.get(entry.glassId);
           const totalMl = (entry.ingredients || []).reduce((s, i) => s + (Number(i.ml) || 0), 0);
-          return `<div class="mb-saved-item"><div style="min-width:0;"><strong style="font-size:0.86rem;display:block;">${esc(entry.name)}</strong><span class="mb-muted-sm">${esc(g ? g.name : entry.glassId)} · ${Math.round(totalMl)} ml · ${entry.ingredients.length} skł.</span></div><div class="mb-btn-row"><button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" data-cr-load-saved="${idx}">Wczytaj</button><button type="button" class="mb-btn mb-btn-danger mb-btn-sm" data-cr-del-saved="${idx}">Usuń</button></div></div>`;
+          const r = state.db ? getDrinkRating(entry, state.db) : null;
+          const ratingTxt = r && !r.empty ? ` · <strong style="color:${r.color};">${r.overall.toFixed(1)}/5</strong>` : '';
+          return `<div class="mb-saved-item"><div style="min-width:0;"><strong style="font-size:0.86rem;display:block;">${esc(entry.name)}</strong><span class="mb-muted-sm">${esc(g ? g.name : entry.glassId)} · ${Math.round(totalMl)} ml · ${entry.ingredients.length} skł.${ratingTxt}</span></div><div class="mb-btn-row"><button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" data-cr-load-saved="${idx}">Wczytaj</button><button type="button" class="mb-btn mb-btn-danger mb-btn-sm" data-cr-del-saved="${idx}">Usuń</button></div></div>`;
         }).join('');
   }
 
@@ -1253,7 +1356,7 @@
   }
 
   // =========================================================================
-  // SEGMENT 3: MÓJ BAREK (DOPASOWANIE + ASYSTENT ZAKUPÓW)
+  // SEGMENT 3: MÓJ BAREK (DOPASOWANIE + ASYSTENT ZAKUPÓW + SORT PO OCENIE)
   // =========================================================================
   function hasIngredientInBar(ingId) {
     if (state.barOwned.has(ingId)) return true;
@@ -1299,10 +1402,11 @@
       const da = a.drink;
       const dbk = b.drink;
       switch (state.bar.sort) {
-        case 'abv_asc':   return da.abv - dbk.abv || da.name.localeCompare(dbk.name, 'pl');
-        case 'abv_desc':  return dbk.abv - da.abv || da.name.localeCompare(dbk.name, 'pl');
-        case 'alpha_asc': return da.name.localeCompare(dbk.name, 'pl');
-        default:          return da.difficulty - dbk.difficulty || da.ingredients.length - dbk.ingredients.length || da.name.localeCompare(dbk.name, 'pl');
+        case 'rating_desc': return getDrinkScore(dbk) - getDrinkScore(da) || da.name.localeCompare(dbk.name, 'pl');
+        case 'abv_asc':     return da.abv - dbk.abv || da.name.localeCompare(dbk.name, 'pl');
+        case 'abv_desc':    return dbk.abv - da.abv || da.name.localeCompare(dbk.name, 'pl');
+        case 'alpha_asc':   return da.name.localeCompare(dbk.name, 'pl');
+        default:            return da.difficulty - dbk.difficulty || da.ingredients.length - dbk.ingredients.length || da.name.localeCompare(dbk.name, 'pl');
       }
     };
     out.ready.sort(sorter);
@@ -1422,7 +1526,7 @@
   }
 
   // =========================================================================
-  // MODALE: SZCZEGÓŁY DRINKA, GENERATOR .TXT I FALLBACK OFFLINE
+  // MODALE: SZCZEGÓŁY DRINKA (Z PANELEM 5 OCEN), GENERATOR .TXT I OFFLINE
   // =========================================================================
   function getPortionMultiplier(drink) {
     const p = state.modal.portion;
@@ -1494,6 +1598,13 @@
         <div class="mb-metric-tile"><span>Objętość</span><strong>${Math.round(drink.liquidMl * mult)} ml</strong></div>
         <div class="mb-metric-tile"><span>Szkło i lód</span><strong style="font-size:0.78rem;">${esc(state.modal.portion === 'pitcher' ? 'Dzbanek 1 L' : drink.glassName)}</strong></div>
       `;
+    }
+
+    // Szczegółowy panel 5 kategorii ocen w Modalu
+    const dmRatingMount = $('#dmRatingMount');
+    if (dmRatingMount && window.BarRating) {
+      const rating = getDrinkRating(drink, db);
+      dmRatingMount.innerHTML = window.BarRating.renderRatingPanel(rating, false);
     }
 
     $$('#dmPortionSeg [data-portion]').forEach((b) => b.classList.toggle('active', b.dataset.portion === state.modal.portion));
@@ -1597,6 +1708,9 @@
   }
 
   function applyLoadedDatabase(db, sourceLabel = 'biblioteka.txt') {
+    if (window.BarRating && typeof window.BarRating.clearCache === 'function') {
+      window.BarRating.clearCache();
+    }
     state.db = db;
     if (!db.glassMap.has(state.creator.glassId) && db.glasses.length) {
       state.creator.glassId = db.glassMap.has('rocks') ? 'rocks' : db.glasses[0].id;
@@ -2069,7 +2183,6 @@
     updateGlobalCounters();
     bootLibrary();
 
-    // Jednorazowa synchronizacja po załadowaniu defer "../motywy.js" (bez MutationObservera)
     window.addEventListener('load', () => {
       setTimeout(() => applyBarThemeSync(false), 60);
     }, { once: true });
