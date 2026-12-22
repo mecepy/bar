@@ -2659,3 +2659,633 @@
     renderIcon
   });
 })();
+
+/* ==========================================================================
+   MECEPY BAR — Rozszerzenie Szklanek Customowych (Część 8A: 12 kształtów SVG)
+   Doklejane 1:1 na samym końcu pliku bar/art-svg.js
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const base = window.BarArt;
+  if (!base) return;
+
+  const EXTRA_SHAPES_A = {
+    alchemist_flask: {
+      id: 'alchemist_flask',
+      viewBox: '0 0 200 260',
+      rimY: 50,
+      topY: 60,
+      bottomY: 226,
+      rimLeft: 80,
+      rimRight: 120,
+      midWidth: 108,
+      innerPath: 'M 84 60 L 116 60 L 116 112 C 148 124 162 152 158 184 C 154 214 130 228 100 228 C 70 228 46 214 42 184 C 38 152 52 124 84 112 Z',
+      backSvg: `
+        <path d="M 78 48 L 122 48 L 118 58 L 118 110 C 152 122 166 152 162 185 C 158 216 132 232 100 232 C 68 232 42 216 38 185 C 34 152 48 122 82 110 L 82 58 Z" fill="rgba(226,232,240,0.06)"/>
+        <ellipse cx="100" cy="233" rx="34" ry="5" fill="rgba(168,85,247,0.16)" stroke="rgba(192,132,252,0.45)" stroke-width="1.6"/>
+        <ellipse cx="100" cy="50" rx="22" ry="4.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"/>
+      `,
+      frontSvg: `
+        <path d="M 78 50 L 82 58 L 82 110 C 48 122 34 152 38 185 C 42 216 68 232 100 232 C 132 232 158 216 162 185 C 166 152 152 122 118 110 L 118 58 L 122 50" fill="none" stroke="rgba(255,255,255,0.56)" stroke-width="2.2" stroke-linejoin="round"/>
+        <ellipse cx="100" cy="50" rx="22" ry="4.5" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.8"/>
+        <path d="M 80 86 Q 100 91 120 86" fill="none" stroke="rgba(192,132,252,0.75)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 55 154 C 48 174 54 198 72 212" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="128" y1="158" x2="142" y2="158" stroke="rgba(255,255,255,0.32)" stroke-width="1.3"/>
+        <line x1="132" y1="172" x2="144" y2="172" stroke="rgba(255,255,255,0.32)" stroke-width="1.3"/>
+        <line x1="128" y1="186" x2="141" y2="186" stroke="rgba(255,255,255,0.32)" stroke-width="1.3"/>
+      `
+    },
+
+    ice_prism: {
+      id: 'ice_prism',
+      viewBox: '0 0 200 260',
+      rimY: 64,
+      topY: 68,
+      bottomY: 228,
+      rimLeft: 56,
+      rimRight: 144,
+      midWidth: 92,
+      innerPath: 'M 58 68 L 142 68 L 152 132 L 136 224 L 100 232 L 64 224 L 48 132 Z',
+      backSvg: `
+        <polygon points="56,64 144,64 156,132 138,228 100,236 62,228 44,132" fill="rgba(186,230,253,0.08)"/>
+        <path d="M 56 64 L 100 72 L 144 64" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.4"/>
+      `,
+      frontSvg: `
+        <polygon points="56,64 144,64 156,132 138,228 100,236 62,228 44,132" fill="none" stroke="rgba(224,242,254,0.68)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 56 64 L 80 144 L 62 228 M 144 64 L 120 144 L 138 228 M 80 144 L 120 144 M 80 144 L 100 236 L 120 144" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M 54 128 L 76 144 L 66 206" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="2.4" stroke-linecap="round"/>
+      `
+    },
+
+    lightbulb_glass: {
+      id: 'lightbulb_glass',
+      viewBox: '0 0 200 260',
+      rimY: 50,
+      topY: 76,
+      bottomY: 222,
+      rimLeft: 78,
+      rimRight: 122,
+      midWidth: 108,
+      innerPath: 'M 76 76 L 124 76 L 124 96 C 146 108 158 132 156 160 C 154 198 130 222 100 222 C 70 222 46 198 44 160 C 42 132 54 108 76 96 Z',
+      backSvg: `
+        <path d="M 74 74 L 126 74 L 126 95 C 149 108 161 132 159 161 C 157 200 132 226 100 226 C 68 226 43 200 41 161 C 39 132 51 108 74 95 Z" fill="rgba(254,249,195,0.06)"/>
+        <rect x="74" y="48" width="52" height="27" rx="4" fill="rgba(148,163,184,0.26)"/>
+      `,
+      frontSvg: `
+        <path d="M 74 75 L 74 95 C 51 108 39 132 41 161 C 43 200 68 226 100 226 C 132 226 157 200 159 161 C 161 132 149 108 126 95 L 126 75" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="2.2"/>
+        <rect x="74" y="48" width="52" height="27" rx="4" fill="none" stroke="rgba(250,204,21,0.72)" stroke-width="2"/>
+        <line x1="76" y1="56" x2="124" y2="56" stroke="rgba(250,204,21,0.55)" stroke-width="1.6"/>
+        <line x1="76" y1="64" x2="124" y2="64" stroke="rgba(250,204,21,0.55)" stroke-width="1.6"/>
+        <ellipse cx="100" cy="48" rx="22" ry="3.5" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.6"/>
+        <path d="M 56 142 C 52 164 58 190 74 206" fill="none" stroke="rgba(255,255,255,0.36)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="76" y1="226" x2="124" y2="226" stroke="rgba(255,255,255,0.45)" stroke-width="2.4" stroke-linecap="round"/>
+      `
+    },
+
+    hourglass_glass: {
+      id: 'hourglass_glass',
+      viewBox: '0 0 200 260',
+      rimY: 54,
+      topY: 58,
+      bottomY: 222,
+      rimLeft: 52,
+      rimRight: 148,
+      midWidth: 74,
+      innerPath: 'M 54 58 L 146 58 C 142 104 118 128 116 142 C 118 156 142 182 144 222 Q 100 228 56 222 C 58 182 82 156 84 142 C 82 128 58 104 54 58 Z',
+      backSvg: `
+        <path d="M 52 54 L 148 54 C 144 104 120 128 118 142 C 120 156 144 182 146 226 Q 100 232 54 226 C 56 182 80 156 82 142 C 80 128 56 104 52 54 Z" fill="rgba(226,232,240,0.06)"/>
+        <ellipse cx="100" cy="54" rx="48" ry="6" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.4"/>
+      `,
+      frontSvg: `
+        <path d="M 52 54 C 56 104 80 128 82 142 C 80 156 56 182 54 226 Q 100 232 146 226 C 144 182 120 156 118 142 C 120 128 144 104 148 54" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="2.2"/>
+        <ellipse cx="100" cy="54" rx="48" ry="6" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.8"/>
+        <path d="M 80 142 Q 100 147 120 142" fill="none" stroke="rgba(34,211,238,0.55)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 64 74 C 66 96 74 114 82 126" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M 78 164 C 70 180 64 198 64 214" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="2.4" stroke-linecap="round"/>
+      `
+    },
+
+    shell_chalice: {
+      id: 'shell_chalice',
+      viewBox: '0 0 200 260',
+      rimY: 60,
+      topY: 65,
+      bottomY: 168,
+      rimLeft: 46,
+      rimRight: 154,
+      midWidth: 96,
+      innerPath: 'M 46 66 Q 64 56 82 64 Q 100 54 118 64 Q 136 56 154 66 C 152 118 132 158 100 168 C 68 158 48 118 46 66 Z',
+      backSvg: `
+        <path d="M 44 64 Q 63 53 82 62 Q 100 51 118 62 Q 137 53 156 64 C 154 120 134 162 100 172 C 66 162 46 120 44 64 Z" fill="rgba(165,243,252,0.08)"/>
+        <path d="M 96 171 L 104 171 L 104 224 L 136 232 Q 100 238 64 232 L 96 224 Z" fill="rgba(226,232,240,0.14)"/>
+      `,
+      frontSvg: `
+        <path d="M 44 64 Q 63 53 82 62 Q 100 51 118 62 Q 137 53 156 64 C 154 120 134 162 100 172 C 66 162 46 120 44 64 Z" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M 100 168 L 64 62 M 100 168 L 82 64 M 100 168 L 100 56 M 100 168 L 118 64 M 100 168 L 136 62" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.3"/>
+        <circle cx="100" cy="178" r="5" fill="rgba(224,242,254,0.75)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
+        <path d="M 96 183 L 96 224 L 64 232 Q 100 238 136 232 L 104 224 L 104 183" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="1.8" stroke-linejoin="round"/>
+      `
+    },
+
+    pirate_barrel: {
+      id: 'pirate_barrel',
+      viewBox: '0 0 200 260',
+      rimY: 62,
+      topY: 66,
+      bottomY: 222,
+      rimLeft: 62,
+      rimRight: 138,
+      midWidth: 106,
+      innerPath: 'M 64 66 L 136 66 C 158 110 158 178 136 222 Q 100 228 64 222 C 42 178 42 110 64 66 Z',
+      backSvg: `
+        <path d="M 62 62 L 138 62 C 162 108 162 180 138 226 Q 100 232 62 226 C 38 180 38 108 62 62 Z" fill="rgba(217,119,6,0.08)"/>
+        <ellipse cx="100" cy="62" rx="38" ry="5.5" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.4"/>
+      `,
+      frontSvg: `
+        <path d="M 62 62 C 38 108 38 180 62 226 Q 100 232 138 226 C 162 180 162 108 138 62" fill="none" stroke="rgba(255,255,255,0.56)" stroke-width="2.2"/>
+        <ellipse cx="100" cy="62" rx="38" ry="5.5" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.8"/>
+        <path d="M 48 108 Q 100 116 152 108" fill="none" stroke="rgba(217,119,6,0.78)" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M 48 182 Q 100 190 152 182" fill="none" stroke="rgba(217,119,6,0.78)" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="72" cy="111" r="1.7" fill="#fef3c7"/><circle cx="100" cy="112" r="1.7" fill="#fef3c7"/><circle cx="128" cy="111" r="1.7" fill="#fef3c7"/>
+        <circle cx="72" cy="185" r="1.7" fill="#fef3c7"/><circle cx="100" cy="186" r="1.7" fill="#fef3c7"/><circle cx="128" cy="185" r="1.7" fill="#fef3c7"/>
+        <path d="M 60 124 C 56 144 56 160 60 172" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2.8" stroke-linecap="round"/>
+      `
+    },
+
+    tilted_diamond: {
+      id: 'tilted_diamond',
+      viewBox: '0 0 200 260',
+      rimY: 64,
+      topY: 70,
+      bottomY: 220,
+      rimLeft: 54,
+      rimRight: 144,
+      midWidth: 96,
+      innerPath: 'M 56 70 L 142 70 L 156 146 L 122 220 L 66 208 L 44 140 Z',
+      backSvg: `
+        <polygon points="54,66 144,66 160,146 124,228 64,214 40,140" fill="rgba(251,191,36,0.06)"/>
+        <path d="M 64 214 L 124 228 L 128 234 L 70 221 Z" fill="rgba(255,255,255,0.16)"/>
+      `,
+      frontSvg: `
+        <polygon points="54,66 144,66 160,146 124,228 64,214 40,140" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 54 66 L 96 144 L 64 214 M 144 66 L 96 144 L 124 228 M 40 140 L 160 146" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.3"/>
+        <path d="M 54 134 L 72 198" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="2.6" stroke-linecap="round"/>
+      `
+    },
+
+    glass_pipe: {
+      id: 'glass_pipe',
+      viewBox: '0 0 200 260',
+      rimY: 76,
+      topY: 82,
+      bottomY: 214,
+      rimLeft: 56,
+      rimRight: 122,
+      midWidth: 82,
+      innerPath: 'M 58 82 L 120 82 C 134 114 136 156 124 188 C 114 210 98 216 88 216 C 64 216 44 192 44 156 C 44 124 50 100 58 82 Z',
+      backSvg: `
+        <path d="M 56 78 L 122 78 C 137 112 139 156 126 190 C 116 214 98 220 88 220 C 62 220 41 194 41 156 C 41 122 48 98 56 78 Z" fill="rgba(226,232,240,0.06)"/>
+        <path d="M 118 196 C 142 184 152 140 154 74 C 155 64 162 58 168 58" fill="none" stroke="rgba(226,232,240,0.18)" stroke-width="9" stroke-linecap="round"/>
+        <ellipse cx="88" cy="222" rx="28" ry="5" fill="rgba(255,255,255,0.14)"/>
+      `,
+      frontSvg: `
+        <path d="M 56 78 C 48 98 41 122 41 156 C 41 194 62 220 88 220 C 98 220 116 214 126 190 C 139 156 137 112 122 78" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="2.2"/>
+        <ellipse cx="89" cy="78" rx="33" ry="5.5" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.8"/>
+        <path d="M 118 196 C 142 184 152 140 154 74 C 155 64 162 58 168 58" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M 122 202 C 149 188 159 142 161 76 C 162 68 166 64 170 64" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 54 134 C 50 158 55 184 70 202" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2.8" stroke-linecap="round"/>
+      `
+    },
+
+    cactus_glass: {
+      id: 'cactus_glass',
+      viewBox: '0 0 200 260',
+      rimY: 54,
+      topY: 60,
+      bottomY: 224,
+      rimLeft: 74,
+      rimRight: 126,
+      midWidth: 62,
+      innerPath: 'M 76 60 L 124 60 L 124 126 L 140 126 C 146 126 148 120 148 112 L 148 88 C 148 76 164 76 164 88 L 164 124 C 164 142 152 148 136 148 L 124 148 L 124 224 Q 100 228 76 224 L 76 164 L 64 164 C 48 164 36 156 36 138 L 36 106 C 36 94 52 94 52 106 L 52 132 C 52 140 56 144 64 144 L 76 144 Z',
+      backSvg: `
+        <path d="M 74 56 L 126 56 L 126 124 L 140 124 C 145 124 146 120 146 112 L 146 88 C 146 73 166 73 166 88 L 166 124 C 166 144 153 150 136 150 L 126 150 L 126 226 Q 100 231 74 226 L 74 166 L 64 166 C 47 166 34 157 34 138 L 34 106 C 34 91 54 91 54 106 L 54 132 C 54 139 57 142 64 142 L 74 142 Z" fill="rgba(74,222,128,0.09)"/>
+      `,
+      frontSvg: `
+        <path d="M 74 56 L 74 142 L 64 142 C 57 142 54 139 54 132 L 54 106 C 54 91 34 91 34 106 L 34 138 C 34 157 47 166 64 166 L 74 166 L 74 226 Q 100 231 126 226 L 126 150 L 136 150 C 153 150 166 144 166 124 L 166 88 C 166 73 146 73 146 88 L 146 112 C 146 120 145 124 140 124 L 126 124 L 126 56" fill="none" stroke="rgba(187,247,208,0.68)" stroke-width="2.2" stroke-linejoin="round"/>
+        <ellipse cx="100" cy="56" rx="26" ry="4.5" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.8"/>
+        <line x1="92" y1="68" x2="92" y2="218" stroke="rgba(255,255,255,0.2)" stroke-width="1.4"/>
+        <line x1="108" y1="68" x2="108" y2="218" stroke="rgba(255,255,255,0.2)" stroke-width="1.4"/>
+        <path d="M 68 84 L 74 86 M 68 112 L 74 114 M 126 84 L 132 82 M 166 102 L 171 100 M 29 124 L 34 126 M 68 192 L 74 194 M 126 192 L 132 190" stroke="rgba(187,247,208,0.62)" stroke-width="1.4" stroke-linecap="round"/>
+      `
+    },
+
+    crystal_skull: {
+      id: 'crystal_skull',
+      viewBox: '0 0 200 260',
+      rimY: 64,
+      topY: 70,
+      bottomY: 224,
+      rimLeft: 62,
+      rimRight: 138,
+      midWidth: 96,
+      innerPath: 'M 64 70 L 136 70 C 154 92 158 124 150 156 C 146 172 134 180 132 194 L 128 222 Q 100 228 72 222 L 68 194 C 66 180 54 172 50 156 C 42 124 46 92 64 70 Z',
+      backSvg: `
+        <path d="M 62 66 L 138 66 C 157 90 162 124 153 158 C 149 175 137 183 135 196 L 131 226 Q 100 232 69 226 L 65 196 C 63 183 51 175 47 158 C 38 124 43 90 62 66 Z" fill="rgba(226,232,240,0.07)"/>
+        <ellipse cx="100" cy="66" rx="38" ry="5" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.4"/>
+      `,
+      frontSvg: `
+        <path d="M 62 66 C 43 90 38 124 47 158 C 51 175 63 183 65 196 L 69 226 Q 100 232 131 226 L 135 196 C 137 183 149 175 153 158 C 162 124 157 90 138 66" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.2"/>
+        <ellipse cx="100" cy="66" rx="38" ry="5" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.8"/>
+        <ellipse cx="78" cy="142" rx="14" ry="12" fill="rgba(7,10,18,0.34)" stroke="rgba(255,255,255,0.48)" stroke-width="1.6"/>
+        <ellipse cx="122" cy="142" rx="14" ry="12" fill="rgba(7,10,18,0.34)" stroke="rgba(255,255,255,0.48)" stroke-width="1.6"/>
+        <polygon points="100,158 93,174 107,174" fill="rgba(7,10,18,0.32)" stroke="rgba(255,255,255,0.42)" stroke-width="1.3" stroke-linejoin="round"/>
+        <line x1="84" y1="196" x2="84" y2="218" stroke="rgba(255,255,255,0.36)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="95" y1="197" x2="95" y2="220" stroke="rgba(255,255,255,0.36)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="106" y1="197" x2="106" y2="220" stroke="rgba(255,255,255,0.36)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="117" y1="196" x2="117" y2="218" stroke="rgba(255,255,255,0.36)" stroke-width="1.5" stroke-linecap="round"/>
+      `
+    },
+
+    viking_horn: {
+      id: 'viking_horn',
+      viewBox: '0 0 200 260',
+      rimY: 50,
+      topY: 56,
+      bottomY: 212,
+      rimLeft: 46,
+      rimRight: 132,
+      midWidth: 78,
+      innerPath: 'M 48 56 L 130 56 C 128 112 134 152 156 186 C 164 198 160 212 146 212 C 110 212 72 178 58 128 C 52 104 48 80 48 56 Z',
+      backSvg: `
+        <path d="M 46 52 L 132 52 C 130 112 137 153 160 188 C 168 201 163 216 146 216 C 108 216 69 180 55 129 C 49 104 46 78 46 52 Z" fill="rgba(245,158,11,0.08)"/>
+        <path d="M 78 186 L 62 234 M 126 198 L 138 234 M 54 234 L 146 234" fill="none" stroke="rgba(148,163,184,0.55)" stroke-width="3.2" stroke-linecap="round"/>
+      `,
+      frontSvg: `
+        <path d="M 46 52 C 46 78 49 104 55 129 C 69 180 108 216 146 216 C 163 216 168 201 160 188 C 137 153 130 112 132 52" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.2"/>
+        <ellipse cx="89" cy="52" rx="43" ry="6" fill="none" stroke="rgba(251,191,36,0.85)" stroke-width="2.4"/>
+        <path d="M 47 64 Q 89 72 131 64" fill="none" stroke="rgba(245,158,11,0.75)" stroke-width="3"/>
+        <path d="M 65 152 Q 102 158 138 148" fill="none" stroke="rgba(148,163,184,0.78)" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M 59 96 C 64 134 86 176 122 198" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2.6" stroke-linecap="round"/>
+      `
+    },
+
+    glass_can: {
+      id: 'glass_can',
+      viewBox: '0 0 200 260',
+      rimY: 52,
+      topY: 56,
+      bottomY: 224,
+      rimLeft: 66,
+      rimRight: 134,
+      midWidth: 96,
+      innerPath: 'M 68 56 L 132 56 L 136 70 L 148 88 L 148 214 Q 148 224 134 224 L 66 224 Q 52 224 52 214 L 52 88 L 64 70 Z',
+      backSvg: `
+        <path d="M 66 52 L 134 52 L 138 69 L 151 87 L 151 216 Q 151 228 135 228 L 65 228 Q 49 228 49 216 L 49 87 L 62 69 Z" fill="rgba(226,232,240,0.06)"/>
+        <ellipse cx="100" cy="52" rx="34" ry="5" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.4"/>
+      `,
+      frontSvg: `
+        <path d="M 66 52 L 62 69 L 49 87 L 49 216 Q 49 228 65 228 L 135 228 Q 151 228 151 216 L 151 87 L 138 69 L 134 52" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="2.2" stroke-linejoin="round"/>
+        <ellipse cx="100" cy="52" rx="34" ry="5" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="2"/>
+        <path d="M 52 88 Q 100 94 148 88" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.4"/>
+        <line x1="63" y1="96" x2="63" y2="210" stroke="rgba(255,255,255,0.34)" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="138" y1="104" x2="138" y2="196" stroke="rgba(255,255,255,0.18)" stroke-width="1.6" stroke-linecap="round"/>
+      `
+    }
+  };
+
+  const mergedShapes = Object.freeze(Object.assign({}, base.GLASS_SHAPES, EXTRA_SHAPES_A));
+
+  function getGlassShape(type) {
+    const key = String(type || '').trim();
+    if (key && EXTRA_SHAPES_A[key]) return EXTRA_SHAPES_A[key];
+    return base.getGlassShape(type);
+  }
+
+  function renderGlassMini(glass) {
+    const key = glass && (glass.svgType || glass.id);
+    if (key && EXTRA_SHAPES_A[key]) {
+      const sh = EXTRA_SHAPES_A[key];
+      const acc = (glass && glass.accent) || '#38bdf8';
+      return `<svg viewBox="${sh.viewBox || '0 0 200 260'}" width="100%" height="100%" aria-hidden="true">${sh.backSvg || ''}<path d="${sh.innerPath}" fill="${acc}" fill-opacity="0.24"/>${sh.frontSvg || ''}</svg>`;
+    }
+    return base.renderGlassMini(glass);
+  }
+
+  window.BarArt = Object.freeze(
+    Object.assign({}, base, {
+      GLASS_SHAPES: mergedShapes,
+      getGlassShape,
+      renderGlassMini
+    })
+  );
+})();
+
+/* ==========================================================================
+   MECEPY BAR — Rozszerzenie Szklanek Customowych (Część 8B: 12 kształtów SVG)
+   Doklejane 1:1 na samym końcu pliku bar/art-svg.js
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const base = window.BarArt;
+  if (!base) return;
+
+  const EXTRA_SHAPES_B = {
+    lotus_goblet: {
+      id: 'lotus_goblet',
+      viewBox: '0 0 200 260',
+      rimY: 66,
+      topY: 72,
+      bottomY: 168,
+      rimLeft: 48,
+      rimRight: 152,
+      midWidth: 96,
+      innerPath: 'M 48 72 C 62 60 80 70 100 62 C 120 70 138 60 152 72 C 154 118 134 158 100 168 C 66 158 46 118 48 72 Z',
+      backSvg: `
+        <path d="M 46 70 C 61 57 80 68 100 59 C 120 68 139 57 154 70 C 156 120 136 162 100 172 C 64 162 44 120 46 70 Z" fill="rgba(244,114,182,0.08)"/>
+        <path d="M 96 171 L 104 171 L 104 224 L 136 232 Q 100 238 64 232 L 96 224 Z" fill="rgba(226,232,240,0.14)"/>
+      `,
+      frontSvg: `
+        <path d="M 46 70 C 61 57 80 68 100 59 C 120 68 139 57 154 70 C 156 120 136 162 100 172 C 64 162 44 120 46 70 Z" fill="none" stroke="rgba(251,207,232,0.72)" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M 100 170 C 78 142 74 106 80 66 M 100 170 C 122 142 126 106 120 66" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"/>
+        <path d="M 96 172 L 96 224 L 64 232 Q 100 238 136 232 L 104 224 L 104 172" fill="none" stroke="rgba(255,255,255,0.54)" stroke-width="1.8" stroke-linejoin="round"/>
+      `
+    },
+
+    disco_ball: {
+      id: 'disco_ball',
+      viewBox: '0 0 200 260',
+      rimY: 64,
+      topY: 72,
+      bottomY: 222,
+      rimLeft: 76,
+      rimRight: 124,
+      midWidth: 132,
+      innerPath: 'M 76 72 L 124 72 C 154 86 168 116 168 148 C 168 190 138 222 100 222 C 62 222 32 190 32 148 C 32 116 46 86 76 72 Z',
+      backSvg: `
+        <path d="M 74 68 L 126 68 C 157 83 171 115 171 148 C 171 192 140 226 100 226 C 60 226 29 192 29 148 C 29 115 43 83 74 68 Z" fill="rgba(232,121,249,0.08)"/>
+        <ellipse cx="100" cy="228" rx="34" ry="5" fill="rgba(255,255,255,0.14)"/>
+      `,
+      frontSvg: `
+        <path d="M 74 68 C 43 83 29 115 29 148 C 29 192 60 226 100 226 C 140 226 171 192 171 148 C 171 115 157 83 126 68" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.2"/>
+        <ellipse cx="100" cy="68" rx="26" ry="4.5" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="1.8"/>
+        <path d="M 38 118 Q 100 128 162 118 M 30 148 Q 100 158 170 148 M 38 178 Q 100 188 162 178" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+        <path d="M 100 72 L 100 225 M 74 76 C 58 124 58 174 74 220 M 126 76 C 142 124 142 174 126 220" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+        <rect x="64" y="122" width="12" height="10" fill="rgba(255,255,255,0.22)"/>
+        <rect x="116" y="152" width="12" height="10" fill="rgba(232,121,249,0.34)"/>
+      `
+    },
+
+    golden_pineapple: {
+      id: 'golden_pineapple',
+      viewBox: '0 0 200 260',
+      rimY: 74,
+      topY: 80,
+      bottomY: 224,
+      rimLeft: 66,
+      rimRight: 134,
+      midWidth: 112,
+      innerPath: 'M 68 80 L 132 80 C 154 104 160 140 154 178 C 148 208 128 224 100 224 C 72 224 52 208 46 178 C 40 140 46 104 68 80 Z',
+      backSvg: `
+        <path d="M 74 74 L 54 44 L 84 64 L 100 32 L 116 64 L 146 44 L 126 74 Z" fill="rgba(34,197,94,0.28)" stroke="rgba(74,222,128,0.68)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M 66 76 L 134 76 C 158 102 164 140 158 180 C 151 212 130 228 100 228 C 70 228 49 212 42 180 C 36 140 42 102 66 76 Z" fill="rgba(250,204,21,0.1)"/>
+      `,
+      frontSvg: `
+        <path d="M 66 76 C 42 102 36 140 42 180 C 49 212 70 228 100 228 C 130 228 151 212 158 180 C 164 140 158 102 134 76" fill="none" stroke="rgba(253,224,71,0.75)" stroke-width="2.2"/>
+        <ellipse cx="100" cy="76" rx="34" ry="5" fill="none" stroke="rgba(254,240,138,0.8)" stroke-width="1.8"/>
+        <path d="M 52 118 L 124 222 M 44 152 L 94 226 M 74 84 L 150 194 M 148 118 L 76 222 M 156 152 L 106 226 M 126 84 L 50 194" fill="none" stroke="rgba(253,224,71,0.24)" stroke-width="1.2"/>
+      `
+    },
+
+    lab_beaker: {
+      id: 'lab_beaker',
+      viewBox: '0 0 200 260',
+      rimY: 58,
+      topY: 64,
+      bottomY: 224,
+      rimLeft: 50,
+      rimRight: 150,
+      midWidth: 96,
+      innerPath: 'M 52 64 L 148 64 L 148 214 Q 148 224 136 224 L 64 224 Q 52 224 52 214 Z',
+      backSvg: `
+        <path d="M 44 58 L 150 58 L 150 216 Q 150 228 136 228 L 64 228 Q 50 228 50 216 L 50 68 Z" fill="rgba(226,232,240,0.06)"/>
+      `,
+      frontSvg: `
+        <path d="M 44 58 L 50 68 L 50 216 Q 50 228 64 228 L 136 228 Q 150 228 150 216 L 150 58 L 44 58" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="122" y1="96" x2="146" y2="96" stroke="rgba(56,189,248,0.72)" stroke-width="1.5"/>
+        <line x1="130" y1="116" x2="146" y2="116" stroke="rgba(255,255,255,0.42)" stroke-width="1.3"/>
+        <line x1="122" y1="136" x2="146" y2="136" stroke="rgba(56,189,248,0.72)" stroke-width="1.5"/>
+        <line x1="130" y1="156" x2="146" y2="156" stroke="rgba(255,255,255,0.42)" stroke-width="1.3"/>
+        <line x1="122" y1="176" x2="146" y2="176" stroke="rgba(56,189,248,0.72)" stroke-width="1.5"/>
+        <line x1="130" y1="196" x2="146" y2="196" stroke="rgba(255,255,255,0.42)" stroke-width="1.3"/>
+        <line x1="62" y1="78" x2="62" y2="210" stroke="rgba(255,255,255,0.34)" stroke-width="3" stroke-linecap="round"/>
+      `
+    },
+
+    cloud_cup: {
+      id: 'cloud_cup',
+      viewBox: '0 0 200 260',
+      rimY: 74,
+      topY: 80,
+      bottomY: 220,
+      rimLeft: 62,
+      rimRight: 138,
+      midWidth: 118,
+      innerPath: 'M 64 80 L 136 80 C 152 84 162 98 158 116 C 170 128 172 152 158 168 C 166 190 150 218 124 220 L 76 220 C 50 218 34 190 42 168 C 28 152 30 128 42 116 C 38 98 48 84 64 80 Z',
+      backSvg: `
+        <path d="M 62 76 L 138 76 C 155 81 166 96 161 115 C 174 128 176 154 161 170 C 169 194 152 222 124 224 L 76 224 C 48 222 31 194 39 170 C 24 154 26 128 39 115 C 34 96 45 81 62 76 Z" fill="rgba(186,230,253,0.09)"/>
+      `,
+      frontSvg: `
+        <path d="M 62 76 C 45 81 34 96 39 115 C 26 128 24 154 39 170 C 31 194 48 222 76 224 L 124 224 C 152 222 169 194 161 170 C 176 154 174 128 161 115 C 166 96 155 81 138 76" fill="none" stroke="rgba(224,242,254,0.72)" stroke-width="2.2"/>
+        <ellipse cx="100" cy="76" rx="38" ry="5.5" fill="none" stroke="rgba(255,255,255,0.74)" stroke-width="1.8"/>
+        <path d="M 46 138 C 40 148 42 160 48 166" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="2.8" stroke-linecap="round"/>
+      `
+    },
+
+    xmas_ornament: {
+      id: 'xmas_ornament',
+      viewBox: '0 0 200 260',
+      rimY: 56,
+      topY: 76,
+      bottomY: 222,
+      rimLeft: 82,
+      rimRight: 118,
+      midWidth: 132,
+      innerPath: 'M 80 76 L 120 76 C 152 88 168 118 168 150 C 168 190 138 222 100 222 C 62 222 32 190 32 150 C 32 118 48 88 80 76 Z',
+      backSvg: `
+        <circle cx="100" cy="40" r="10" fill="none" stroke="rgba(251,191,36,0.85)" stroke-width="2.4"/>
+        <rect x="78" y="52" width="44" height="22" rx="4" fill="rgba(251,191,36,0.28)"/>
+        <path d="M 78 74 L 122 74 C 155 86 171 118 171 150 C 171 192 140 226 100 226 C 60 226 29 192 29 150 C 29 118 45 86 78 74 Z" fill="rgba(239,68,68,0.08)"/>
+      `,
+      frontSvg: `
+        <path d="M 78 74 C 45 86 29 118 29 150 C 29 192 60 226 100 226 C 140 226 171 192 171 150 C 171 118 155 86 122 74" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="2.2"/>
+        <rect x="78" y="52" width="44" height="22" rx="4" fill="none" stroke="rgba(251,191,36,0.85)" stroke-width="2"/>
+        <path d="M 52 132 C 46 158 54 188 74 206" fill="none" stroke="rgba(255,255,255,0.36)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M 100 132 L 100 164 M 84 148 L 116 148 M 89 137 L 111 159 M 111 137 L 89 159" stroke="rgba(255,255,255,0.24)" stroke-width="1.4" stroke-linecap="round"/>
+      `
+    },
+
+    xmas_tree_glass: {
+      id: 'xmas_tree_glass',
+      viewBox: '0 0 200 260',
+      rimY: 54,
+      topY: 62,
+      bottomY: 214,
+      rimLeft: 80,
+      rimRight: 120,
+      midWidth: 112,
+      innerPath: 'M 82 62 L 118 62 L 136 104 L 118 104 L 148 154 L 128 154 L 160 214 L 40 214 L 72 154 L 52 154 L 82 104 L 64 104 Z',
+      backSvg: `
+        <path d="M 80 58 L 120 58 L 140 106 L 122 106 L 152 156 L 132 156 L 164 218 L 36 218 L 68 156 L 48 156 L 78 106 L 60 106 Z" fill="rgba(34,197,94,0.09)"/>
+        <rect x="86" y="218" width="28" height="14" rx="3" fill="rgba(180,83,9,0.45)" stroke="rgba(251,191,36,0.55)" stroke-width="1.4"/>
+      `,
+      frontSvg: `
+        <path d="M 80 58 L 60 106 L 78 106 L 48 156 L 68 156 L 36 218 L 164 218 L 132 156 L 152 156 L 122 106 L 140 106 L 120 58" fill="none" stroke="rgba(187,247,208,0.72)" stroke-width="2.2" stroke-linejoin="round"/>
+        <ellipse cx="100" cy="58" rx="20" ry="4" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="1.8"/>
+        <circle cx="88" cy="134" r="3" fill="rgba(248,113,113,0.78)"/>
+        <circle cx="114" cy="144" r="3" fill="rgba(251,191,36,0.82)"/>
+        <circle cx="76" cy="186" r="3.2" fill="rgba(251,191,36,0.82)"/>
+        <circle cx="118" cy="192" r="3.2" fill="rgba(248,113,113,0.78)"/>
+      `
+    },
+
+    star_flute: {
+      id: 'star_flute',
+      viewBox: '0 0 200 260',
+      rimY: 48,
+      topY: 54,
+      bottomY: 168,
+      rimLeft: 66,
+      rimRight: 134,
+      midWidth: 64,
+      innerPath: 'M 68 54 L 132 54 L 124 128 Q 120 162 100 168 Q 80 162 76 128 Z',
+      backSvg: `
+        <polygon points="100,152 106,164 119,166 109,174 112,187 100,180 88,187 91,174 81,166 94,164" fill="rgba(253,224,71,0.34)" stroke="rgba(253,224,71,0.85)" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M 66 50 L 134 50 L 126 129 Q 122 165 100 172 Q 78 165 74 129 Z" fill="rgba(254,249,195,0.07)"/>
+        <path d="M 97 182 L 103 182 L 103 226 L 132 234 Q 100 239 68 234 L 97 226 Z" fill="rgba(253,224,71,0.22)"/>
+      `,
+      frontSvg: `
+        <path d="M 66 50 L 74 129 Q 78 165 100 172 Q 122 165 126 129 L 134 50" fill="none" stroke="rgba(254,240,138,0.75)" stroke-width="2"/>
+        <ellipse cx="100" cy="50" rx="34" ry="4.5" fill="none" stroke="rgba(254,240,138,0.86)" stroke-width="1.8"/>
+        <path d="M 97 182 L 97 226 L 68 234 Q 100 239 132 234 L 103 226 L 103 182" fill="none" stroke="rgba(253,224,71,0.72)" stroke-width="1.8" stroke-linejoin="round"/>
+        <line x1="80" y1="68" x2="84" y2="140" stroke="rgba(255,255,255,0.34)" stroke-width="2.4" stroke-linecap="round"/>
+      `
+    },
+
+    heart_chalice: {
+      id: 'heart_chalice',
+      viewBox: '0 0 200 260',
+      rimY: 62,
+      topY: 70,
+      bottomY: 166,
+      rimLeft: 44,
+      rimRight: 156,
+      midWidth: 102,
+      innerPath: 'M 46 84 C 46 64 76 58 100 78 C 124 58 154 64 154 84 C 154 118 124 146 100 166 C 76 146 46 118 46 84 Z',
+      backSvg: `
+        <path d="M 43 83 C 43 60 76 54 100 76 C 124 54 157 60 157 83 C 157 120 125 150 100 170 C 75 150 43 120 43 83 Z" fill="rgba(251,113,133,0.1)"/>
+        <path d="M 96 170 L 104 170 L 104 224 L 136 232 Q 100 238 64 232 L 96 224 Z" fill="rgba(251,113,133,0.18)"/>
+      `,
+      frontSvg: `
+        <path d="M 43 83 C 43 60 76 54 100 76 C 124 54 157 60 157 83 C 157 120 125 150 100 170 C 75 150 43 120 43 83 Z" fill="none" stroke="rgba(253,164,175,0.78)" stroke-width="2.2"/>
+        <path d="M 96 170 L 96 224 L 64 232 Q 100 238 136 232 L 104 224 L 104 170" fill="none" stroke="rgba(255,255,255,0.56)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 56 88 C 56 106 66 122 80 136" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="2.8" stroke-linecap="round"/>
+      `
+    },
+
+    witch_cauldron: {
+      id: 'witch_cauldron',
+      viewBox: '0 0 200 260',
+      rimY: 74,
+      topY: 82,
+      bottomY: 214,
+      rimLeft: 56,
+      rimRight: 144,
+      midWidth: 126,
+      innerPath: 'M 60 82 L 140 82 C 162 104 168 140 162 174 C 156 202 132 214 100 214 C 68 214 44 202 38 174 C 32 140 38 104 60 82 Z',
+      backSvg: `
+        <path d="M 54 74 L 146 74 L 142 84 C 166 106 172 142 166 176 C 159 206 134 218 100 218 C 66 218 41 206 34 176 C 28 142 34 106 58 84 Z" fill="rgba(15,23,42,0.52)"/>
+        <path d="M 62 214 L 54 234 M 138 214 L 146 234 M 100 218 L 100 234" stroke="rgba(148,163,184,0.72)" stroke-width="5" stroke-linecap="round"/>
+      `,
+      frontSvg: `
+        <path d="M 54 74 L 58 84 C 34 106 28 142 34 176 C 41 206 66 218 100 218 C 134 218 159 206 166 176 C 172 142 166 106 142 84 L 146 74" fill="none" stroke="rgba(163,230,53,0.68)" stroke-width="2.4" stroke-linejoin="round"/>
+        <ellipse cx="100" cy="74" rx="46" ry="6" fill="none" stroke="rgba(163,230,53,0.82)" stroke-width="2.2"/>
+        <path d="M 38 124 C 24 128 24 150 36 154 M 162 124 C 176 128 176 150 164 154" fill="none" stroke="rgba(148,163,184,0.7)" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="80" cy="60" r="4" fill="rgba(163,230,53,0.45)"/>
+        <circle cx="116" cy="54" r="5" fill="rgba(163,230,53,0.38)"/>
+        <circle cx="98" cy="44" r="3" fill="rgba(163,230,53,0.32)"/>
+      `
+    },
+
+    easter_egg_cup: {
+      id: 'easter_egg_cup',
+      viewBox: '0 0 200 260',
+      rimY: 66,
+      topY: 74,
+      bottomY: 192,
+      rimLeft: 58,
+      rimRight: 142,
+      midWidth: 102,
+      innerPath: 'M 58 76 L 72 68 L 86 78 L 100 66 L 114 78 L 128 68 L 142 76 C 154 114 150 158 130 180 C 120 190 110 194 100 194 C 90 194 80 190 70 180 C 50 158 46 114 58 76 Z',
+      backSvg: `
+        <path d="M 56 74 L 72 65 L 86 76 L 100 63 L 114 76 L 128 65 L 144 74 C 157 114 153 160 132 183 C 122 194 111 198 100 198 C 89 198 78 194 68 183 C 47 160 43 114 56 74 Z" fill="rgba(250,204,21,0.08)"/>
+        <path d="M 88 197 L 112 197 L 118 228 L 136 234 Q 100 239 64 234 L 82 228 Z" fill="rgba(250,204,21,0.18)"/>
+      `,
+      frontSvg: `
+        <path d="M 56 74 L 72 65 L 86 76 L 100 63 L 114 76 L 128 65 L 144 74 C 157 114 153 160 132 183 C 122 194 111 198 100 198 C 89 198 78 194 68 183 C 47 160 43 114 56 74 Z" fill="none" stroke="rgba(254,240,138,0.78)" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M 56 138 L 70 128 L 85 138 L 100 128 L 115 138 L 130 128 L 144 138" fill="none" stroke="rgba(244,114,182,0.52)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 88 198 L 82 228 L 64 234 Q 100 239 136 234 L 118 228 L 112 198" fill="none" stroke="rgba(255,255,255,0.56)" stroke-width="1.8" stroke-linejoin="round"/>
+      `
+    },
+
+    crystal_ball: {
+      id: 'crystal_ball',
+      viewBox: '0 0 200 260',
+      rimY: 56,
+      topY: 64,
+      bottomY: 196,
+      rimLeft: 80,
+      rimRight: 120,
+      midWidth: 132,
+      innerPath: 'M 80 64 L 120 64 C 150 76 168 104 168 134 C 168 172 138 198 100 198 C 62 198 32 172 32 134 C 32 104 50 76 80 64 Z',
+      backSvg: `
+        <path d="M 78 60 L 122 60 C 153 73 171 102 171 134 C 171 174 140 202 100 202 C 60 202 29 174 29 134 C 29 102 47 73 78 60 Z" fill="rgba(129,140,248,0.09)"/>
+        <path d="M 64 196 L 136 196 L 148 228 Q 100 236 52 228 Z" fill="rgba(99,102,241,0.22)" stroke="rgba(165,180,252,0.68)" stroke-width="2" stroke-linejoin="round"/>
+      `,
+      frontSvg: `
+        <path d="M 78 60 C 47 73 29 102 29 134 C 29 174 60 202 100 202 C 140 202 171 174 171 134 C 171 102 153 73 122 60" fill="none" stroke="rgba(199,210,254,0.75)" stroke-width="2.2"/>
+        <ellipse cx="100" cy="60" rx="22" ry="4.5" fill="none" stroke="rgba(255,255,255,0.74)" stroke-width="1.8"/>
+        <path d="M 52 114 C 46 138 54 166 74 182" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="100" cy="214" r="4" fill="rgba(253,224,71,0.75)"/>
+      `
+    }
+  };
+
+  const mergedShapes = Object.freeze(Object.assign({}, base.GLASS_SHAPES, EXTRA_SHAPES_B));
+
+  function getGlassShape(type) {
+    const key = String(type || '').trim();
+    if (key && EXTRA_SHAPES_B[key]) return EXTRA_SHAPES_B[key];
+    return base.getGlassShape(type);
+  }
+
+  function renderGlassMini(glass) {
+    const key = glass && (glass.svgType || glass.id);
+    if (key && EXTRA_SHAPES_B[key]) {
+      const sh = EXTRA_SHAPES_B[key];
+      const acc = (glass && glass.accent) || '#38bdf8';
+      return `<svg viewBox="${sh.viewBox || '0 0 200 260'}" width="100%" height="100%" aria-hidden="true">${sh.backSvg || ''}<path d="${sh.innerPath}" fill="${acc}" fill-opacity="0.24"/>${sh.frontSvg || ''}</svg>`;
+    }
+    return base.renderGlassMini(glass);
+  }
+
+  window.BarArt = Object.freeze(
+    Object.assign({}, base, {
+      GLASS_SHAPES: mergedShapes,
+      getGlassShape,
+      renderGlassMini
+    })
+  );
+})();
+
