@@ -1,9 +1,7 @@
 /* ==========================================================================
    MECEPY BAR — Główny Kontroler Aplikacji (Katalog, Kreator, Mój Barek, Motywy)
    + Regulamin 18+ (2 kroki), 3 tryby żartów (plain / marked / hidden)
-   + Twarde wyłączanie banera świątecznego, czapki i śnieżycy z motywy.js
-   Eksport globalny: window.MecepyBar
-   Zależności: window.BarParser, window.BarArt, window.BarVisualizer
+   + Lekkie, bezpieczne wyłączanie motywu bez pętli MutationObserver
    ========================================================================== */
 (function () {
   'use strict';
@@ -103,7 +101,8 @@
   let crSearchTimer = null;
   let barSearchTimer = null;
   let themeObserver = null;
-  const detachedThemeNodes = [];
+  let isTogglingTheme = false;
+  let themeSyncDebounce = null;
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -169,6 +168,18 @@
     const style = document.createElement('style');
     style.id = 'mbDynamicAppStyles';
     style.textContent = `
+      html[data-mb-theme-active="0"] .motyw-banner,
+      html[data-mb-theme-active="0"] [data-motyw-banner],
+      html[data-mb-theme-active="0"] [class*="motyw-"],
+      html[data-mb-theme-active="0"] [id*="motyw-"],
+      html[data-mb-theme-active="0"] .snow-canvas,
+      html[data-mb-theme-active="0"] #snowCanvas,
+      html[data-mb-theme-active="0"] .santa-hat,
+      html[data-mb-theme-active="0"] .xmas-garland {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
       .mb-joke-pill { display:inline-flex;align-items:center;gap:5px;align-self:flex-start;padding:2px 7px;border-radius:6px;font-size:0.64rem;font-weight:600;color:#cbd5e1;background:rgba(148,163,184,0.08);border:1px dashed rgba(148,163,184,0.28);opacity:0.86; }
       .mb-joke-pill.is-danger { color:#fca5a5;background:rgba(248,113,113,0.09);border-color:rgba(248,113,113,0.36); }
       .mb-joke-pill svg { width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0; }
@@ -484,77 +495,45 @@
     return { color: null, label: 'Motyw barowy (domyślny)' };
   }
 
-  function isForeignThemeNode(el) {
-    if (!el || !el.closest) return false;
-    if (el.closest('.mb-hud, .mb-shell, .mb-sidebar, .mb-main, .mb-bottom-nav, .mb-footer, .mb-modal-backdrop, .mb-rules-backdrop, #mbToastHost, .mb-bg-glow')) {
-      return false;
-    }
-    const tag = el.tagName;
-    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return false;
-    const id = String(el.id || '');
-    const cls = String(el.className || '');
-    const txt = String(el.textContent || '').slice(0, 140).toLowerCase();
-    if (el.dataset && el.dataset.motywBanner !== undefined) return true;
-    if (/(motyw|theme[-_]?banner|season|holiday|swiet|xmas|christmas|wigilia|sniez|flake|santa|czapk|garland|decor)/i.test(`${id} ${cls}`)) return true;
-    if (tag === 'CANVAS' && /snow|flake|xmas|motyw/i.test(`${id} ${cls}`)) return true;
-    if (txt.includes('odliczanie do wigilii') || txt.includes('wesolych swiat') || txt.includes('wesołych świąt') || txt.includes('kliknij po śnieżyc')) return true;
-    return false;
-  }
-
   function toggleExternalThemeAssets(enabled) {
-    const root = document.documentElement;
-    const body = document.body;
+    if (isTogglingTheme) return;
+    isTogglingTheme = true;
+    try {
+      const root = document.documentElement;
+      const body = document.body;
 
-    $$('link[rel="stylesheet"]').forEach((link) => {
-      if (String(link.getAttribute('href') || '').toLowerCase().includes('motywy')) {
-        link.disabled = !enabled;
-      }
-    });
+      root.dataset.mbThemeActive = enabled ? '1' : '0';
 
-    $$('style').forEach((st) => {
-      if (st.id === 'mbDynamicAppStyles') return;
-      const idCls = `${st.id || ''} ${st.className || ''}`.toLowerCase();
-      const txt = (st.textContent || '').toLowerCase();
-      if (idCls.includes('motyw') || idCls.includes('season') || txt.includes('wigili') || txt.includes('sniezyn') || txt.includes('santa') || txt.includes('czapk')) {
-        st.disabled = !enabled;
-      }
-    });
-
-    if (!enabled) {
-      if (body) {
-        if (!body.dataset.mbSavedClasses) body.dataset.mbSavedClasses = body.className || '';
-        body.className = body.className.split(/\s+/).filter((c) => c && !/(motyw|season|holiday|swiet|xmas|christmas|snow|winter|theme-)/i.test(c)).join(' ');
-        body.dataset.motywDisabled = '1';
-
-        // Odpinamy obce banery/czapki/śnieżyce z DOM, aby nie psuły układu HUD-u
-        const nodes = Array.from(body.querySelectorAll('*')).filter(isForeignThemeNode);
-        const topNodes = nodes.filter((n) => !nodes.some((other) => other !== n && other.contains(n)));
-        topNodes.forEach((node) => {
-          if (node.parentNode) {
-            detachedThemeNodes.push({ node, parent: node.parentNode, next: node.nextSibling });
-            node.parentNode.removeChild(node);
-          }
-        });
-      }
-      if (window.MecepyThemes && typeof window.MecepyThemes.disable === 'function') window.MecepyThemes.disable();
-    } else {
-      if (body) {
-        delete body.dataset.motywDisabled;
-        if (body.dataset.mbSavedClasses) {
-          body.className = body.dataset.mbSavedClasses;
-          delete body.dataset.mbSavedClasses;
+      $$('link[rel="stylesheet"]').forEach((link) => {
+        if (String(link.getAttribute('href') || '').toLowerCase().includes('motywy')) {
+          link.disabled = !enabled;
         }
-        while (detachedThemeNodes.length) {
-          const item = detachedThemeNodes.pop();
-          if (item && item.parent && item.parent.isConnected) {
-            item.parent.insertBefore(item.node, item.next && item.next.parentNode === item.parent ? item.next : null);
+      });
+
+      if (body) {
+        if (!enabled) {
+          if (!body.dataset.mbSavedClasses) body.dataset.mbSavedClasses = body.className || '';
+          body.className = body.className
+            .split(/\s+/)
+            .filter((c) => c && !/(motyw|season|holiday|swiet|xmas|christmas|snow|winter|theme-)/i.test(c))
+            .join(' ');
+          body.dataset.motywDisabled = '1';
+        } else {
+          delete body.dataset.motywDisabled;
+          if (body.dataset.mbSavedClasses) {
+            body.className = body.dataset.mbSavedClasses;
+            delete body.dataset.mbSavedClasses;
           }
         }
       }
-      if (window.MecepyThemes && typeof window.MecepyThemes.enable === 'function') window.MecepyThemes.enable();
+
+      if (window.MecepyThemes) {
+        if (!enabled && typeof window.MecepyThemes.disable === 'function') window.MecepyThemes.disable();
+        if (enabled && typeof window.MecepyThemes.enable === 'function') window.MecepyThemes.enable();
+      }
+    } finally {
+      setTimeout(() => { isTogglingTheme = false; }, 0);
     }
-
-    if (root) root.dataset.mbThemeActive = enabled ? '1' : '0';
   }
 
   function applyThemeSync() {
@@ -588,12 +567,22 @@
   function initThemeObserver() {
     if (typeof MutationObserver !== 'function') return;
     themeObserver = new MutationObserver(() => {
-      if (state.themeSync) applyThemeSync();
-      else toggleExternalThemeAssets(false);
+      if (isTogglingTheme) return;
+      clearTimeout(themeSyncDebounce);
+      themeSyncDebounce = setTimeout(() => {
+        applyThemeSync();
+      }, 120);
     });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-season', 'data-motyw', 'class'] });
-    if (document.body) themeObserver.observe(document.body, { attributes: true, childList: true, attributeFilter: ['class', 'data-theme'] });
-    window.addEventListener('load', () => setTimeout(applyThemeSync, 150), { once: true });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'data-season', 'data-motyw', 'class']
+    });
+    if (document.body) {
+      themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'data-theme']
+      });
+    }
   }
 
   function switchView(viewName) {
