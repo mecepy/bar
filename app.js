@@ -1,10 +1,9 @@
 /* ==========================================================================
-   MECEPY BAR — Główny Kontroler Aplikacji (Katalog, Kreator, Mój Barek, Motywy)
-   + Silnik ocen gwiazdkowych i 5 kategorii (window.BarRating)
-   + Pełna zgodność z motywy.js (mecepy_themes_disabled + MECEPY_THEMES)
-   + Regulamin 18+ (2 kroki), 3 tryby żartów (plain / marked / hidden)
-   Eksport globalny: window.MecepyBar
-   Zależności: window.BarParser, window.BarArt, window.BarVisualizer, window.BarRating
+   MECEPY BAR 2.0 — Główny Kontroler Aplikacji (Część 1/2)
+   Katalog 2.0 (Kolekcje, Sticky Bar, Szuflada z Suwakami, Ruletka),
+   HUD 2.0, Deep Theme Engine, Audio, Regulamin 18+ i Tryby Żartów.
+   Eksport globalny: window.MecepyBar (domykany w Części 2/2)
+   Zależności: BarParser, BarArt, BarVisualizer, BarRating, opcj. BarSound
    ========================================================================== */
 (function () {
   'use strict';
@@ -14,15 +13,17 @@
     barGarnish: 'mecepy_bar_garnish_v1',
     favorites:  'mecepy_bar_favs_v1',
     customList: 'mecepy_bar_custom_v1',
-    prefs:      'mecepy_bar_prefs_v1'
+    prefs:      'mecepy_bar_prefs_v2'
   });
 
+  const LEGACY_PREFS_KEY = 'mecepy_bar_prefs_v1';
   const THEME_DISABLED_KEY = 'mecepy_themes_disabled';
   const CATALOG_PAGE_SIZE = 48;
 
   const BAR_PRESETS = Object.freeze({
     kitchen:  ['woda_gaz', 'woda', 'cukier', 'syrop_cukr', 'sol', 'sok_cytryna', 'sok_limonka', 'herbata_czarna', 'kawa_espresso', 'mleko'],
     party:    ['wodka', 'rum_bialy', 'gin', 'cola', 'tonik', 'sprite', 'sok_pom', 'sok_zurawina', 'sok_jablko', 'sok_limonka', 'sok_cytryna', 'syrop_cukr'],
+    polish:   ['wodka_czysta_pl', 'zubrowka', 'piwo_jasne_lager', 'sok_jablko_pl', 'sok_pomarancza_pl', 'napoj_jablko_mieta_pl', 'cola_pl', 'sprite', 'tonik_klasyk_pl', 'syrop_malina_pl', 'sok_cytryna_butelka', 'mleko_pl'],
     tropical: ['rum_bialy', 'rum_ciemny', 'malibu', 'blue_curacao', 'sok_ananas', 'krem_kokos', 'sok_pom', 'sok_limonka', 'grenadyna', 'sok_marakuja'],
     zero:     ['woda_gaz', 'tonik', 'sprite', 'ginger_beer', 'sok_limonka', 'sok_cytryna', 'sok_pom', 'sok_ananas', 'sok_zurawina', 'syrop_cukr', 'grenadyna', 'krem_kokos']
   });
@@ -39,6 +40,31 @@
     shot:         ['shot', 'warstwowy']
   });
 
+  const TASTE_LABELS = Object.freeze({
+    orzezwiajacy: 'Orzeźwiający',
+    slodki:       'Słodki',
+    kwasny:       'Kwaśny / Cytrus',
+    gorzki:       'Gorzki / Wytrawny',
+    kremowy:      'Kremowy / Deser',
+    owocowy:      'Owocowy / Tropiki',
+    kawowy:       'Kawowy',
+    pikantny:     'Pikantny / Korzenny',
+    shot:         'Shot / Warstwowy'
+  });
+
+  const STYLE_META = Object.freeze({
+    all:      { label: 'Wszystkie',           color: '#38bdf8' },
+    top:      { label: 'Pewniaki 4.4★+',      color: '#34d399' },
+    quick:    { label: 'Szybkie ≤ 3 skł.',    color: '#38bdf8' },
+    classic:  { label: 'Klasyki Barowe',      color: '#fbbf24' },
+    tropical: { label: 'Tropiki & Tiki',      color: '#fb923c' },
+    dessert:  { label: 'Deser & Kawa',        color: '#d97706' },
+    shots:    { label: 'Shoty & Warstwy',     color: '#c084fc' },
+    festive:  { label: 'Świąteczne & Custom', color: '#f43f5e' },
+    zero:     { label: 'Bezalkoholowe 0%',    color: '#2dd4bf' },
+    risky:    { label: 'Strefa Ryzyka',       color: '#ef4444' }
+  });
+
   const SEASON_ACCENTS = Object.freeze({
     winter:     { color: '#60a5fa', label: 'Motyw: Zima' },
     zima:       { color: '#60a5fa', label: 'Motyw: Zima' },
@@ -46,6 +72,7 @@
     swieta:     { color: '#f87171', label: 'Motyw: Święta' },
     halloween:  { color: '#fb923c', label: 'Motyw: Halloween' },
     easter:     { color: '#a3e635', label: 'Motyw: Wielkanoc' },
+    wielkanoc:  { color: '#fde047', label: 'Motyw: Wielkanoc' },
     wiosna:     { color: '#34d399', label: 'Motyw: Wiosna' },
     spring:     { color: '#34d399', label: 'Motyw: Wiosna' },
     summer:     { color: '#fbbf24', label: 'Motyw: Lato' },
@@ -69,6 +96,10 @@
     'beka', 'absurd', 'zart', 'mem', 'meme', 'troll', 'prank', 'satyra', 'bekowy'
   ]);
 
+  const FESTIVE_TAGS = new Set([
+    'swiateczny', 'sylwester', 'walentynki', 'halloween', 'wielkanoc', 'andrzejki'
+  ]);
+
   const NON_POTABLE_ING_RE = /(benzyn|paliw|ropa\b|diesel[_\s]?on|1\.9\s*tdi|olej[_\s]?(silnik|naped|przekladn|hamulc|maszyn)|5w30|10w40|naft\w*|rozpuszczaln|rozcienczaln|terpentyn|aceton|denaturat|metanol|borygo|glikol|chlodnic|spryskiwacz|hamulcow|towot|smar\b|piana[_\s]?aktywn|wybielacz|domestos|chlor\w*|detergent|kret do rur|odkamieniacz|zmywacz|plyn do (naczyn|mycia|prania|plukania|podlog|szyb)|kwas (siark|soln|akumulator|azot)|farb[aey]|lakier|klej\b|cement|zapraw|gips|tynk|wd[\s-]?40|odrdzew|silikon|szampon|mydl|zel pod prysznic|pasta do zeb|perfum|dezodorant|antyperspirant|spirytus salicylow|woda utlenion|jodyn|woda[_\s]?basen|kaluz|sciek|trucizn|toksyczn|niezdatn|nie do picia|nie do spozycia|wylacznie wirtualn|myjni)/i;
 
   const NON_POTABLE_VESSEL_RE = /(wydech|tlumik|kalosz|gumiak|trampek|kapec|kask|kanist|kubik|\bibc\b|basen|wiadr|konewk|butelk[ai]?[_\s]?pet|opon|felg|toalet|kibel|klozet|wann|betoniark|taczk|akwarium|doniczk|popielniczk|miska dla psa|kuwet|nocnik|cystern|szamb|rynn|beczk[ai]?\s*200|zbiornik\s*1000)/i;
@@ -82,6 +113,7 @@
     view: 'catalog',
     zeroMode: false,
     themeSync: true,
+    reduceMotion: false,
     rulesAccepted: false,
     jokeMode: 'plain',
     favorites: new Set(),
@@ -89,25 +121,73 @@
     barGarnishes: new Set(),
     customDrinks: [],
     catalog: {
-      search: '', sort: 'alpha_asc', diff: 'all', base: 'all', country: 'all',
-      method: 'all', glass: 'all', taste: 'all', onlyFavs: false, limit: CATALOG_PAGE_SIZE
+      search: '',
+      sort: 'alpha_asc',
+      style: 'all',
+      density: 'standard',
+      onlyFavs: false,
+      onlyBar: false,
+      abvMin: 0,
+      abvMax: 70,
+      ratMin: 0,
+      ratMax: 5,
+      maxIngs: 10,
+      maxVol: 1000,
+      diff: 'all',
+      base: 'all',
+      tastes: new Set(),
+      country: 'all',
+      method: 'all',
+      glass: 'all',
+      limit: CATALOG_PAGE_SIZE
     },
     creator: {
-      glassId: 'rocks', ice: 'cubes', mode: 'mixed', autoScale: true, dose: '40',
-      rightTab: 'ingredients', pickerSearch: '', pickerCat: 'all',
-      ingredients: [], garnishes: [], undoStack: [], scaleNoticeTimer: null
+      glassId: 'rocks',
+      ice: 'cubes',
+      mode: 'mixed',
+      autoScale: true,
+      dose: '40',
+      rightTab: 'ingredients',
+      pickerSearch: '',
+      pickerCat: 'all',
+      showSuggestions: false,
+      recommendedIds: new Set(),
+      ingredients: [],
+      garnishes: [],
+      undoStack: [],
+      scaleNoticeTimer: null
     },
-    bar: { search: '', cat: 'all', ignoreGarnish: true, useSubs: true, resTab: 'ready', sort: 'diff_asc' },
-    modal: { drink: null, showLayers: false, portion: '1' }
+    bar: {
+      search: '',
+      cat: 'all',
+      collapsed: false,
+      shopFilter: 'all',
+      ignoreGarnish: true,
+      useSubs: true,
+      resTab: 'ready',
+      sort: 'diff_asc'
+    },
+    modal: {
+      drink: null,
+      showLayers: false,
+      portion: '1',
+      navList: [],
+      navIndex: -1
+    }
   };
 
   let catSearchTimer = null;
   let crSearchTimer = null;
   let barSearchTimer = null;
+  let rouletteTimer = null;
   let isApplyingTheme = false;
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  function sfx() {
+    return window.BarSound || null;
+  }
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -122,6 +202,15 @@
     return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
   }
 
+  function abvColor(abv) {
+    const v = Number(abv) || 0;
+    if (v <= 0.1) return '#2dd4bf';
+    if (v <= 10) return '#34d399';
+    if (v <= 22) return '#facc15';
+    if (v <= 36) return '#fb923c';
+    return '#f87171';
+  }
+
   function showToast(msg, type = 'info') {
     const host = $('#mbToastHost');
     if (!host) return;
@@ -134,8 +223,12 @@
 
   function copyToClipboard(text, okMsg = 'Skopiowano do schowka.') {
     if (!text) return;
+    const onOk = () => {
+      if (sfx()) sfx().playSuccess();
+      showToast(okMsg, 'ok');
+    };
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(text).then(() => showToast(okMsg, 'ok')).catch(() => fallbackCopy(text, okMsg));
+      navigator.clipboard.writeText(text).then(onOk).catch(() => fallbackCopy(text, okMsg));
     } else {
       fallbackCopy(text, okMsg);
     }
@@ -148,8 +241,13 @@
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); showToast(okMsg, 'ok'); }
-    catch (e) { showToast('Nie udało się skopiować automatycznie.', 'warn'); }
+    try {
+      document.execCommand('copy');
+      if (sfx()) sfx().playSuccess();
+      showToast(okMsg, 'ok');
+    } catch (e) {
+      showToast('Nie udało się skopiować automatycznie.', 'warn');
+    }
     ta.remove();
   }
 
@@ -165,167 +263,26 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  // Dodatkowe style wyłącznie dla modalu regulaminu 18+ i stopki
   function injectDynamicStyles() {
     if (document.getElementById('mbDynamicAppStyles')) return;
     const style = document.createElement('style');
     style.id = 'mbDynamicAppStyles';
     style.textContent = `
-      html[data-theme-sync="off"] .season-injected,
-      html[data-theme-sync="off"] #seasonCanvas,
-      html[data-theme-sync="off"] .season-screen-overlay,
-      html[data-theme-sync="off"] .season-header-clip,
-      html[data-theme-sync="off"] .season-title-deco,
-      html[data-theme-sync="off"] .season-pill-row,
-      html[data-theme-sync="off"] .season-term-cursor {
-        display: none !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-      }
-
-      /* Oceny silnika (karty + 5 rzędów w Modalu i Kreatorze) */
-      .mb-stars {
-        display: inline-flex;
-        align-items: center;
-        gap: 1.5px;
-        flex-shrink: 0;
-        line-height: 0;
-      }
-      .mb-card-rating {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        margin-top: 2px;
-        font-size: 0.72rem;
-        line-height: 1.1;
-        min-width: 0;
-      }
-      .mb-card-rating strong {
-        font-variant-numeric: tabular-nums;
-        font-weight: 800;
-        flex-shrink: 0;
-      }
-      .mb-card-rating-v {
-        color: var(--mb-text-muted, #94a3b8);
-        font-size: 0.65rem;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .mb-rating-box {
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-      }
-      .mb-rating-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .mb-rating-head-left {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        flex-wrap: wrap;
-      }
-      .mb-rating-verdict {
-        font-size: 0.66rem;
-        font-weight: 700;
-        padding: 2px 8px;
-        border-radius: 999px;
-        border: 1px solid transparent;
-      }
-      .mb-rating-score-wrap {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-      }
-      .mb-rating-num {
-        font-size: 0.96rem;
-        font-weight: 800;
-        font-variant-numeric: tabular-nums;
-      }
-      .mb-rating-max {
-        font-size: 0.72rem;
-        color: var(--mb-text-muted, #94a3b8);
-        font-weight: 600;
-      }
-      .mb-rating-rows {
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-      }
-      .mb-rating-row {
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-      }
-      .mb-rating-row-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        font-size: 0.74rem;
-      }
-      .mb-rating-row-lbl {
-        color: #e2e8f0;
-        font-weight: 600;
-      }
-      .mb-rating-row-val {
-        font-weight: 800;
-        font-variant-numeric: tabular-nums;
-        font-size: 0.72rem;
-      }
-      .mb-rating-bar {
-        width: 100%;
-        height: 5px;
-        border-radius: 999px;
-        background: rgba(148, 163, 184, 0.14);
-        overflow: hidden;
-      }
-      .mb-rating-bar-fill {
-        height: 100%;
-        border-radius: 999px;
-        transition: width 0.28s ease;
-      }
-      .mb-rating-row-note {
-        font-size: 0.68rem;
-        line-height: 1.35;
-        color: var(--mb-text-muted, #94a3b8);
-      }
-      .mb-rating-summary {
-        margin-top: 2px;
-        padding-top: 7px;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        font-size: 0.73rem;
-        line-height: 1.42;
-        color: #cbd5e1;
-      }
-
-      /* Dyskretne ostrzeżenia i regulamin */
-      .mb-joke-pill { display:inline-flex;align-items:center;gap:5px;align-self:flex-start;padding:2px 7px;border-radius:6px;font-size:0.64rem;font-weight:600;color:#cbd5e1;background:rgba(148,163,184,0.08);border:1px dashed rgba(148,163,184,0.28);opacity:0.86; }
-      .mb-joke-pill.is-danger { color:#fca5a5;background:rgba(248,113,113,0.09);border-color:rgba(248,113,113,0.36); }
-      .mb-joke-pill svg { width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0; }
-      .mb-joke-note { display:flex;align-items:flex-start;gap:7px;margin-top:8px;padding:7px 10px;border-radius:9px;background:rgba(148,163,184,0.06);border:1px dashed rgba(148,163,184,0.25);color:var(--mb-text-muted,#94a3b8);font-size:0.71rem;line-height:1.45; }
-      .mb-joke-note.is-danger { background:rgba(248,113,113,0.07);border-color:rgba(248,113,113,0.34);color:#fda4af; }
-      .mb-joke-note svg { width:13px;height:13px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0; }
-      .mb-tile-flag { font-size:0.6rem;font-weight:700;opacity:0.85; }
-      .mb-tile-flag.is-danger { color:#fca5a5; }
-      .mb-tile-flag.is-joke { color:#94a3b8; }
       .mb-footer-meta { display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:6px;font-size:0.68rem;color:var(--mb-text-muted,#64748b); }
       .mb-footer-rules-btn { background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);color:#cbd5e1;border-radius:999px;padding:3px 10px;font-family:inherit;font-size:0.67rem;font-weight:600;cursor:pointer; }
       .mb-footer-rules-btn:hover { border-color:var(--mb-accent,#38bdf8);color:#f8fafc; }
-      .mb-rules-backdrop { position:fixed;inset:0;z-index:2600;background:rgba(5,7,12,0.86);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px; }
+      .mb-rules-backdrop { position:fixed;inset:0;z-index:2600;background:rgba(5,7,12,0.86);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:16px; }
       .mb-rules-backdrop.open { display:flex; }
-      .mb-rules-box { width:100%;max-width:510px;background:#0f121a;border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:22px;color:#f3f4f6;display:flex;flex-direction:column;gap:14px; }
+      .mb-rules-box { width:100%;max-width:510px;background:#0f1420;border:1px solid rgba(255,255,255,0.15);border-radius:18px;padding:22px;color:#f3f4f6;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 70px -18px rgba(0,0,0,0.95); }
       .mb-rules-head { display:flex;align-items:center;justify-content:space-between;gap:10px; }
       .mb-rules-badge { display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:0.68rem;font-weight:700;text-transform:uppercase;color:#fbbf24;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.34); }
       .mb-rules-step { font-size:0.7rem;color:#94a3b8;font-weight:600; }
       .mb-rules-title { font-size:1.15rem;font-weight:700;margin:0;color:#f8fafc; }
       .mb-rules-list { margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:0.84rem;line-height:1.5;color:#cbd5e1; }
       .mb-rules-opts { display:flex;flex-direction:column;gap:9px; }
-      .mb-rules-opt { width:100%;text-align:left;font-family:inherit;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.11);border-radius:12px;padding:12px 14px;cursor:pointer;color:#e2e8f0;display:flex;flex-direction:column;gap:3px; }
+      .mb-rules-opt { width:100%;text-align:left;font-family:inherit;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.11);border-radius:12px;padding:12px 14px;cursor:pointer;color:#e2e8f0;display:flex;flex-direction:column;gap:3px;transition:all 0.16s ease; }
+      .mb-rules-opt:hover { border-color:rgba(255,255,255,0.28); }
       .mb-rules-opt.is-picked { border-color:var(--mb-accent,#38bdf8);background:rgba(56,189,248,0.11); }
       .mb-rules-opt-top { display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.88rem;font-weight:700;color:#f8fafc; }
       .mb-rules-opt-tag { font-size:0.65rem;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,0.08);color:#cbd5e1; }
@@ -489,7 +446,7 @@
             <div class="mb-rules-head"><span class="mb-rules-badge">18+ · Regulamin</span><span class="mb-rules-step">Krok 1 z 2</span></div>
             <h2 class="mb-rules-title">Zanim wejdziesz do MECEPY BAR</h2>
             <ul class="mb-rules-list">
-              <li><strong>Treści 18+:</strong> katalog zawiera przepisy na drinki alkoholowe. Strona jest przeznaczona dla osób pełnoletnich (dostępny jest też filtr bezalkoholowy <strong>0%</strong>).</li>
+              <li><strong>Treści 18+:</strong> katalog zawiera przepisy na drinki alkoholowe. Strona jest przeznaczona dla osób pełnoletnich (dostępny jest też szybki filtr bezalkoholowy <strong>0%</strong>).</li>
               <li><strong>Charakter symulatora:</strong> aplikacja służy wyłącznie do zabawy, nauki proporcji i eksperymentowania w Kreatorze.</li>
               <li><strong>Pozycje humorystyczne:</strong> część drinków, naczyń i składników powstała wyłącznie <strong>w formie żartu</strong> — nie będą dobre w smaku, a część jest niezdatna do picia.</li>
             </ul>
@@ -500,7 +457,7 @@
           </div>
         `;
         const nextBtn = $('#btnRulesNext', bd);
-        if (nextBtn) nextBtn.addEventListener('click', () => { step = 2; renderStep(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { if (sfx()) sfx().playClick(); step = 2; renderStep(); });
         const cancelBtn = $('#btnRulesCancel', bd);
         if (cancelBtn) cancelBtn.addEventListener('click', () => bd.classList.remove('open'));
         return;
@@ -532,17 +489,22 @@
       `;
       $$('[data-pick-joke]', bd).forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (sfx()) sfx().playClick();
           pickedMode = btn.dataset.pickJoke;
           $$('[data-pick-joke]', bd).forEach((el) => el.classList.toggle('is-picked', el.dataset.pickJoke === pickedMode));
         });
       });
       const backBtn = $('#btnRulesBack', bd);
-      if (backBtn) backBtn.addEventListener('click', () => { step = 1; renderStep(); });
+      if (backBtn) backBtn.addEventListener('click', () => { if (sfx()) sfx().playClick(); step = 1; renderStep(); });
       const finishBtn = $('#btnRulesFinish', bd);
       if (finishBtn) finishBtn.addEventListener('click', () => {
-        state.rulesAccepted = true; state.jokeMode = pickedMode;
-        saveStorage('prefs'); bd.classList.remove('open');
-        ensureFooterControls(); applyJokeModeToApp();
+        if (sfx()) sfx().playSuccess();
+        state.rulesAccepted = true;
+        state.jokeMode = pickedMode;
+        saveStorage('prefs');
+        bd.classList.remove('open');
+        ensureFooterControls();
+        applyJokeModeToApp();
       });
     };
 
@@ -557,13 +519,15 @@
       const curG = db.glassMap.get(state.creator.glassId);
       if (classifyGlass(curG)) state.creator.glassId = db.glassMap.has('rocks') ? 'rocks' : db.glasses[0].id;
     }
-    populateCatalogFilters(); updateGlobalCounters(); renderCatalogGrid();
+    populateCatalogFilters();
+    updateGlobalCounters();
+    renderCatalogGrid();
     if (state.view === 'creator') renderCreatorAll();
     if (state.view === 'bar') renderBarAll();
     if (state.modal.drink && $('#drinkModal') && $('#drinkModal').classList.contains('open')) renderDrinkModal();
   }
 
-  // --- ZAPIS I ODCZYT W localStorage ---
+  // --- PAMIĘĆ localStorage ---
   function loadStorage() {
     try {
       const owned = JSON.parse(localStorage.getItem(STORAGE_KEYS.barOwned) || '[]');
@@ -574,14 +538,19 @@
       if (Array.isArray(favs)) state.favorites = new Set(favs.map(String));
       const customs = JSON.parse(localStorage.getItem(STORAGE_KEYS.customList) || '[]');
       if (Array.isArray(customs)) state.customDrinks = customs;
-      const prefs = JSON.parse(localStorage.getItem(STORAGE_KEYS.prefs) || '{}');
+
+      const rawPrefs = localStorage.getItem(STORAGE_KEYS.prefs) || localStorage.getItem(LEGACY_PREFS_KEY) || '{}';
+      const prefs = JSON.parse(rawPrefs);
       if (prefs && typeof prefs === 'object') {
         if (typeof prefs.zeroMode === 'boolean') state.zeroMode = prefs.zeroMode;
+        if (typeof prefs.reduceMotion === 'boolean') state.reduceMotion = prefs.reduceMotion;
         if (typeof prefs.autoScale === 'boolean') state.creator.autoScale = prefs.autoScale;
         if (typeof prefs.ignoreGarnish === 'boolean') state.bar.ignoreGarnish = prefs.ignoreGarnish;
         if (typeof prefs.useSubs === 'boolean') state.bar.useSubs = prefs.useSubs;
+        if (typeof prefs.barCollapsed === 'boolean') state.bar.collapsed = prefs.barCollapsed;
         if (typeof prefs.rulesAccepted === 'boolean') state.rulesAccepted = prefs.rulesAccepted;
         if (['plain', 'marked', 'hidden'].includes(prefs.jokeMode)) state.jokeMode = prefs.jokeMode;
+        if (['standard', 'compact'].includes(prefs.density)) state.catalog.density = prefs.density;
       }
       state.themeSync = localStorage.getItem(THEME_DISABLED_KEY) !== '1';
     } catch (e) {}
@@ -593,19 +562,73 @@
         localStorage.setItem(STORAGE_KEYS.barOwned, JSON.stringify(Array.from(state.barOwned)));
         localStorage.setItem(STORAGE_KEYS.barGarnish, JSON.stringify(Array.from(state.barGarnishes)));
       }
-      if (which === 'all' || which === 'favs') localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(Array.from(state.favorites)));
-      if (which === 'all' || which === 'custom') localStorage.setItem(STORAGE_KEYS.customList, JSON.stringify(state.customDrinks));
+      if (which === 'all' || which === 'favs') {
+        localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(Array.from(state.favorites)));
+      }
+      if (which === 'all' || which === 'custom') {
+        localStorage.setItem(STORAGE_KEYS.customList, JSON.stringify(state.customDrinks));
+      }
       if (which === 'all' || which === 'prefs') {
         localStorage.setItem(STORAGE_KEYS.prefs, JSON.stringify({
-          themeSync: state.themeSync, zeroMode: state.zeroMode, autoScale: state.creator.autoScale,
-          ignoreGarnish: state.bar.ignoreGarnish, useSubs: state.bar.useSubs,
-          rulesAccepted: state.rulesAccepted, jokeMode: state.jokeMode
+          themeSync: state.themeSync,
+          zeroMode: state.zeroMode,
+          reduceMotion: state.reduceMotion,
+          density: state.catalog.density,
+          autoScale: state.creator.autoScale,
+          ignoreGarnish: state.bar.ignoreGarnish,
+          useSubs: state.bar.useSubs,
+          barCollapsed: state.bar.collapsed,
+          rulesAccepted: state.rulesAccepted,
+          jokeMode: state.jokeMode
         }));
       }
     } catch (e) {}
   }
 
-  // --- INTEGRACJA Z ../motywy.js (BEZ PĘTLI I BEZ MODYFIKACJI motywy.js) ---
+  // --- AUDIO, ANIMACJE I POPOVER USTAWIEŃ W HUD ---
+  function syncSoundUI() {
+    const sound = sfx();
+    const on = sound ? sound.isEnabled() : false;
+    const volPct = sound ? Math.round(sound.getVolume() * 100) : 65;
+
+    const btn = $('#btnSoundToggle');
+    if (btn) {
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      const icoOn = $('.ico-sound-on', btn);
+      const icoOff = $('.ico-sound-off', btn);
+      if (icoOn) icoOn.style.display = on ? 'block' : 'none';
+      if (icoOff) icoOff.style.display = on ? 'none' : 'block';
+    }
+    if ($('#soundToggleLabel')) $('#soundToggleLabel').textContent = on ? 'Dźwięk' : 'Cisza';
+    if ($('#prefSoundVol')) $('#prefSoundVol').value = String(volPct);
+    if ($('#prefSoundVolVal')) $('#prefSoundVolVal').textContent = `${volPct}%`;
+  }
+
+  function applyReduceMotion() {
+    document.documentElement.dataset.reduceMotion = state.reduceMotion ? 'on' : 'off';
+    if ($('#prefReduceMotion')) $('#prefReduceMotion').checked = state.reduceMotion;
+  }
+
+  function closeSettingsPopover() {
+    const pop = $('#hudSettingsPopover');
+    const btn = $('#btnHudSettings');
+    if (pop) pop.classList.remove('open');
+    if (btn) { btn.classList.remove('is-active'); btn.setAttribute('aria-expanded', 'false'); }
+  }
+
+  function toggleSettingsPopover() {
+    const pop = $('#hudSettingsPopover');
+    const btn = $('#btnHudSettings');
+    if (!pop || !btn) return;
+    const next = !pop.classList.contains('open');
+    pop.classList.toggle('open', next);
+    btn.classList.toggle('is-active', next);
+    btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    if (sfx()) sfx().playClick();
+  }
+
+  // --- DEEP THEME BRIDGE (PEŁNA ZGODNOŚĆ Z ../motywy.js BEZ MODYFIKACJI motywy.js) ---
   function detectSiteTheme() {
     const root = document.documentElement;
     const season = String(root.getAttribute('data-season') || '').toLowerCase();
@@ -617,7 +640,7 @@
     for (let i = 0; i < keys.length; i++) {
       if (season.includes(keys[i])) return SEASON_ACCENTS[keys[i]];
     }
-    return { color: null, label: 'Motyw barowy (domyślny)' };
+    return { color: null, label: 'Obsidian Bar (bazowy)' };
   }
 
   function syncBarThemeWithSite(enabled, userTriggered) {
@@ -683,32 +706,88 @@
 
     if (!state.themeSync) {
       root.style.removeProperty('--mb-accent');
-      if (sideName) sideName.textContent = 'Motyw: WYŁ (bazowy)';
+      if (sideName) sideName.textContent = 'Obsidian Bar (Motyw WYŁ)';
+      updateTopNavIndicator();
       return;
     }
 
     const detected = detectSiteTheme();
     if (detected && detected.color) root.style.setProperty('--mb-accent', detected.color);
     else root.style.removeProperty('--mb-accent');
-    if (sideName) sideName.textContent = detected ? detected.label : 'Motyw domyślny';
+    if (sideName) sideName.textContent = detected ? detected.label : 'Obsidian Bar (bazowy)';
+    updateTopNavIndicator();
   }
 
-  // --- NAWIGACJA I LICZNIKI ---
-  function switchView(viewName) {
+  // --- NAWIGACJA, PRZESUWANY WSKAŹNIK I LICZNIKI ---
+  function updateTopNavIndicator() {
+    const nav = $('#topNav');
+    const ind = $('#topNavIndicator');
+    if (!nav || !ind) return;
+    const activeBtn = $('.mb-nav-btn.active', nav);
+    if (!activeBtn || nav.offsetParent === null) {
+      ind.style.opacity = '0';
+      return;
+    }
+    ind.style.opacity = '1';
+    ind.style.width = `${activeBtn.offsetWidth}px`;
+    ind.style.transform = `translateX(${Math.max(0, activeBtn.offsetLeft - 4)}px)`;
+  }
+
+  function switchView(viewName, silent = false) {
     if (!['catalog', 'creator', 'bar'].includes(viewName)) return;
+    const changed = state.view !== viewName;
     state.view = viewName;
+
     $$('.mb-view').forEach((sec) => sec.classList.toggle('active', sec.id === `view-${viewName}`));
-    $$('.mb-nav-btn[data-view], .mb-bnav-btn[data-view]').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === viewName));
+    $$('.mb-nav-btn[data-view], .mb-bnav-btn[data-view]').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.view === viewName);
+    });
+    updateTopNavIndicator();
+
+    if (changed && !silent && sfx()) sfx().playTabSwitch();
+
     if (viewName === 'creator') renderCreatorAll();
     else if (viewName === 'bar') renderBarAll();
     else renderCatalogGrid();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    window.scrollTo({ top: 0, behavior: state.reduceMotion ? 'auto' : 'smooth' });
   }
 
   function getVisibleDrinksList() {
     const db = state.db;
     if (!db) return [];
     return state.jokeMode !== 'hidden' ? db.drinks : db.drinks.filter((d) => !isDrinkHidden(d, db));
+  }
+
+  // Wspólny helper sprawdzania składnika w Moim Barku (używany w Katalogu, Barku i Modalu)
+  function hasIngredientInBar(ingId) {
+    if (state.barOwned.has(ingId)) return true;
+    if (!state.bar.useSubs || !state.db) return false;
+    const def = state.db.ingredientMap.get(ingId);
+    if (def && Array.isArray(def.substitutes) && def.substitutes.some((s) => state.barOwned.has(s))) return true;
+    for (const ownedId of state.barOwned) {
+      const od = state.db.ingredientMap.get(ownedId);
+      if (od && Array.isArray(od.substitutes) && od.substitutes.includes(ingId)) return true;
+    }
+    return false;
+  }
+
+  function getDrinkBarStatus(drink) {
+    if (!state.db || state.barOwned.size === 0) return null;
+    let missCount = 0;
+    const seen = new Set();
+    for (let i = 0; i < drink.ingredients.length; i++) {
+      const id = drink.ingredients[i].id;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if (!hasIngredientInBar(id)) missCount++;
+    }
+    if (!state.bar.ignoreGarnish && Array.isArray(drink.garnishes)) {
+      for (let i = 0; i < drink.garnishes.length; i++) {
+        if (!state.barGarnishes.has(drink.garnishes[i])) missCount++;
+      }
+    }
+    return missCount;
   }
 
   function updateGlobalCounters() {
@@ -719,7 +798,6 @@
     const setText = (sel, val) => { const el = $(sel); if (el) el.textContent = String(val); };
 
     setText('#hudFavCount', state.favorites.size);
-    setText('#hudBarCount', barCnt);
     setText('#navCatalogCount', totalDrinks);
     setText('#navCustomCount', state.customDrinks.length);
     setText('#navBarCount', barCnt);
@@ -741,41 +819,58 @@
     if (btnZero) { btnZero.classList.toggle('is-active', state.zeroMode); btnZero.setAttribute('aria-pressed', state.zeroMode ? 'true' : 'false'); }
     const btnFavFilter = $('#btnToggleFavFilter');
     if (btnFavFilter) { btnFavFilter.classList.toggle('is-active', state.catalog.onlyFavs); btnFavFilter.setAttribute('aria-pressed', state.catalog.onlyFavs ? 'true' : 'false'); }
+    const btnOnlyBar = $('#btnCatOnlyBar');
+    if (btnOnlyBar) { btnOnlyBar.classList.toggle('is-active', state.catalog.onlyBar); btnOnlyBar.setAttribute('aria-pressed', state.catalog.onlyBar ? 'true' : 'false'); }
     const btnBarClr = $('#btnBarClear');
     if (btnBarClr) btnBarClr.disabled = (barCnt === 0 && state.barGarnishes.size === 0);
+
+    requestAnimationFrame(updateTopNavIndicator);
   }
 
-  // --- KARTA DRINKA (Z OCENĄ GWIAZDKOWĄ SILNIKA) ---
-  function renderDrinkCard(drink, matchInfo = null) {
+  // --- KARTA DRINKA 2.0 (Z LINIĄ JAKOŚCI, KOLOREM ABV, BARKIEM I KASKADĄ) ---
+  function renderDrinkCard(drink, matchInfo = null, cardIndex = 0) {
     const db = state.db;
     const isFav = state.favorites.has(drink.id);
     const diffCol = (drink.diffMeta && drink.diffMeta.color) || '#38bdf8';
+    const powerCol = abvColor(drink.abv);
     const cardAcc = drink.isZero ? 'var(--c-zero)' : diffCol;
     const jokeInfo = getVisibleDrinkNotice(drink, db);
     const rating = getDrinkRating(drink, db);
+    const ratingCol = rating && !rating.empty ? rating.color : '#38bdf8';
+    const ratingPct = rating && !rating.empty ? Math.round((rating.overall / 5) * 100) : 0;
     const ratingHtml = window.BarRating && rating ? window.BarRating.renderCardBadge(rating) : '';
 
     const svg = window.BarVisualizer.renderDrinkSvg(drink, db, { compact: true });
-    const ingPreview = drink.ingredients.slice(0, 4).map((i) => { const d = db.ingredientMap.get(i.id); return d ? d.name : i.id; }).join(', ') + (drink.ingredients.length > 4 ? ` +${drink.ingredients.length - 4}` : '');
+    const ingPreview = drink.ingredients.slice(0, 4).map((i) => {
+      const d = db.ingredientMap.get(i.id);
+      return d ? d.name : i.id;
+    }).join(', ') + (drink.ingredients.length > 4 ? ` +${drink.ingredients.length - 4}` : '');
 
     let matchBadges = '';
     if (matchInfo) {
-      if (matchInfo.missing.length === 0) matchBadges = '<span class="mb-tag mb-tag-ok">Gotowy 100%</span>';
-      else {
+      if (matchInfo.missing.length === 0) {
+        matchBadges = '<span class="mb-tag mb-tag-ok">Zrobisz teraz</span>';
+      } else {
         const missNames = matchInfo.missing.map((m) => m.name).join(', ');
         matchBadges = `<span class="mb-tag mb-tag-miss" title="Brakuje: ${esc(missNames)}">Brakuje: ${esc(missNames)}</span>`;
       }
+    } else if (state.barOwned.size > 0) {
+      const miss = getDrinkBarStatus(drink);
+      if (miss === 0) matchBadges = '<span class="mb-tag mb-tag-ok">Zrobisz z barku</span>';
+      else if (miss === 1) matchBadges = '<span class="mb-tag" style="color:var(--mb-accent);border-color:color-mix(in srgb,var(--mb-accent) 42%,transparent);">Brakuje 1 skł.</span>';
     }
 
     const jokeBadgeHtml = jokeInfo
       ? `<div class="mb-joke-pill ${jokeInfo.nonPotable ? 'is-danger' : ''}" title="${esc(jokeInfo.full)}">${WARN_SVG}<span>${esc(jokeInfo.short)}</span></div>`
       : '';
 
+    const staggerMs = state.reduceMotion ? 0 : Math.min(340, (cardIndex % 16) * 20);
+
     return `
-      <article class="mb-drink-card" data-open-drink="${esc(drink.id)}" style="--card-acc:${cardAcc};">
+      <article class="mb-drink-card" data-open-drink="${esc(drink.id)}" style="--card-acc:${cardAcc};--rating-col:${ratingCol};--card-d:${staggerMs}ms;">
         <div class="mb-card-top">
           <div class="mb-card-badges">
-            ${drink.isZero ? '<span class="mb-tag mb-tag-zero">0% ABV</span>' : `<span class="mb-tag" style="color:${diffCol};border-color:${diffCol}55;">${drink.abv.toFixed(1)}% ABV</span>`}
+            ${drink.isZero ? '<span class="mb-tag mb-tag-zero">0% ABV</span>' : `<span class="mb-tag" style="color:${powerCol};border-color:${powerCol}55;">${drink.abv.toFixed(1)}% ABV</span>`}
             <span class="mb-tag" style="color:${diffCol};">${esc(drink.diffMeta ? drink.diffMeta.label : '')}</span>
           </div>
           <button type="button" class="mb-fav-mini ${isFav ? 'is-fav' : ''}" data-fav-toggle="${esc(drink.id)}" title="${isFav ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}" aria-label="Ulubione">${window.BarArt.renderIcon('heart')}</button>
@@ -791,17 +886,78 @@
           <span style="color:var(--mb-text-muted);">${drink.ingredients.length} skł. · ${drink.liquidMl} ml</span>
           <span style="color:${cardAcc};">${esc(drink.baseLabel)}</span>
         </div>
+        <div class="mb-card-quality-bar" aria-hidden="true"><div class="mb-card-quality-fill" style="width:${ratingPct}%;"></div></div>
       </article>
     `;
   }
 
   // =========================================================================
-  // SEGMENT 1: KATALOG DRINKÓW
+  // SEGMENT 1: KATALOG 2.0 (KOLEKCJE, SZUFLADA Z SUWAKAMI, RULETKA)
   // =========================================================================
+  function openFilterDrawer() {
+    const dr = $('#catFilterDrawer');
+    const bd = $('#catFilterBackdrop');
+    if (dr) dr.classList.add('open');
+    if (bd) bd.classList.add('open');
+    if (sfx()) sfx().playDrawer(true);
+  }
+
+  function closeFilterDrawer(silent = false) {
+    const dr = $('#catFilterDrawer');
+    const bd = $('#catFilterBackdrop');
+    const wasOpen = dr && dr.classList.contains('open');
+    if (dr) dr.classList.remove('open');
+    if (bd) bd.classList.remove('open');
+    if (wasOpen && !silent && sfx()) sfx().playDrawer(false);
+  }
+
+  function syncRangeSlidersUI() {
+    const c = state.catalog;
+
+    // Suwak ABV%
+    if ($('#fltAbvMin')) $('#fltAbvMin').value = String(c.abvMin);
+    if ($('#fltAbvMax')) $('#fltAbvMax').value = String(c.abvMax);
+    if ($('#fltAbvLabel')) {
+      $('#fltAbvLabel').textContent = (c.abvMin === 0 && c.abvMax >= 70)
+        ? '0% – 70%+'
+        : `${c.abvMin}% – ${c.abvMax >= 70 ? '70%+' : `${c.abvMax}%`}`;
+    }
+    const abvFill = $('#fltAbvFill');
+    if (abvFill) {
+      abvFill.style.left = `${(c.abvMin / 70) * 100}%`;
+      abvFill.style.right = `${100 - (c.abvMax / 70) * 100}%`;
+    }
+
+    // Suwak Oceny Silnika
+    if ($('#fltRatMin')) $('#fltRatMin').value = String(c.ratMin);
+    if ($('#fltRatMax')) $('#fltRatMax').value = String(c.ratMax);
+    if ($('#fltRatLabel')) {
+      $('#fltRatLabel').textContent = `${c.ratMin.toFixed(1)} – ${c.ratMax.toFixed(1)} ★`;
+    }
+    const ratFill = $('#fltRatFill');
+    if (ratFill) {
+      ratFill.style.left = `${(c.ratMin / 5) * 100}%`;
+      ratFill.style.right = `${100 - (c.ratMax / 5) * 100}%`;
+    }
+
+    // Suwaki Maks. składników i objętości
+    if ($('#fltMaxIngs')) $('#fltMaxIngs').value = String(c.maxIngs);
+    if ($('#fltMaxIngsLabel')) $('#fltMaxIngsLabel').textContent = c.maxIngs >= 10 ? 'Dowolnie' : `≤ ${c.maxIngs} skł.`;
+
+    if ($('#fltMaxVol')) $('#fltMaxVol').value = String(c.maxVol);
+    if ($('#fltMaxVolLabel')) $('#fltMaxVolLabel').textContent = c.maxVol >= 1000 ? 'Dowolnie' : `≤ ${c.maxVol} ml`;
+
+    // Matryca smaków
+    $$('#catTasteMatrix [data-taste]').forEach((btn) => {
+      btn.classList.toggle('active', c.tastes.has(btn.dataset.taste));
+    });
+  }
+
   function populateCatalogFilters() {
     const db = state.db;
     if (!db) return;
     const visDrinks = getVisibleDrinksList();
+
     const baseWrap = $('#catBaseChips');
     if (baseWrap) {
       const baseCounts = new Map();
@@ -815,26 +971,135 @@
       });
       baseWrap.innerHTML = chips.join('');
     }
+
     const cSel = $('#catCountryFilter');
     if (cSel) {
       const cCounts = new Map();
       visDrinks.forEach((d) => cCounts.set(d.country, (cCounts.get(d.country) || 0) + 1));
       const opts = ['<option value="all">Kraj: Wszystkie</option>'];
-      db.countries.forEach((c) => { const cnt = cCounts.get(c.name) || 0; if (cnt > 0) opts.push(`<option value="${esc(c.name)}">${esc(c.name)} (${cnt})</option>`); });
+      db.countries.forEach((c) => {
+        const cnt = cCounts.get(c.name) || 0;
+        if (cnt > 0) opts.push(`<option value="${esc(c.name)}">${esc(c.name)} (${cnt})</option>`);
+      });
       cSel.innerHTML = opts.join('');
       cSel.value = cCounts.has(state.catalog.country) ? state.catalog.country : 'all';
     }
+
     const gSel = $('#catGlassFilter');
+    const gVis = $('#catGlassVisualWrap');
+    const visGlasses = db.glasses.filter((g) => !(state.jokeMode === 'hidden' && classifyGlass(g)));
+
     if (gSel) {
       const opts = ['<option value="all">Szkło: Wszystkie</option>'];
-      db.glasses.forEach((g) => {
-        if (state.jokeMode === 'hidden' && classifyGlass(g)) return;
-        opts.push(`<option value="${esc(g.id)}">${esc(g.name)} (${g.capacity} ml)</option>`);
-      });
+      visGlasses.forEach((g) => opts.push(`<option value="${esc(g.id)}">${esc(g.name)} (${g.capacity} ml)</option>`));
       gSel.innerHTML = opts.join('');
-      if (state.catalog.glass !== 'all' && state.jokeMode === 'hidden' && classifyGlass(db.glassMap.get(state.catalog.glass))) state.catalog.glass = 'all';
+      if (state.catalog.glass !== 'all' && !visGlasses.some((g) => g.id === state.catalog.glass)) {
+        state.catalog.glass = 'all';
+      }
       gSel.value = state.catalog.glass;
     }
+
+    if (gVis) {
+      gVis.innerHTML = [
+        `<button type="button" class="mb-glass-mini-btn ${state.catalog.glass === 'all' ? 'active' : ''}" data-glass-pick="all"><div style="height:40px;display:grid;place-items:center;font-weight:800;font-size:0.75rem;">ALL</div><span>Wszystkie</span></button>`
+      ].concat(visGlasses.map((g) => `
+        <button type="button" class="mb-glass-mini-btn ${state.catalog.glass === g.id ? 'active' : ''}" data-glass-pick="${esc(g.id)}" title="${esc(g.name)} (${g.capacity} ml)">
+          ${window.BarArt.renderGlassMini(g)}
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;">${esc(g.name)}</span>
+        </button>
+      `)).join('');
+    }
+
+    syncRangeSlidersUI();
+  }
+
+  function matchesStyleCollection(drink, styleId) {
+    if (!styleId || styleId === 'all') return true;
+    const score = getDrinkScore(drink);
+    const tags = drink.tags || [];
+
+    switch (styleId) {
+      case 'top':      return score >= 4.4;
+      case 'quick':    return drink.ingredients.length <= 3 && drink.difficulty <= 2;
+      case 'classic':  return tags.includes('klasyk') || tags.includes('iba');
+      case 'tropical': return tags.includes('tropikalny') || tags.includes('tiki') || drink.glassId.includes('tiki') || drink.glassId === 'hurricane' || drink.glassId.includes('kokos') || drink.glassId.includes('ananas');
+      case 'dessert':  return tags.includes('deserowy') || tags.includes('kremowy') || tags.includes('kawowy');
+      case 'shots':    return tags.includes('shot') || tags.includes('warstwowy') || drink.method === 'warstwowy' || drink.glassId === 'shot' || drink.glassId === 'shooter' || drink.glassId === 'szklo_szot_warstwa';
+      case 'festive':  return String(drink.glassId || '').startsWith('szklo_') || tags.some((t) => FESTIVE_TAGS.has(t));
+      case 'zero':     return drink.isZero;
+      case 'risky':    return score > 0 && score < 2.6;
+      default:         return true;
+    }
+  }
+
+  function countDrawerFilters() {
+    const c = state.catalog;
+    let n = 0;
+    if (c.abvMin > 0 || c.abvMax < 70) n++;
+    if (c.ratMin > 0 || c.ratMax < 5) n++;
+    if (c.maxIngs < 10) n++;
+    if (c.maxVol < 1000) n++;
+    if (c.diff !== 'all') n++;
+    if (c.base !== 'all') n++;
+    if (c.tastes.size > 0) n += c.tastes.size;
+    if (c.country !== 'all') n++;
+    if (c.method !== 'all') n++;
+    if (c.glass !== 'all') n++;
+    return n;
+  }
+
+  function renderActiveFilterPills() {
+    const c = state.catalog;
+    const wrap = $('#catActivePills');
+    const badge = $('#catFilterBadge');
+    const drawerCnt = countDrawerFilters();
+
+    if (badge) {
+      badge.textContent = String(drawerCnt);
+      badge.style.display = drawerCnt > 0 ? 'inline-block' : 'none';
+    }
+
+    if (!wrap) return;
+    const pills = [];
+    const addPill = (key, val, label) => {
+      pills.push(`<button type="button" class="mb-active-pill" data-rm-filter="${esc(key)}" data-rm-val="${esc(val || '')}">${esc(label)} ×</button>`);
+    };
+
+    if (c.style !== 'all') addPill('style', '', `Styl: ${(STYLE_META[c.style] || { label: c.style }).label}`);
+    if (c.onlyBar) addPill('onlyBar', '', 'Z mojego barku');
+    if (c.onlyFavs) addPill('onlyFavs', '', 'Tylko ulubione');
+    if (c.abvMin > 0 || c.abvMax < 70) addPill('abv', '', `Moc: ${c.abvMin}–${c.abvMax >= 70 ? '70%+' : `${c.abvMax}%`}`);
+    if (c.ratMin > 0 || c.ratMax < 5) addPill('rat', '', `Ocena: ${c.ratMin.toFixed(1)}–${c.ratMax.toFixed(1)}★`);
+    if (c.maxIngs < 10) addPill('maxIngs', '', `≤ ${c.maxIngs} składników`);
+    if (c.maxVol < 1000) addPill('maxVol', '', `≤ ${c.maxVol} ml`);
+    if (c.diff !== 'all') {
+      const dm = window.BarParser && window.BarParser.DIFF_META[c.diff];
+      addPill('diff', '', `Trudność: ${dm ? dm.label : c.diff}`);
+    }
+    if (c.base !== 'all' && state.db) {
+      const bObj = state.db.bases.find((b) => b.id === c.base);
+      addPill('base', '', `Baza: ${bObj ? bObj.label : c.base}`);
+    }
+    c.tastes.forEach((t) => addPill('taste', t, `Smak: ${TASTE_LABELS[t] || t}`));
+    if (c.country !== 'all') addPill('country', '', `Kraj: ${c.country}`);
+    if (c.method !== 'all') {
+      const ml = c.method === 'no_shaker' ? 'Bez shakera' : (window.BarParser.METHOD_LABELS[c.method] || c.method);
+      addPill('method', '', `Metoda: ${ml}`);
+    }
+    if (c.glass !== 'all' && state.db) {
+      const g = state.db.glassMap.get(c.glass);
+      addPill('glass', '', `Szkło: ${g ? g.name : c.glass}`);
+    }
+
+    if (!pills.length) {
+      wrap.style.display = 'none';
+      wrap.innerHTML = '';
+      return;
+    }
+
+    pills.push('<button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" data-rm-filter="ALL">Wyczyść wszystko</button>');
+    wrap.innerHTML = pills.join('');
+    wrap.style.display = 'flex';
   }
 
   function getFilteredCatalogDrinks() {
@@ -842,27 +1107,48 @@
     if (!db) return [];
     const c = state.catalog;
     const q = window.BarParser.normalizeText(c.search);
+
     const list = getVisibleDrinksList().filter((d) => {
       if (state.zeroMode && !d.isZero) return false;
       if (c.onlyFavs && !state.favorites.has(d.id)) return false;
+      if (c.onlyBar && getDrinkBarStatus(d) !== 0) return false;
+      if (!matchesStyleCollection(d, c.style)) return false;
+
+      if (c.abvMin > 0 && d.abv < c.abvMin) return false;
+      if (c.abvMax < 70 && d.abv > c.abvMax) return false;
+
+      if (c.ratMin > 0 || c.ratMax < 5) {
+        const sc = getDrinkScore(d);
+        if (sc < c.ratMin || sc > c.ratMax) return false;
+      }
+
+      if (c.maxIngs < 10 && d.ingredients.length > c.maxIngs) return false;
+      if (c.maxVol < 1000 && d.liquidMl > c.maxVol) return false;
+
       if (c.diff !== 'all' && String(d.difficulty) !== String(c.diff)) return false;
       if (c.base !== 'all' && d.baseId !== c.base) return false;
       if (c.country !== 'all' && d.country !== c.country) return false;
       if (c.glass !== 'all' && d.glassId !== c.glass) return false;
+
       if (c.method !== 'all') {
         if (c.method === 'no_shaker' && (d.method === 'shaker' || d.method === 'blender')) return false;
         if (c.method !== 'no_shaker' && d.method !== c.method) return false;
       }
-      if (c.taste !== 'all') {
-        const syns = TASTE_SYNONYMS[c.taste] || [c.taste];
-        if (!syns.some((s) => d.tags.includes(s) || d.searchBlob.includes(s))) return false;
+
+      if (c.tastes.size > 0) {
+        for (const tKey of c.tastes) {
+          const syns = TASTE_SYNONYMS[tKey] || [tKey];
+          if (!syns.some((s) => d.tags.includes(s) || d.searchBlob.includes(s))) return false;
+        }
       }
+
       if (q) {
         const terms = q.split(/\s+/).filter(Boolean);
         for (let i = 0; i < terms.length; i++) if (!d.searchBlob.includes(terms[i])) return false;
       }
       return true;
     });
+
     list.sort((a, b) => {
       switch (c.sort) {
         case 'alpha_desc':  return b.name.localeCompare(a.name, 'pl');
@@ -881,39 +1167,147 @@
   }
 
   function renderCatalogGrid() {
-    const grid = $('#catGrid'); const info = $('#catResultsInfo');
+    const grid = $('#catGrid');
+    const info = $('#catResultsInfo');
     if (!grid || !state.db) return;
-    const filtered = getFilteredCatalogDrinks();
-    if (info) {
-      const zeroTag = state.zeroMode ? ' (tryb 0%)' : '';
-      const favTag = state.catalog.onlyFavs ? ' · tylko ulubione' : '';
-      info.textContent = `Wyświetlono ${Math.min(filtered.length, state.catalog.limit)} z ${filtered.length} drinków${zeroTag}${favTag}`;
+
+    grid.classList.toggle('is-compact', state.catalog.density === 'compact');
+    $$('#catDensitySeg [data-density]').forEach((b) => b.classList.toggle('active', b.dataset.density === state.catalog.density));
+    $$('#catStyleRibbon [data-style]').forEach((b) => b.classList.toggle('active', b.dataset.style === state.catalog.style));
+
+    // Subtelne zabarwienie drugiego akcentu tła pod aktywną kolekcję
+    const stMeta = STYLE_META[state.catalog.style];
+    if (stMeta && state.catalog.style !== 'all') {
+      document.documentElement.style.setProperty('--mb-accent-2', stMeta.color);
+    } else {
+      document.documentElement.style.removeProperty('--mb-accent-2');
     }
+
+    renderActiveFilterPills();
+
+    const filtered = getFilteredCatalogDrinks();
+    state.modal.navList = filtered.map((d) => d.id);
+
+    if ($('#catSearchBadge')) $('#catSearchBadge').textContent = String(filtered.length);
+    if ($('#btnApplyFilters')) $('#btnApplyFilters').textContent = `Pokaż wyniki (${filtered.length})`;
+
+    if (info) {
+      const zeroTag = state.zeroMode ? ' · tryb 0%' : '';
+      const favTag = state.catalog.onlyFavs ? ' · tylko ulubione' : '';
+      const barTag = state.catalog.onlyBar ? ' · z mojego barku' : '';
+      info.textContent = `Wyświetlono ${Math.min(filtered.length, state.catalog.limit)} z ${filtered.length} drinków${zeroTag}${favTag}${barTag}`;
+    }
+
     if (!filtered.length) {
-      grid.innerHTML = '<div class="mb-empty" style="grid-column:1/-1;">Brak drinków spełniających wybrane kryteria.</div>';
+      const extraHint = state.catalog.onlyBar && state.barOwned.size === 0
+        ? ' Nie masz jeszcze nic zaznaczonego w Moim Barku.'
+        : ' Spróbuj poluzować suwaki lub wyczyścić aktywne filtry.';
+      grid.innerHTML = `<div class="mb-empty" style="grid-column:1/-1;">Brak drinków spełniających wybrane kryteria.${extraHint}</div>`;
       return;
     }
+
     const slice = filtered.slice(0, state.catalog.limit);
-    let html = slice.map((d) => renderDrinkCard(d)).join('');
+    let html = slice.map((d, idx) => renderDrinkCard(d, null, idx)).join('');
     if (filtered.length > slice.length) {
-      html += `<div style="grid-column:1/-1;display:flex;justify-content:center;padding-top:6px;"><button type="button" class="mb-btn mb-btn-secondary" id="btnCatLoadMore">Pokaż więcej drinków (pozostało ${filtered.length - slice.length})</button></div>`;
+      html += `<div style="grid-column:1/-1;display:flex;justify-content:center;padding-top:8px;"><button type="button" class="mb-btn mb-btn-secondary" id="btnCatLoadMore">Pokaż więcej drinków (pozostało ${filtered.length - slice.length})</button></div>`;
     }
     grid.innerHTML = html;
   }
 
   function resetCatalogFilters() {
-    state.catalog = { search: '', sort: state.catalog.sort, diff: 'all', base: 'all', country: 'all', method: 'all', glass: 'all', taste: 'all', onlyFavs: false, limit: CATALOG_PAGE_SIZE };
+    state.catalog = {
+      search: '',
+      sort: state.catalog.sort,
+      style: 'all',
+      density: state.catalog.density,
+      onlyFavs: false,
+      onlyBar: false,
+      abvMin: 0,
+      abvMax: 70,
+      ratMin: 0,
+      ratMax: 5,
+      maxIngs: 10,
+      maxVol: 1000,
+      diff: 'all',
+      base: 'all',
+      tastes: new Set(),
+      country: 'all',
+      method: 'all',
+      glass: 'all',
+      limit: CATALOG_PAGE_SIZE
+    };
     if ($('#catSearch')) $('#catSearch').value = '';
     if ($('#catCountryFilter')) $('#catCountryFilter').value = 'all';
     if ($('#catMethodFilter')) $('#catMethodFilter').value = 'all';
     if ($('#catGlassFilter')) $('#catGlassFilter').value = 'all';
-    if ($('#catTasteFilter')) $('#catTasteFilter').value = 'all';
     $$('#catDiffChips .mb-chip').forEach((b) => b.classList.toggle('active', b.dataset.diff === 'all'));
     $$('#catBaseChips .mb-chip').forEach((b) => b.classList.toggle('active', b.dataset.base === 'all'));
-    updateGlobalCounters(); renderCatalogGrid();
+    $$('#catGlassVisualWrap [data-glass-pick]').forEach((b) => b.classList.toggle('active', b.dataset.glassPick === 'all'));
+    syncRangeSlidersUI();
+    updateGlobalCounters();
+    renderCatalogGrid();
+  }
+
+  // Animowana ruletka losowania drinka (0.85 s ze zwalniającymi tyknięciami + dźwięk)
+  function runDrinkRoulette(pool) {
+    if (!pool || !pool.length || !state.db) {
+      if (sfx()) sfx().playWarn();
+      showToast('Brak drinków do wylosowania przy obecnych filtrach.', 'warn');
+      return;
+    }
+
+    const winner = pool[Math.floor(Math.random() * pool.length)];
+    if (state.reduceMotion || pool.length === 1) {
+      if (sfx()) sfx().playRouletteWin();
+      openDrinkModal(winner.id);
+      return;
+    }
+
+    const modal = $('#rouletteModal');
+    const glassEl = $('#rouletteGlass');
+    const nameEl = $('#rouletteName');
+    const metaEl = $('#rouletteMeta');
+    if (!modal || !glassEl || !nameEl) {
+      openDrinkModal(winner.id);
+      return;
+    }
+
+    clearTimeout(rouletteTimer);
+    modal.classList.add('open');
+
+    const totalSteps = 11;
+    let step = 0;
+
+    const tick = () => {
+      step++;
+      const isFinal = step >= totalSteps;
+      const picked = isFinal ? winner : pool[Math.floor(Math.random() * pool.length)];
+      const r = getDrinkRating(picked, state.db);
+
+      glassEl.innerHTML = window.BarVisualizer.renderDrinkSvg(picked, state.db, { compact: true });
+      nameEl.textContent = picked.name;
+      if (metaEl) {
+        const scoreTxt = r && !r.empty ? ` · ${r.overall.toFixed(1)}★` : '';
+        metaEl.textContent = `${picked.country} · ${picked.isZero ? '0% ABV' : `${picked.abv.toFixed(1)}% ABV`}${scoreTxt}`;
+      }
+
+      if (!isFinal) {
+        if (sfx()) sfx().playRouletteTick(step / totalSteps);
+        const nextDelay = 52 + Math.pow(step, 1.55) * 9;
+        rouletteTimer = setTimeout(tick, nextDelay);
+      } else {
+        if (sfx()) sfx().playRouletteWin();
+        rouletteTimer = setTimeout(() => {
+          modal.classList.remove('open');
+          openDrinkModal(winner.id);
+        }, 420);
+      }
+    };
+
+    tick();
   }
    // =========================================================================
-  // SEGMENT 2: KREATOR DRINKA (ANIMACJE NALEWANIA + AUTO-ROZMIAR + OCENA LIVE)
+  // SEGMENT 2: KREATOR DRINKA 2.0 (FLAVOR BAR, DORADCA, SHAKER, STIR, AUDIO)
   // =========================================================================
   function snapshotCreator() {
     const cr = state.creator;
@@ -983,7 +1377,7 @@
     return best;
   }
 
-  function pourIngredientInCreator(ingId) {
+  function pourIngredientInCreator(ingId, forcedMl = null) {
     const db = state.db;
     const P = window.BarParser;
     if (!db || !P) return;
@@ -994,11 +1388,17 @@
     const curLiquid = P.calculateMetrics(getCreatorSpec(), db).liquidMl;
 
     let addMl = 40;
-    if (cr.dose === 'fill') {
+    if (typeof forcedMl === 'number' && forcedMl >= 5) {
+      addMl = Math.round(forcedMl);
+    } else if (cr.dose === 'fill') {
       const rem = Math.max(0, curGlass.capacity - (curLiquid + P.getIceDisplacementMl(cr.ice, curGlass.capacity)));
       if (rem >= 10) addMl = Math.round(rem);
       else if (cr.autoScale) addMl = 60;
-      else { showToast('Szklanka jest pełna — włącz Auto-rozmiar szkła lub wybierz większe naczynie.', 'warn'); return; }
+      else {
+        if (sfx()) sfx().playWarn();
+        showToast('Szklanka jest pełna — włącz Auto-rozmiar szkła lub wybierz większe naczynie.', 'warn');
+        return;
+      }
     } else {
       addMl = Math.max(5, parseInt(cr.dose, 10) || 40);
     }
@@ -1019,7 +1419,11 @@
       }
       if (scaled.overflow) {
         const room = Math.max(0, nextGlass.capacity - (curLiquid + P.getIceDisplacementMl(cr.ice, nextGlass.capacity)));
-        if (room < 5) { showToast(`Osiągnięto limit największego naczynia (${nextGlass.name} · ${nextGlass.capacity} ml).`, 'warn'); return; }
+        if (room < 5) {
+          if (sfx()) sfx().playWarn();
+          showToast(`Osiągnięto limit największego naczynia (${nextGlass.name} · ${nextGlass.capacity} ml).`, 'warn');
+          return;
+        }
         addMl = room;
         showToast(`Dolano ostatnie ${addMl} ml do pełnego naczynia (${nextGlass.name}).`, 'warn');
       }
@@ -1027,7 +1431,11 @@
       const disp = P.getIceDisplacementMl(cr.ice, curGlass.capacity);
       if (nextTotalMl + disp > curGlass.capacity) {
         const room = Math.max(0, curGlass.capacity - (curLiquid + disp));
-        if (room < 5) { showToast(`Szklanka ${curGlass.name} (${curGlass.capacity} ml) jest pełna. Włącz „Auto-rozmiar szkła”.`, 'warn'); return; }
+        if (room < 5) {
+          if (sfx()) sfx().playWarn();
+          showToast(`Szklanka ${curGlass.name} (${curGlass.capacity} ml) jest pełna. Włącz „Auto-rozmiar szkła”.`, 'warn');
+          return;
+        }
         addMl = room;
         showToast(`Dopełniono do pełna (+${addMl} ml).`, 'warn');
       }
@@ -1049,13 +1457,23 @@
     const prevFill = nextGlass.capacity > 0 ? Math.min(1, (curLiquid + prevDisp) / nextGlass.capacity) : 0;
     if (scaleMsg) { showScaleNotice(scaleMsg); showToast(scaleMsg, 'ok'); }
 
+    const specAfter = getCreatorSpec();
+    const liveRating = getDrinkRating(specAfter, db);
+    if (cr.showSuggestions) renderCreatorSuggestions();
     renderCreatorMetaAndLists();
-    window.BarVisualizer.animateSinglePour($('#creatorGlassMount'), getCreatorSpec(), db, {
+    if (cr.rightTab === 'ingredients') renderCreatorPicker();
+
+    window.BarVisualizer.animateSinglePour($('#creatorGlassMount'), specAfter, db, {
       prevFillRatio: prevFill,
       color: ingDef.color,
       opacity: ingDef.opacity,
       glassUpgraded,
-      badgeLabel: `+${addMl} ml · ${ingDef.name}`
+      badgeLabel: `+${addMl} ml · ${ingDef.name}`,
+      onDone: () => {
+        if (sfx() && liveRating && !liveRating.empty && (liveRating.isDanger || liveRating.overall >= 4.5)) {
+          sfx().playRating(liveRating.overall, liveRating.isDanger);
+        }
+      }
     });
   }
 
@@ -1067,37 +1485,58 @@
     const nextMl = item.ml + deltaMl;
     if (nextMl <= 0) {
       cr.ingredients.splice(idx, 1);
+      if (sfx()) sfx().playBottlePlace(false);
     } else {
       const P = window.BarParser;
       const totalNext = cr.ingredients.reduce((s, it, i) => s + (i === idx ? nextMl : it.ml), 0);
       if (cr.autoScale) {
         const scaled = P.findAutoScaledGlass(state.db, cr.glassId, totalNext, cr.ice);
-        if (scaled.overflow) { cr.undoStack.pop(); showToast('Brak miejsca w największym naczyniu.', 'warn'); return; }
+        if (scaled.overflow) {
+          cr.undoStack.pop();
+          if (sfx()) sfx().playWarn();
+          showToast('Brak miejsca w największym naczyniu.', 'warn');
+          return;
+        }
         if (scaled.glass && scaled.changed) {
           const oldG = state.db.glassMap.get(cr.glassId);
           cr.glassId = scaled.glass.id;
+          if (sfx()) sfx().playGlassUpgrade();
           showScaleNotice(`Powiększono szkło: ${oldG ? oldG.name : ''} → ${scaled.glass.name} (${scaled.glass.capacity} ml)`);
         }
       } else {
         const g = state.db.glassMap.get(cr.glassId);
         if (totalNext + P.getIceDisplacementMl(cr.ice, g.capacity) > g.capacity) {
           cr.undoStack.pop();
+          if (sfx()) sfx().playWarn();
           showToast('Przekroczono pojemność wybranej szklanki.', 'warn');
           return;
         }
       }
       item.ml = nextMl;
+      if (sfx()) sfx().playClick();
     }
     renderCreatorVisualStatic();
     renderCreatorMetaAndLists();
+    if (cr.showSuggestions) renderCreatorSuggestions();
+    if (cr.rightTab === 'ingredients') renderCreatorPicker();
   }
 
   function toggleCreatorGarnish(gid) {
     const cr = state.creator;
     snapshotCreator();
     const idx = cr.garnishes.indexOf(gid);
-    if (idx >= 0) cr.garnishes.splice(idx, 1);
-    else cr.garnishes.push(gid);
+    const added = idx < 0;
+    if (added) cr.garnishes.push(gid);
+    else cr.garnishes.splice(idx, 1);
+
+    if (sfx()) {
+      if (added) {
+        const gDef = state.db && state.db.garnishMap ? state.db.garnishMap.get(gid) : null;
+        sfx().playGarnish((gDef && (gDef.subgroup || gDef.id)) || gid);
+      } else {
+        sfx().playClick();
+      }
+    }
     renderCreatorVisualStatic();
     renderCreatorMetaAndLists();
     if (cr.rightTab === 'garnishes') renderCreatorPicker();
@@ -1113,6 +1552,7 @@
     cr.ingredients = prev.ingredients;
     cr.garnishes = prev.garnishes;
     showScaleNotice('');
+    if (sfx()) sfx().playClick();
     renderCreatorAll();
   }
 
@@ -1122,9 +1562,29 @@
     snapshotCreator();
     cr.ingredients = [];
     cr.garnishes = [];
+    cr.recommendedIds.clear();
     showScaleNotice('');
+    if (sfx()) sfx().playClear();
     renderCreatorAll();
     showToast('Szklanka została opróżniona.');
+  }
+
+  function shakeCreatorDrink() {
+    if (!state.creator.ingredients.length || !state.db) return;
+    snapshotCreator();
+    state.creator.mode = 'mixed';
+    renderCreatorMetaAndLists();
+    window.BarVisualizer.animateShake($('#creatorGlassMount'), getCreatorSpec(), state.db, {
+      modeOverride: 'mixed',
+      badgeLabel: 'Wstrząśnięto w shakerze!'
+    });
+  }
+
+  function stirCreatorDrink() {
+    if (!state.creator.ingredients.length || !state.db) return;
+    window.BarVisualizer.animateStir($('#creatorGlassMount'), getCreatorSpec(), state.db, {
+      badgeLabel: 'Schłodzono i zamieszano łyżką'
+    });
   }
 
   function loadDrinkIntoCreator(drink) {
@@ -1137,6 +1597,7 @@
     state.creator.garnishes = (drink.garnishes || []).slice();
     closeAllModals();
     switchView('creator');
+    if (sfx()) sfx().playGlassSelect();
     showToast(`Załadowano „${drink.name}” do Kreatora.`, 'ok');
   }
 
@@ -1144,6 +1605,49 @@
     const mount = $('#creatorGlassMount');
     if (!mount || !state.db) return;
     window.BarVisualizer.renderInto(mount, getCreatorSpec(), state.db, { recalc: true });
+  }
+
+  function renderCreatorSuggestions() {
+    const tray = $('#crSuggestTray');
+    const btn = $('#btnCrSuggest');
+    const cr = state.creator;
+    if (btn) btn.classList.toggle('is-active', cr.showSuggestions);
+    if (!tray || !state.db || !window.BarRating) return;
+
+    if (!cr.showSuggestions) {
+      tray.style.display = 'none';
+      cr.recommendedIds.clear();
+      return;
+    }
+
+    const res = window.BarRating.suggestIngredientsForCreator(getCreatorSpec(), state.db, { zeroMode: state.zeroMode });
+    cr.recommendedIds = new Set((res.best || []).map((x) => x.id));
+
+    const bestHtml = (res.best || []).length
+      ? res.best.map((item) => `
+          <button type="button" class="mb-chip" data-cr-suggest-pour="${esc(item.id)}" data-cr-suggest-ml="${item.doseMl}"
+            style="--chip-col:var(--mb-ok);border-color:rgba(52,211,153,0.45);background:rgba(52,211,153,0.1);color:#e2e8f0;"
+            title="${esc(item.reason)} (+${item.doseMl} ml → ~${item.projectedScore.toFixed(1)}★)">
+            <span class="mb-color-swatch" style="background:${esc(item.color)};width:9px;height:9px;"></span>
+            <span>+${esc(item.name)}</span>
+            <strong style="color:var(--mb-ok);">${item.projectedScore.toFixed(1)}★</strong>
+          </button>
+        `).join('')
+      : '<span class="mb-muted-sm">Ten miks jest już bardzo dobrze zbalansowany — spróbuj dodać dekorację!</span>';
+
+    const avoidHtml = (res.avoid || []).length
+      ? `<div class="mb-muted-sm" style="color:#fda4af;">Unikaj tutaj: ${res.avoid.map((a) => `<strong>${esc(a.name)}</strong>`).join(', ')}</div>`
+      : '';
+
+    tray.innerHTML = `
+      <div class="mb-box-head">
+        <span class="mb-box-label" style="color:var(--mb-ok);">Podpowiedzi silnika — kliknij, aby dolać</span>
+        <span class="mb-muted-sm">Prognozowana ocena</span>
+      </div>
+      <div class="mb-chips">${bestHtml}</div>
+      ${avoidHtml}
+    `;
+    tray.style.display = 'flex';
   }
 
   function renderCreatorMetaAndLists() {
@@ -1168,7 +1672,7 @@
     const abvEl = $('#crStatAbv');
     if (abvEl) {
       abvEl.textContent = m.isZero ? '0.0% ABV' : `${m.abv.toFixed(1)}% ABV`;
-      abvEl.style.color = m.isZero ? 'var(--c-zero)' : 'var(--c-alkohol)';
+      abvEl.style.color = abvColor(m.abv);
     }
     if ($('#crStatCount')) $('#crStatCount').textContent = String(cr.ingredients.length);
     const diffEl = $('#crStatDiff');
@@ -1182,15 +1686,32 @@
     if ($('#btnCrSave')) $('#btnCrSave').disabled = !hasAny;
     if ($('#btnCrGenTxt')) $('#btnCrGenTxt').disabled = !hasAny;
     if ($('#btnCrReplay')) $('#btnCrReplay').disabled = !hasAny;
+    if ($('#btnCrShake')) $('#btnCrShake').disabled = !hasAny;
+    if ($('#btnCrStir')) $('#btnCrStir').disabled = !hasAny;
 
     $$('#crModeSeg [data-cr-mode]').forEach((b) => b.classList.toggle('active', b.dataset.crMode === cr.mode));
     $$('#crIceSeg [data-cr-ice]').forEach((b) => b.classList.toggle('active', b.dataset.crIce === cr.ice));
     if ($('#crAutoScale')) $('#crAutoScale').checked = cr.autoScale;
 
-    // Panel oceny na żywo (5 rzędów kategorii + gwiazdki i werdykt)
+    // Flavor Bar (kolorowy pasek profilu smaku w szklance)
+    const liveRating = getDrinkRating(spec, db);
+    const flWrap = $('#crFlavorWrap');
+    const flBar = $('#crFlavorBar');
+    const flLeg = $('#crFlavorLegend');
+    if (flWrap && flBar) {
+      const fp = liveRating && liveRating.flavorProfile ? liveRating.flavorProfile : null;
+      if (hasAny && fp && fp.segments && fp.segments.length) {
+        flWrap.style.display = 'flex';
+        if (flLeg) flLeg.textContent = fp.summary;
+        flBar.innerHTML = fp.segments.map((seg) => `<div class="mb-stacked-seg" style="width:${seg.pct}%;background:${seg.color};" title="${esc(seg.label)}: ${seg.pct}%"></div>`).join('');
+      } else {
+        flWrap.style.display = 'none';
+      }
+    }
+
+    // Panel oceny na żywo (5 kategorii + gwiazdki)
     const ratingMount = $('#crRatingMount');
     if (ratingMount && window.BarRating) {
-      const liveRating = getDrinkRating(spec, db);
       ratingMount.innerHTML = window.BarRating.renderRatingPanel(liveRating, false);
     }
 
@@ -1242,7 +1763,8 @@
 
     $$('#crRightTabs [data-cr-tab]').forEach((b) => b.classList.toggle('active', b.dataset.crTab === tab));
     if ($('#crDoseWrap')) $('#crDoseWrap').style.display = tab === 'ingredients' ? 'flex' : 'none';
-    if ($('#crFilterWrap')) $('#crFilterWrap').style.display = (tab === 'ingredients' || tab === 'garnishes') ? 'flex' : 'none';
+    if ($('#crSuggestTray')) $('#crSuggestTray').style.display = (tab === 'ingredients' && cr.showSuggestions) ? 'flex' : 'none';
+    if ($('#crFilterWrap')) $('#crFilterWrap').style.display = tab === 'saved' ? 'none' : 'flex';
     if ($('#crPickerGrid')) $('#crPickerGrid').style.display = tab === 'saved' ? 'none' : 'grid';
     if ($('#crSavedPane')) $('#crSavedPane').style.display = tab === 'saved' ? 'flex' : 'none';
     $$('#crDoseSeg [data-dose]').forEach((b) => b.classList.toggle('active', b.dataset.dose === String(cr.dose)));
@@ -1262,11 +1784,12 @@
       const items = db.ingredients.filter((ing) => !(state.jokeMode === 'hidden' && classifyIngredient(ing)) && !(state.zeroMode && ing.abv > 0) && (cr.pickerCat === 'all' || ing.category === cr.pickerCat) && (!q || ing.nameNorm.includes(q) || ing.id.includes(q)));
       grid.innerHTML = items.length ? items.map((ing) => {
         const poured = cr.ingredients.reduce((s, x) => s + (x.id === ing.id ? x.ml : 0), 0);
+        const isRec = cr.showSuggestions && cr.recommendedIds.has(ing.id);
         const cls = state.jokeMode === 'marked' ? classifyIngredient(ing) : null;
         const rightMeta = cls === 'danger'
           ? '<span class="mb-tile-flag is-danger">NIE DO PICIA</span>'
-          : (cls === 'joke' ? '<span class="mb-tile-flag is-joke">ŻART</span>' : `<span>${ing.flags.includes('gaz') ? 'GAZ' : ''}</span>`);
-        return `<button type="button" class="mb-pick-tile ${poured > 0 ? 'is-selected' : ''}" data-cr-pour="${esc(ing.id)}" style="--cat-col:${ing.catMeta ? ing.catMeta.color : '#38bdf8'};"><div class="mb-pick-head"><span class="mb-color-swatch" style="background:${esc(ing.color)};"></span><span style="font-size:0.68rem;font-weight:800;color:${ing.abv > 0 ? 'var(--c-alkohol)' : 'var(--c-zero)'};">${ing.abv > 0 ? `${ing.abv}% ABV` : '0%'}</span></div><div class="mb-pick-name">${esc(ing.name)}</div><div class="mb-pick-desc">${esc(ing.desc || (ing.catMeta ? ing.catMeta.label : ''))}</div><div class="mb-pick-meta"><span>${poured > 0 ? `Wlano: ${Math.round(poured)} ml` : (cr.dose === 'fill' ? 'Dopełnij' : `+${cr.dose} ml`)}</span>${rightMeta}</div></button>`;
+          : (cls === 'joke' ? '<span class="mb-tile-flag is-joke">ŻART</span>' : (isRec ? '<span style="color:var(--mb-ok);">PASUJE</span>' : `<span>${ing.flags.includes('gaz') ? 'GAZ' : ''}</span>`));
+        return `<button type="button" class="mb-pick-tile ${poured > 0 ? 'is-selected' : ''} ${isRec ? 'is-recommended' : ''}" data-cr-pour="${esc(ing.id)}" style="--cat-col:${ing.catMeta ? ing.catMeta.color : '#38bdf8'};"><div class="mb-pick-head"><span class="mb-color-swatch" style="background:${esc(ing.color)};"></span><span style="font-size:0.68rem;font-weight:800;color:${ing.abv > 0 ? 'var(--c-alkohol)' : 'var(--c-zero)'};">${ing.abv > 0 ? `${ing.abv}% ABV` : '0%'}</span></div><div class="mb-pick-name">${esc(ing.name)}</div><div class="mb-pick-desc">${esc(ing.desc || (ing.catMeta ? ing.catMeta.label : ''))}</div><div class="mb-pick-meta"><span>${poured > 0 ? `Wlano: ${Math.round(poured)} ml` : (cr.dose === 'fill' ? 'Dopełnij' : `+${cr.dose} ml`)}</span>${rightMeta}</div></button>`;
       }).join('') : `<div class="mb-empty" style="grid-column:1/-1;">Brak pasujących składników${state.zeroMode ? ' (aktywny filtr 0%)' : ''}.</div>`;
       return;
     }
@@ -1291,15 +1814,35 @@
     }
 
     if (tab === 'glass') {
-      const glasses = db.glasses.filter((g) => !(state.jokeMode === 'hidden' && classifyGlass(g)));
-      grid.innerHTML = glasses.map((g) => {
+      if (chips) {
+        const glassGroups = [
+          { id: 'all', label: 'Wszystkie' },
+          { id: 'classic', label: 'Klasyczne barowe', col: '#38bdf8' },
+          { id: 'custom', label: 'Custom & Świąteczne', col: '#f43f5e' },
+          { id: 'joke', label: 'Bekowe / XL', col: '#fbbf24' }
+        ];
+        chips.innerHTML = glassGroups.map((gg) => `<button type="button" class="mb-chip ${cr.pickerCat === gg.id ? 'active' : ''}" data-cr-cat="${gg.id}" ${gg.col ? `style="--chip-col:${gg.col};"` : ''}>${gg.label}</button>`).join('');
+      }
+
+      const glasses = db.glasses.filter((g) => {
+        if (state.jokeMode === 'hidden' && classifyGlass(g)) return false;
+        const isJoke = Boolean(classifyGlass(g));
+        const isCustom = String(g.id || '').startsWith('szklo_');
+        if (cr.pickerCat === 'classic' && (isJoke || isCustom)) return false;
+        if (cr.pickerCat === 'custom' && !isCustom) return false;
+        if (cr.pickerCat === 'joke' && !isJoke) return false;
+        if (q && !norm(`${g.name} ${g.id} ${g.desc}`).includes(q)) return false;
+        return true;
+      });
+
+      grid.innerHTML = glasses.length ? glasses.map((g) => {
         const active = g.id === cr.glassId;
         const cls = state.jokeMode === 'marked' ? classifyGlass(g) : null;
         const leftLabel = cls === 'danger'
           ? '<span class="mb-tile-flag is-danger">ŻART · NIE DO PICIA</span>'
           : (cls === 'joke' ? '<span class="mb-tile-flag is-joke">W FORMIE ŻARTU</span>' : `<span>${g.autoScale ? 'Auto-skala: TAK' : 'Specjalne'}</span>`);
         return `<button type="button" class="mb-pick-tile ${active ? 'is-selected' : ''}" data-cr-glass="${esc(g.id)}" style="--cat-col:${esc(g.accent)};"><div class="mb-pick-head"><div style="width:42px;height:52px;">${window.BarArt.renderGlassMini(g)}</div><span class="mb-tag" style="color:${esc(g.accent)};">${g.capacity} ml</span></div><div class="mb-pick-name">${esc(g.name)}</div><div class="mb-pick-desc">${esc(g.desc)}</div><div class="mb-pick-meta">${leftLabel}<span>${active ? 'AKTYWNE' : ''}</span></div></button>`;
-      }).join('');
+      }).join('') : '<div class="mb-empty" style="grid-column:1/-1;">Brak pasujących szklanek.</div>';
     }
   }
 
@@ -1314,7 +1857,7 @@
           const g = state.db && state.db.glassMap.get(entry.glassId);
           const totalMl = (entry.ingredients || []).reduce((s, i) => s + (Number(i.ml) || 0), 0);
           const r = state.db ? getDrinkRating(entry, state.db) : null;
-          const ratingTxt = r && !r.empty ? ` · <strong style="color:${r.color};">${r.overall.toFixed(1)}/5</strong>` : '';
+          const ratingTxt = r && !r.empty ? ` · <strong style="color:${r.color};">${r.overall.toFixed(1)}★</strong>` : '';
           return `<div class="mb-saved-item"><div style="min-width:0;"><strong style="font-size:0.86rem;display:block;">${esc(entry.name)}</strong><span class="mb-muted-sm">${esc(g ? g.name : entry.glassId)} · ${Math.round(totalMl)} ml · ${entry.ingredients.length} skł.${ratingTxt}</span></div><div class="mb-btn-row"><button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" data-cr-load-saved="${idx}">Wczytaj</button><button type="button" class="mb-btn mb-btn-danger mb-btn-sm" data-cr-del-saved="${idx}">Usuń</button></div></div>`;
         }).join('');
   }
@@ -1346,30 +1889,20 @@
     saveStorage('custom');
     updateGlobalCounters();
     if (state.creator.rightTab === 'saved') renderSavedCustomList();
+    if (sfx()) sfx().playSuccess();
     showToast(`Zapisano autorski przepis „${name}”.`, 'ok');
   }
 
   function renderCreatorAll() {
     renderCreatorVisualStatic();
     renderCreatorMetaAndLists();
+    renderCreatorSuggestions();
     renderCreatorPicker();
   }
 
   // =========================================================================
-  // SEGMENT 3: MÓJ BAREK (DOPASOWANIE + ASYSTENT ZAKUPÓW + SORT PO OCENIE)
+  // SEGMENT 3: MÓJ BAREK 2.0 (KOKPIT, PÓŁKA SVG, DIAGNOSTYKA, MENU IMPREZOWE)
   // =========================================================================
-  function hasIngredientInBar(ingId) {
-    if (state.barOwned.has(ingId)) return true;
-    if (!state.bar.useSubs || !state.db) return false;
-    const def = state.db.ingredientMap.get(ingId);
-    if (def && Array.isArray(def.substitutes) && def.substitutes.some((s) => state.barOwned.has(s))) return true;
-    for (const ownedId of state.barOwned) {
-      const od = state.db.ingredientMap.get(ownedId);
-      if (od && Array.isArray(od.substitutes) && od.substitutes.includes(ingId)) return true;
-    }
-    return false;
-  }
-
   function evaluateBarMatches() {
     const db = state.db;
     const out = { ready: [], miss1: [], miss2: [] };
@@ -1398,6 +1931,7 @@
       else if (missing.length === 1) out.miss1.push({ drink, missing });
       else if (missing.length === 2) out.miss2.push({ drink, missing });
     });
+
     const sorter = (a, b) => {
       const da = a.drink;
       const dbk = b.drink;
@@ -1415,9 +1949,83 @@
     return out;
   }
 
+  function renderBarCockpit(matches) {
+    const db = state.db;
+    if (!db) return;
+
+    // 1. Półka barowa SVG
+    const shelfMount = $('#barShelfMount');
+    if (shelfMount && window.BarVisualizer && typeof window.BarVisualizer.renderBarShelfSvg === 'function') {
+      const ownedObjs = Array.from(state.barOwned)
+        .map((id) => db.ingredientMap.get(id))
+        .filter(Boolean)
+        .sort((a, b) => (a.catMeta ? a.catMeta.order : 9) - (b.catMeta ? b.catMeta.order : 9));
+      shelfMount.innerHTML = window.BarVisualizer.renderBarShelfSvg(ownedObjs, 18);
+    }
+
+    // 2. Struktura kategorii (kolorowy pasek)
+    const structBar = $('#barStructureBar');
+    if (structBar && window.BarRating) {
+      const st = window.BarRating.computeBarStructure(state.barOwned, db);
+      structBar.innerHTML = st.total > 0
+        ? st.categories.filter((c) => c.count > 0).map((c) => `<div class="mb-stacked-seg" style="width:${c.pct}%;background:${c.color};" title="${esc(c.label)}: ${c.count} (${c.pct}%)"></div>`).join('')
+        : '<div class="mb-stacked-seg" style="width:100%;background:rgba(255,255,255,0.06);"></div>';
+    }
+
+    // 3. Diagnostyka silnika i kafelki KPI
+    const visDrinks = getVisibleDrinksList();
+    const diag = window.BarRating
+      ? window.BarRating.diagnoseBar(state.barOwned, matches, visDrinks, db, { zeroMode: state.zeroMode })
+      : { avgReadyScore: 0, coveragePct: 0, cards: [] };
+
+    if ($('#barCoverageLabel')) $('#barCoverageLabel').textContent = `${diag.coveragePct}% bazy gotowe`;
+    if ($('#barKpiReady')) $('#barKpiReady').textContent = String(matches.ready.length);
+    if ($('#barKpiAvg')) $('#barKpiAvg').textContent = diag.avgReadyScore > 0 ? `${diag.avgReadyScore.toFixed(1)}★` : '—';
+    if ($('#barKpiMiss1')) $('#barKpiMiss1').textContent = String(matches.miss1.length);
+    if ($('#barKpiOwned')) $('#barKpiOwned').textContent = String(state.barOwned.size);
+
+    const diagEl = $('#barDiagnostics');
+    if (diagEl) {
+      diagEl.innerHTML = diag.cards.map((card) => `
+        <div class="mb-diag-item" style="--diag-col:${esc(card.color)};">
+          <div class="mb-diag-title">${esc(card.title)}</div>
+          <div class="mb-diag-text">${esc(card.text)}</div>
+        </div>
+      `).join('');
+    }
+  }
+
+  function renderBarInventoryCollapseState() {
+    const box = $('#barInventoryBox');
+    const btn = $('#btnBarToggleEditor');
+    const sum = $('#barOwnedSummary');
+    if (box) box.classList.toggle('is-collapsed', state.bar.collapsed);
+    if (btn) {
+      btn.textContent = state.bar.collapsed ? `Edytuj składniki (${state.barOwned.size})` : 'Zwiń półkę wyboru';
+      btn.setAttribute('aria-expanded', state.bar.collapsed ? 'false' : 'true');
+    }
+
+    if (sum && state.db) {
+      if (!state.bar.collapsed || state.barOwned.size === 0) {
+        sum.style.display = 'none';
+        sum.innerHTML = '';
+      } else {
+        const list = Array.from(state.barOwned).map((id) => state.db.ingredientMap.get(id)).filter(Boolean);
+        sum.innerHTML = list.slice(0, 24).map((ing) => `
+          <button type="button" class="mb-chip active" data-bar-toggle="${esc(ing.id)}" style="--chip-col:${ing.catMeta ? ing.catMeta.color : '#38bdf8'};" title="Kliknij, aby usunąć z barku">
+            <span>${esc(ing.name)} ×</span>
+          </button>
+        `).join('') + (list.length > 24 ? `<span class="mb-tag">+${list.length - 24} więcej</span>` : '');
+        sum.style.display = 'flex';
+      }
+    }
+  }
+
   function renderBarPicker() {
     const db = state.db;
     if (!db) return;
+    renderBarInventoryCollapseState();
+
     const tabsWrap = $('#barCatTabs');
     const grid = $('#barIngGrid');
     const cats = Object.values(window.BarParser.CATEGORY_META).sort((a, b) => a.order - b.order);
@@ -1458,66 +2066,57 @@
     const db = state.db;
     if (!db) return;
     const matches = evaluateBarMatches();
+    renderBarCockpit(matches);
 
     if ($('#barCntReady')) $('#barCntReady').textContent = String(matches.ready.length);
     if ($('#barCntMiss1')) $('#barCntMiss1').textContent = String(matches.miss1.length);
     if ($('#barCntMiss2')) $('#barCntMiss2').textContent = String(matches.miss2.length);
     if ($('#btnBarRandomReady')) $('#btnBarRandomReady').disabled = matches.ready.length === 0;
+    if ($('#btnBarPartyMenu')) $('#btnBarPartyMenu').disabled = matches.ready.length === 0;
     $$('#barResTabs [data-bar-res]').forEach((b) => b.classList.toggle('active', b.dataset.barRes === state.bar.resTab));
+    $$('#barShopFilterSeg [data-shop-flt]').forEach((b) => b.classList.toggle('active', b.dataset.shopFlt === state.bar.shopFilter));
     if ($('#barIgnoreGarnish')) $('#barIgnoreGarnish').checked = state.bar.ignoreGarnish;
     if ($('#barUseSubs')) $('#barUseSubs').checked = state.bar.useSubs;
 
     const shopList = $('#barShoppingList');
-    if (shopList) {
-      const counts = new Map();
-      matches.miss1.forEach(({ missing }) => {
-        const m = missing[0];
-        if (!m || m.isGarnish) return;
-        const def = db.ingredientMap.get(m.id);
-        if (classifyIngredient(def) === 'danger') return;
-        counts.set(m.id, (counts.get(m.id) || 0) + 1);
-      });
-
-      let ranked = Array.from(counts.entries())
-        .map(([id, cnt]) => ({ id, cnt, ing: db.ingredientMap.get(id), isDirectUnlock: true }))
-        .filter((x) => x.ing)
-        .sort((a, b) => b.cnt - a.cnt);
-
-      if (!ranked.length) {
-        const freq = new Map();
-        getVisibleDrinksList().forEach((d) => {
-          if (state.zeroMode && !d.isZero) return;
-          d.ingredients.forEach((row) => {
-            if (!state.barOwned.has(row.id)) {
-              const def = db.ingredientMap.get(row.id);
-              if (classifyIngredient(def) === 'danger') return;
-              freq.set(row.id, (freq.get(row.id) || 0) + 1);
-            }
-          });
-        });
-        ranked = Array.from(freq.entries())
-          .map(([id, cnt]) => ({ id, cnt, ing: db.ingredientMap.get(id), isDirectUnlock: false }))
-          .filter((x) => x.ing)
-          .sort((a, b) => b.cnt - a.cnt);
-      }
-
-      const top = ranked.slice(0, 6);
+    if (shopList && window.BarRating) {
+      const top = window.BarRating.rankShoppingRecommendations(
+        matches, state.barOwned, getVisibleDrinksList(), db,
+        { zeroMode: state.zeroMode, filterMode: state.bar.shopFilter }
+      );
       shopList.innerHTML = top.length
-        ? top.map((item) => `<button type="button" class="mb-shop-chip" data-shop-add="${esc(item.id)}"><span class="mb-color-swatch" style="background:${esc(item.ing.color)};width:10px;height:10px;"></span><span>${esc(item.ing.name)}</span><span class="mb-shop-badge">${item.isDirectUnlock ? `+${item.cnt} gotowych` : `w ${item.cnt} drinkach`}</span></button>`).join('')
-        : '<span class="mb-muted-sm">Masz już niemal pełny barek — większość drinków jest gotowa!</span>';
+        ? top.map((item) => `
+            <button type="button" class="mb-shop-card" data-shop-add="${esc(item.id)}">
+              <div class="mb-shop-top">
+                <span class="mb-shop-name">
+                  <span class="mb-color-swatch" style="background:${esc(item.ing.color)};width:10px;height:10px;"></span>
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.ing.name)}</span>
+                </span>
+                <span class="mb-shop-badge">${item.isDirectUnlock ? `+${item.cnt} gotowych` : `w ${item.cnt} dr.`}</span>
+              </div>
+              <div class="mb-shop-bar"><div class="mb-shop-bar-fill" style="width:${item.roiPct}%;"></div></div>
+              <div class="mb-vol-head" style="font-size:0.68rem;">
+                <span>${item.ing.abv > 0 ? `${item.ing.abv}% ABV` : '0% bezalkoholowy'}</span>
+                <strong style="color:#fbbf24;">śr. ${item.avgScore.toFixed(1)}★</strong>
+              </div>
+            </button>
+          `).join('')
+        : '<div class="mb-empty-sm" style="grid-column:1/-1;">Brak rekomendacji w tym filtrze — masz już świetne pokrycie bazy!</div>';
     }
 
     const grid = $('#barResultsGrid');
     if (!grid) return;
     const activeList = matches[state.bar.resTab] || [];
+    state.modal.navList = activeList.map((e) => e.drink.id);
+
     if (!activeList.length) {
       const hint = state.barOwned.size === 0
-        ? 'Zaznacz powyżej składniki, które masz w kuchni lub kliknij jeden z szybkich zestawów (np. „+ Podstawy z kuchni”).'
-        : 'Brak drinków w tej zakładce. Sprawdź „Brakuje 1 składnika” lub dodaj produkt z Asystenta zakupów.';
+        ? 'Zaznacz powyżej składniki, które masz w domu lub kliknij jeden z szybkich zestawów (np. „+ Polski Sklep” albo „+ Kuchnia”).'
+        : 'Brak drinków w tej zakładce. Sprawdź „Brakuje 1 składnika” lub kliknij produkt z Asystenta zakupów.';
       grid.innerHTML = `<div class="mb-empty" style="grid-column:1/-1;">${hint}</div>`;
       return;
     }
-    grid.innerHTML = activeList.slice(0, 80).map((entry) => renderDrinkCard(entry.drink, entry)).join('');
+    grid.innerHTML = activeList.slice(0, 80).map((entry, idx) => renderDrinkCard(entry.drink, entry, idx)).join('');
   }
 
   function renderBarAll() {
@@ -1525,8 +2124,68 @@
     renderBarResultsAndShopping();
   }
 
+  // Generator Menu Imprezowego (z gotowych drinków w Moim Barku)
+  function openPartyMenuModal() {
+    if (!state.db) return;
+    const ready = evaluateBarMatches().ready
+      .slice()
+      .sort((a, b) => getDrinkScore(b.drink) - getDrinkScore(a.drink));
+
+    if (!ready.length) {
+      if (sfx()) sfx().playWarn();
+      showToast('Dodaj najpierw składniki do Mojego Barku.', 'warn');
+      return;
+    }
+
+    const topMenu = ready.slice(0, 30);
+    if ($('#pmSubtitle')) {
+      $('#pmSubtitle').textContent = `Gotowych drinków na teraz: ${ready.length} (pokazano top ${topMenu.length} wg oceny silnika)`;
+    }
+    const grid = $('#pmGrid');
+    if (grid) {
+      grid.innerHTML = topMenu.map(({ drink }) => {
+        const r = getDrinkRating(drink, state.db);
+        const ings = drink.ingredients.map((row) => {
+          const d = state.db.ingredientMap.get(row.id);
+          return d ? d.name : row.id;
+        }).join(', ');
+        return `
+          <div class="mb-pm-item">
+            <div class="mb-pm-top">
+              <span class="mb-pm-name">${esc(drink.name)}</span>
+              <span class="mb-tag" style="color:${r ? r.color : '#38bdf8'};">${r ? `${r.overall.toFixed(1)}★` : ''} · ${drink.isZero ? '0%' : `${drink.abv.toFixed(0)}%`}</span>
+            </div>
+            <div class="mb-pm-ing">${esc(ings)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const modal = $('#partyMenuModal');
+    if (modal) modal.classList.add('open');
+    if (sfx()) sfx().playSuccess();
+  }
+
+  function copyPartyMenuText() {
+    if (!state.db) return;
+    const ready = evaluateBarMatches().ready
+      .slice()
+      .sort((a, b) => getDrinkScore(b.drink) - getDrinkScore(a.drink))
+      .slice(0, 25);
+    if (!ready.length) return;
+
+    const lines = ['=== MENU DOMOWEGO BARU (MECEPY BAR) ===', ''];
+    ready.forEach(({ drink }, i) => {
+      const r = getDrinkRating(drink, state.db);
+      const ings = drink.ingredients.map((row) => (state.db.ingredientMap.get(row.id) || { name: row.id }).name).join(', ');
+      lines.push(`${i + 1}. ${drink.name} [${drink.isZero ? '0%' : `${drink.abv.toFixed(1)}% ABV`}${r ? ` · ${r.overall.toFixed(1)}/5` : ''}]`);
+      lines.push(`   Skład: ${ings}`);
+    });
+    copyToClipboard(lines.join('\n'), 'Skopiowano kartę Menu Imprezowego do schowka!');
+  }
+
   // =========================================================================
-  // MODALE: SZCZEGÓŁY DRINKA (Z PANELEM 5 OCEN), GENERATOR .TXT I OFFLINE
+  // MODALE 2.0: SZCZEGÓŁY DRINKA (←/→, VOLUME BAR, + MAM TO), TXT I OFFLINE
   // =========================================================================
   function getPortionMultiplier(drink) {
     const p = state.modal.portion;
@@ -1534,17 +2193,34 @@
     return Math.max(1, Number(p) || 1);
   }
 
-  function openDrinkModal(drinkId) {
+  function openDrinkModal(drinkId, silent = false) {
     const db = state.db;
     if (!db) return;
     const drink = db.drinkMap.get(drinkId);
     if (!drink) return;
+
     state.modal.drink = drink;
     state.modal.showLayers = false;
     state.modal.portion = '1';
+    state.modal.navIndex = state.modal.navList.indexOf(drinkId);
+
     renderDrinkModal();
     const m = $('#drinkModal');
     if (m) m.classList.add('open');
+    if (!silent && sfx()) sfx().playGlassSelect();
+  }
+
+  function stepDrinkModal(delta) {
+    const list = state.modal.navList || [];
+    if (list.length < 2) return;
+    let nextIdx = state.modal.navIndex + delta;
+    if (nextIdx < 0) nextIdx = list.length - 1;
+    if (nextIdx >= list.length) nextIdx = 0;
+    const nextId = list[nextIdx];
+    if (nextId) {
+      if (sfx()) sfx().playTabSwitch();
+      openDrinkModal(nextId, true);
+    }
   }
 
   function renderDrinkModal() {
@@ -1554,6 +2230,10 @@
     const mult = getPortionMultiplier(drink);
     const isFav = state.favorites.has(drink.id);
     const diffCol = drink.diffMeta ? drink.diffMeta.color : '#38bdf8';
+
+    const hasNav = (state.modal.navList || []).length > 1 && state.modal.navIndex >= 0;
+    if ($('#btnDmPrev')) $('#btnDmPrev').style.display = hasNav ? 'grid' : 'none';
+    if ($('#btnDmNext')) $('#btnDmNext').style.display = hasNav ? 'grid' : 'none';
 
     if ($('#dmTitle')) $('#dmTitle').textContent = drink.name;
     if ($('#dmBadges')) {
@@ -1580,8 +2260,14 @@
       toggleBtn.classList.toggle('is-active', state.modal.showLayers);
     }
 
+    const breakdown = window.BarVisualizer.buildLayerBreakdown(drink, db, mult);
+    const volBar = $('#dmVolumeBar');
+    if (volBar) {
+      volBar.innerHTML = breakdown.map((r) => `<div class="mb-stacked-seg" style="width:${r.pct}%;background:${esc(r.color)};" title="${esc(r.name)}: ${r.ml} ml (${r.pct}%)"></div>`).join('');
+    }
+
     if ($('#dmLayerLegend')) {
-      $('#dmLayerLegend').innerHTML = window.BarVisualizer.buildLayerBreakdown(drink, db, mult).map((r) => `
+      $('#dmLayerLegend').innerHTML = breakdown.map((r) => `
         <div class="mb-legend-row">
           <span style="display:inline-flex;align-items:center;gap:7px;">
             <span class="mb-color-swatch" style="background:${esc(r.color)};width:10px;height:10px;"></span>
@@ -1594,13 +2280,12 @@
 
     if ($('#dmMetrics')) {
       $('#dmMetrics').innerHTML = `
-        <div class="mb-metric-tile"><span>Moc drinka</span><strong style="color:${drink.isZero ? 'var(--c-zero)' : 'var(--c-alkohol)'};">${drink.abv.toFixed(1)}% ABV</strong></div>
+        <div class="mb-metric-tile"><span>Moc drinka</span><strong style="color:${abvColor(drink.abv)};">${drink.abv.toFixed(1)}% ABV</strong></div>
         <div class="mb-metric-tile"><span>Objętość</span><strong>${Math.round(drink.liquidMl * mult)} ml</strong></div>
         <div class="mb-metric-tile"><span>Szkło i lód</span><strong style="font-size:0.78rem;">${esc(state.modal.portion === 'pitcher' ? 'Dzbanek 1 L' : drink.glassName)}</strong></div>
       `;
     }
 
-    // Szczegółowy panel 5 kategorii ocen w Modalu
     const dmRatingMount = $('#dmRatingMount');
     if (dmRatingMount && window.BarRating) {
       const rating = getDrinkRating(drink, db);
@@ -1620,11 +2305,12 @@
               <span style="font-weight:700;">${esc(def ? def.name : row.id)}</span>
               ${def && def.abv > 0 ? `<span class="mb-muted-sm">(${def.abv}%)</span>` : ''}
             </span>
-            <span style="display:inline-flex;align-items:center;gap:8px;flex-shrink:0;">
+            <span style="display:inline-flex;align-items:center;gap:7px;flex-shrink:0;">
               <strong style="font-variant-numeric:tabular-nums;">${Math.round(row.ml * mult)} ml</strong>
-              <span style="width:15px;height:15px;color:${have ? 'var(--mb-ok)' : 'var(--mb-danger)'};" title="${have ? 'Masz w Moim Barku' : 'Brak w Moim Barku'}">
-                ${window.BarArt.renderIcon(have ? 'check' : 'cross')}
-              </span>
+              ${have
+                ? `<span style="width:15px;height:15px;color:var(--mb-ok);" title="Masz w Moim Barku">${window.BarArt.renderIcon('check')}</span>`
+                : `<button type="button" class="mb-dm-quick-add" data-dm-add-bar="${esc(row.id)}" title="Dodaj ten składnik do Mojego Barku">+ Mam</button>`
+              }
             </span>
           </div>
         `;
@@ -1675,6 +2361,7 @@
     refreshTxtGeneratorOutput();
     const mEl = $('#txtGenModal');
     if (mEl) mEl.classList.add('open');
+    if (sfx()) sfx().playClick();
   }
 
   function refreshTxtGeneratorOutput() {
@@ -1697,12 +2384,14 @@
   }
 
   function openOfflineModal(customMsg = '') {
+    closeSettingsPopover();
     if (customMsg && $('#offlineMsg')) $('#offlineMsg').textContent = customMsg;
     const m = $('#offlineModal');
     if (m) m.classList.add('open');
   }
 
   function closeAllModals() {
+    clearTimeout(rouletteTimer);
     if ($('#dmVisualMount')) window.BarVisualizer.stopPlayback($('#dmVisualMount'));
     $$('.mb-modal-backdrop.open').forEach((m) => m.classList.remove('open'));
   }
@@ -1733,14 +2422,22 @@
   }
 
   // =========================================================================
-  // OBSŁUGA ZDARZEŃ
+  // OBSŁUGA ZDARZEŃ I SKRÓTÓW KLAWISZOWYCH
   // =========================================================================
   function bindEvents() {
+    // Globalne kliknięcia delegowane
     document.addEventListener('click', (e) => {
-      if (e.target.closest('#btnOpenRulesSettings')) { openRulesModal(2); return; }
+      if (!e.target.closest('.mb-popover-wrap')) closeSettingsPopover();
+
+      if (e.target.closest('#btnOpenRulesSettings') || e.target.closest('#btnPopRules')) {
+        closeSettingsPopover();
+        if (sfx()) sfx().playClick();
+        openRulesModal(2);
+        return;
+      }
 
       const navBtn = e.target.closest('[data-view]');
-      if (navBtn && (navBtn.classList.contains('mb-nav-btn') || navBtn.classList.contains('mb-bnav-btn') || navBtn.id === 'btnHudBar')) {
+      if (navBtn && (navBtn.classList.contains('mb-nav-btn') || navBtn.classList.contains('mb-bnav-btn'))) {
         switchView(navBtn.dataset.view);
         return;
       }
@@ -1749,11 +2446,12 @@
       if (favMini) {
         e.stopPropagation();
         const id = favMini.dataset.favToggle;
-        if (state.favorites.has(id)) state.favorites.delete(id);
-        else state.favorites.add(id);
+        const added = !state.favorites.has(id);
+        if (added) state.favorites.add(id); else state.favorites.delete(id);
+        if (sfx()) sfx().playFav(added);
         saveStorage('favs');
         updateGlobalCounters();
-        favMini.classList.toggle('is-fav', state.favorites.has(id));
+        favMini.classList.toggle('is-fav', added);
         if (state.catalog.onlyFavs && state.view === 'catalog') renderCatalogGrid();
         return;
       }
@@ -1762,30 +2460,67 @@
       if (card) { openDrinkModal(card.dataset.openDrink); return; }
 
       if (e.target.closest('#btnCatLoadMore')) {
+        if (sfx()) sfx().playClick();
         state.catalog.limit += CATALOG_PAGE_SIZE;
         renderCatalogGrid();
       }
     });
 
+    // HUD: 0%, Dźwięk, Motyw, Ulubione, Ustawienia
     if ($('#btnZeroMode')) {
       $('#btnZeroMode').addEventListener('click', () => {
         state.zeroMode = !state.zeroMode;
         state.catalog.limit = CATALOG_PAGE_SIZE;
+        if (sfx()) sfx().playToggle(state.zeroMode);
         saveStorage('prefs');
         updateGlobalCounters();
         renderCatalogGrid();
-        if (state.view === 'creator') renderCreatorPicker();
+        if (state.view === 'creator') { renderCreatorSuggestions(); renderCreatorPicker(); }
         if (state.view === 'bar') renderBarAll();
         showToast(state.zeroMode ? 'Włączono tryb: Tylko bezalkoholowe 0%.' : 'Wyłączono filtr 0% — pokazano pełną bazę.');
       });
     }
 
+    if ($('#btnSoundToggle')) {
+      $('#btnSoundToggle').addEventListener('click', () => {
+        const sound = sfx();
+        if (!sound) return;
+        const next = !sound.isEnabled();
+        sound.setEnabled(next);
+        syncSoundUI();
+        showToast(next ? 'Dźwięki barowe włączone.' : 'Dźwięki barowe wyciszone.');
+      });
+    }
+
+    if ($('#prefSoundVol')) {
+      $('#prefSoundVol').addEventListener('input', (e) => {
+        const pct = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0));
+        if ($('#prefSoundVolVal')) $('#prefSoundVolVal').textContent = `${pct}%`;
+        if (sfx()) {
+          sfx().setVolume(pct / 100);
+          sfx().playSliderTick(pct / 100);
+        }
+      });
+    }
+
+    if ($('#prefReduceMotion')) {
+      $('#prefReduceMotion').addEventListener('change', (e) => {
+        state.reduceMotion = e.target.checked;
+        applyReduceMotion();
+        saveStorage('prefs');
+        if (sfx()) sfx().playToggle(state.reduceMotion);
+      });
+    }
+
+    if ($('#btnHudSettings')) $('#btnHudSettings').addEventListener('click', toggleSettingsPopover);
+
     if ($('#btnThemeSync')) {
       $('#btnThemeSync').addEventListener('click', () => {
         state.themeSync = !state.themeSync;
+        if (sfx()) sfx().playToggle(state.themeSync);
         saveStorage('prefs');
         applyBarThemeSync(true);
-        showToast(state.themeSync ? 'Włączono motyw ze strony głównej.' : 'Wyłączono motyw — przywrócono czysty wygląd.');
+        showToast(state.themeSync ? 'Włączono motyw ze strony głównej.' : 'Wyłączono motyw — aktywny styl Obsidian Bar.');
       });
     }
 
@@ -1793,7 +2528,8 @@
       $('#btnHudFavs').addEventListener('click', () => {
         state.catalog.onlyFavs = !state.catalog.onlyFavs;
         state.catalog.limit = CATALOG_PAGE_SIZE;
-        switchView('catalog');
+        if (sfx()) sfx().playClick();
+        switchView('catalog', true);
         updateGlobalCounters();
         renderCatalogGrid();
       });
@@ -1801,38 +2537,161 @@
 
     if ($('#btnReloadTxt')) $('#btnReloadTxt').addEventListener('click', () => openOfflineModal());
 
-    // Katalog
+    // Katalog 2.0: Wyszukiwarka, Sticky Bar, Kolekcje, Szuflada i Suwaki
     if ($('#catSearch')) {
       $('#catSearch').addEventListener('input', (e) => {
         state.catalog.search = e.target.value;
         state.catalog.limit = CATALOG_PAGE_SIZE;
         clearTimeout(catSearchTimer);
-        catSearchTimer = setTimeout(renderCatalogGrid, 140);
+        catSearchTimer = setTimeout(renderCatalogGrid, 130);
       });
     }
-    if ($('#catSort')) $('#catSort').addEventListener('change', (e) => { state.catalog.sort = e.target.value; renderCatalogGrid(); });
-    if ($('#btnCatResetFilters')) $('#btnCatResetFilters').addEventListener('click', resetCatalogFilters);
+    if ($('#catSort')) {
+      $('#catSort').addEventListener('change', (e) => {
+        state.catalog.sort = e.target.value;
+        if (sfx()) sfx().playClick();
+        renderCatalogGrid();
+      });
+    }
+    if ($('#catDensitySeg')) {
+      $('#catDensitySeg').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-density]');
+        if (!b) return;
+        state.catalog.density = b.dataset.density;
+        if (sfx()) sfx().playClick();
+        saveStorage('prefs');
+        renderCatalogGrid();
+      });
+    }
+    if ($('#catStyleRibbon')) {
+      $('#catStyleRibbon').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-style]');
+        if (!b) return;
+        state.catalog.style = b.dataset.style;
+        state.catalog.limit = CATALOG_PAGE_SIZE;
+        if (sfx()) sfx().playTabSwitch();
+        renderCatalogGrid();
+      });
+    }
+    if ($('#btnCatOnlyBar')) {
+      $('#btnCatOnlyBar').addEventListener('click', () => {
+        state.catalog.onlyBar = !state.catalog.onlyBar;
+        state.catalog.limit = CATALOG_PAGE_SIZE;
+        if (sfx()) sfx().playToggle(state.catalog.onlyBar);
+        updateGlobalCounters();
+        renderCatalogGrid();
+      });
+    }
     if ($('#btnToggleFavFilter')) {
       $('#btnToggleFavFilter').addEventListener('click', () => {
         state.catalog.onlyFavs = !state.catalog.onlyFavs;
         state.catalog.limit = CATALOG_PAGE_SIZE;
+        if (sfx()) sfx().playToggle(state.catalog.onlyFavs);
         updateGlobalCounters();
         renderCatalogGrid();
       });
     }
     if ($('#btnRandomCatalog')) {
-      $('#btnRandomCatalog').addEventListener('click', () => {
-        const list = getFilteredCatalogDrinks();
-        if (!list.length) { showToast('Brak drinków do wylosowania przy obecnych filtrach.', 'warn'); return; }
-        openDrinkModal(list[Math.floor(Math.random() * list.length)].id);
+      $('#btnRandomCatalog').addEventListener('click', () => runDrinkRoulette(getFilteredCatalogDrinks()));
+    }
+
+    // Szuflada filtrów
+    if ($('#btnOpenFilters')) $('#btnOpenFilters').addEventListener('click', openFilterDrawer);
+    if ($('#btnCloseFilters')) $('#btnCloseFilters').addEventListener('click', () => closeFilterDrawer());
+    if ($('#btnApplyFilters')) $('#btnApplyFilters').addEventListener('click', () => closeFilterDrawer());
+    if ($('#catFilterBackdrop')) $('#catFilterBackdrop').addEventListener('click', () => closeFilterDrawer());
+    if ($('#btnCatResetFilters')) {
+      $('#btnCatResetFilters').addEventListener('click', () => {
+        if (sfx()) sfx().playClick();
+        resetCatalogFilters();
       });
     }
+
+    // Usuwanie aktywnych pigułek filtrów
+    if ($('#catActivePills')) {
+      $('#catActivePills').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-rm-filter]');
+        if (!b) return;
+        if (sfx()) sfx().playClick();
+        const key = b.dataset.rmFilter;
+        const val = b.dataset.rmVal;
+        const c = state.catalog;
+        if (key === 'ALL') { resetCatalogFilters(); return; }
+        if (key === 'style') c.style = 'all';
+        else if (key === 'onlyBar') c.onlyBar = false;
+        else if (key === 'onlyFavs') c.onlyFavs = false;
+        else if (key === 'abv') { c.abvMin = 0; c.abvMax = 70; }
+        else if (key === 'rat') { c.ratMin = 0; c.ratMax = 5; }
+        else if (key === 'maxIngs') c.maxIngs = 10;
+        else if (key === 'maxVol') c.maxVol = 1000;
+        else if (key === 'diff') { c.diff = 'all'; $$('#catDiffChips .mb-chip').forEach((el) => el.classList.toggle('active', el.dataset.diff === 'all')); }
+        else if (key === 'base') { c.base = 'all'; $$('#catBaseChips .mb-chip').forEach((el) => el.classList.toggle('active', el.dataset.base === 'all')); }
+        else if (key === 'taste') c.tastes.delete(val);
+        else if (key === 'country') { c.country = 'all'; if ($('#catCountryFilter')) $('#catCountryFilter').value = 'all'; }
+        else if (key === 'method') { c.method = 'all'; if ($('#catMethodFilter')) $('#catMethodFilter').value = 'all'; }
+        else if (key === 'glass') {
+          c.glass = 'all';
+          if ($('#catGlassFilter')) $('#catGlassFilter').value = 'all';
+          $$('#catGlassVisualWrap [data-glass-pick]').forEach((el) => el.classList.toggle('active', el.dataset.glassPick === 'all'));
+        }
+        c.limit = CATALOG_PAGE_SIZE;
+        syncRangeSlidersUI();
+        updateGlobalCounters();
+        renderCatalogGrid();
+      });
+    }
+
+    // Suwaki w szufladzie
+    const onAbvSlide = (isMin) => (e) => {
+      const v = parseInt(e.target.value, 10) || 0;
+      if (isMin) state.catalog.abvMin = Math.min(v, state.catalog.abvMax);
+      else state.catalog.abvMax = Math.max(v, state.catalog.abvMin);
+      state.catalog.limit = CATALOG_PAGE_SIZE;
+      if (sfx()) sfx().playSliderTick(v / 70);
+      syncRangeSlidersUI();
+      renderCatalogGrid();
+    };
+    if ($('#fltAbvMin')) $('#fltAbvMin').addEventListener('input', onAbvSlide(true));
+    if ($('#fltAbvMax')) $('#fltAbvMax').addEventListener('input', onAbvSlide(false));
+
+    const onRatSlide = (isMin) => (e) => {
+      const v = Math.round((parseFloat(e.target.value) || 0) * 10) / 10;
+      if (isMin) state.catalog.ratMin = Math.min(v, state.catalog.ratMax);
+      else state.catalog.ratMax = Math.max(v, state.catalog.ratMin);
+      state.catalog.limit = CATALOG_PAGE_SIZE;
+      if (sfx()) sfx().playSliderTick(v / 5);
+      syncRangeSlidersUI();
+      renderCatalogGrid();
+    };
+    if ($('#fltRatMin')) $('#fltRatMin').addEventListener('input', onRatSlide(true));
+    if ($('#fltRatMax')) $('#fltRatMax').addEventListener('input', onRatSlide(false));
+
+    if ($('#fltMaxIngs')) {
+      $('#fltMaxIngs').addEventListener('input', (e) => {
+        state.catalog.maxIngs = parseInt(e.target.value, 10) || 10;
+        state.catalog.limit = CATALOG_PAGE_SIZE;
+        if (sfx()) sfx().playSliderTick(state.catalog.maxIngs / 10);
+        syncRangeSlidersUI();
+        renderCatalogGrid();
+      });
+    }
+    if ($('#fltMaxVol')) {
+      $('#fltMaxVol').addEventListener('input', (e) => {
+        state.catalog.maxVol = parseInt(e.target.value, 10) || 1000;
+        state.catalog.limit = CATALOG_PAGE_SIZE;
+        if (sfx()) sfx().playSliderTick(state.catalog.maxVol / 1000);
+        syncRangeSlidersUI();
+        renderCatalogGrid();
+      });
+    }
+
     if ($('#catDiffChips')) {
       $('#catDiffChips').addEventListener('click', (e) => {
         const b = e.target.closest('[data-diff]');
         if (!b) return;
         state.catalog.diff = b.dataset.diff;
         state.catalog.limit = CATALOG_PAGE_SIZE;
+        if (sfx()) sfx().playClick();
         $$('#catDiffChips .mb-chip').forEach((el) => el.classList.toggle('active', el.dataset.diff === state.catalog.diff));
         renderCatalogGrid();
       });
@@ -1843,26 +2702,57 @@
         if (!b) return;
         state.catalog.base = b.dataset.base;
         state.catalog.limit = CATALOG_PAGE_SIZE;
+        if (sfx()) sfx().playClick();
         $$('#catBaseChips .mb-chip').forEach((el) => el.classList.toggle('active', el.dataset.base === state.catalog.base));
         renderCatalogGrid();
       });
     }
-    ['#catCountryFilter', '#catMethodFilter', '#catGlassFilter', '#catTasteFilter'].forEach((sel) => {
+    if ($('#catTasteMatrix')) {
+      $('#catTasteMatrix').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-taste]');
+        if (!b) return;
+        const key = b.dataset.taste;
+        if (state.catalog.tastes.has(key)) state.catalog.tastes.delete(key);
+        else state.catalog.tastes.add(key);
+        state.catalog.limit = CATALOG_PAGE_SIZE;
+        if (sfx()) sfx().playClick();
+        syncRangeSlidersUI();
+        renderCatalogGrid();
+      });
+    }
+    if ($('#catGlassVisualWrap')) {
+      $('#catGlassVisualWrap').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-glass-pick]');
+        if (!b) return;
+        state.catalog.glass = b.dataset.glassPick;
+        state.catalog.limit = CATALOG_PAGE_SIZE;
+        if ($('#catGlassFilter')) $('#catGlassFilter').value = state.catalog.glass;
+        $$('#catGlassVisualWrap [data-glass-pick]').forEach((el) => el.classList.toggle('active', el.dataset.glassPick === state.catalog.glass));
+        if (sfx()) sfx().playGlassSelect();
+        renderCatalogGrid();
+      });
+    }
+    ['#catCountryFilter', '#catMethodFilter', '#catGlassFilter'].forEach((sel) => {
       const el = $(sel);
       if (!el) return;
       el.addEventListener('change', () => {
         if (sel === '#catCountryFilter') state.catalog.country = el.value;
         else if (sel === '#catMethodFilter') state.catalog.method = el.value;
-        else if (sel === '#catGlassFilter') state.catalog.glass = el.value;
-        else state.catalog.taste = el.value;
+        else {
+          state.catalog.glass = el.value;
+          $$('#catGlassVisualWrap [data-glass-pick]').forEach((b) => b.classList.toggle('active', b.dataset.glassPick === state.catalog.glass));
+        }
         state.catalog.limit = CATALOG_PAGE_SIZE;
+        if (sfx()) sfx().playClick();
         renderCatalogGrid();
       });
     });
 
-    // Kreator
+    // Kreator 2.0
     if ($('#btnCrUndo')) $('#btnCrUndo').addEventListener('click', undoCreator);
     if ($('#btnCrClear')) $('#btnCrClear').addEventListener('click', clearCreator);
+    if ($('#btnCrShake')) $('#btnCrShake').addEventListener('click', shakeCreatorDrink);
+    if ($('#btnCrStir')) $('#btnCrStir').addEventListener('click', stirCreatorDrink);
     if ($('#btnCrSave')) $('#btnCrSave').addEventListener('click', saveCurrentCreatorDrink);
     if ($('#btnCrGenTxt')) $('#btnCrGenTxt').addEventListener('click', openTxtGeneratorModal);
     if ($('#btnCrReplay')) {
@@ -1870,11 +2760,28 @@
         if (state.creator.ingredients.length && state.db) window.BarVisualizer.playStepByStep($('#creatorGlassMount'), getCreatorSpec(), state.db);
       });
     }
+    if ($('#btnCrSuggest')) {
+      $('#btnCrSuggest').addEventListener('click', () => {
+        state.creator.showSuggestions = !state.creator.showSuggestions;
+        if (sfx()) sfx().playToggle(state.creator.showSuggestions);
+        renderCreatorSuggestions();
+        if (state.creator.rightTab === 'ingredients') renderCreatorPicker();
+      });
+    }
+    if ($('#crSuggestTray')) {
+      $('#crSuggestTray').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-cr-suggest-pour]');
+        if (!b) return;
+        const ml = parseInt(b.dataset.crSuggestMl, 10) || null;
+        pourIngredientInCreator(b.dataset.crSuggestPour, ml);
+      });
+    }
     if ($('#crModeSeg')) {
       $('#crModeSeg').addEventListener('click', (e) => {
         const b = e.target.closest('[data-cr-mode]');
         if (!b) return;
         state.creator.mode = b.dataset.crMode;
+        if (sfx()) sfx().playClick();
         renderCreatorVisualStatic();
         renderCreatorMetaAndLists();
       });
@@ -1885,6 +2792,7 @@
         if (!b || !state.db) return;
         snapshotCreator();
         state.creator.ice = b.dataset.crIce;
+        if (sfx()) sfx().playIce(state.creator.ice);
         if (state.creator.autoScale && state.creator.ingredients.length) {
           const totalMl = state.creator.ingredients.reduce((s, i) => s + i.ml, 0);
           const scaled = window.BarParser.findAutoScaledGlass(state.db, state.creator.glassId, totalMl, state.creator.ice);
@@ -1898,7 +2806,13 @@
         renderCreatorMetaAndLists();
       });
     }
-    if ($('#crAutoScale')) $('#crAutoScale').addEventListener('change', (e) => { state.creator.autoScale = e.target.checked; saveStorage('prefs'); });
+    if ($('#crAutoScale')) {
+      $('#crAutoScale').addEventListener('change', (e) => {
+        state.creator.autoScale = e.target.checked;
+        if (sfx()) sfx().playToggle(state.creator.autoScale);
+        saveStorage('prefs');
+      });
+    }
     if ($('#crRightTabs')) {
       $('#crRightTabs').addEventListener('click', (e) => {
         const b = e.target.closest('[data-cr-tab]');
@@ -1907,6 +2821,7 @@
         state.creator.pickerCat = 'all';
         state.creator.pickerSearch = '';
         if ($('#crPickerSearch')) $('#crPickerSearch').value = '';
+        if (sfx()) sfx().playTabSwitch();
         renderCreatorPicker();
       });
     }
@@ -1915,6 +2830,7 @@
         const b = e.target.closest('[data-dose]');
         if (!b) return;
         state.creator.dose = b.dataset.dose;
+        if (sfx()) sfx().playClick();
         renderCreatorPicker();
       });
     }
@@ -1930,6 +2846,7 @@
         const b = e.target.closest('[data-cr-cat]');
         if (!b) return;
         state.creator.pickerCat = b.dataset.crCat;
+        if (sfx()) sfx().playClick();
         renderCreatorPicker();
       });
     }
@@ -1944,6 +2861,7 @@
           snapshotCreator();
           state.creator.glassId = gl.dataset.crGlass;
           showScaleNotice('');
+          if (sfx()) sfx().playGlassSelect();
           renderCreatorVisualStatic();
           renderCreatorMetaAndLists();
           renderCreatorPicker();
@@ -1967,7 +2885,13 @@
         const l = e.target.closest('[data-cr-load-saved]');
         if (l) { const it = state.customDrinks[Number(l.dataset.crLoadSaved)]; if (it) loadDrinkIntoCreator(it); return; }
         const d = e.target.closest('[data-cr-del-saved]');
-        if (d) { state.customDrinks.splice(Number(d.dataset.crDelSaved), 1); saveStorage('custom'); updateGlobalCounters(); renderSavedCustomList(); }
+        if (d) {
+          state.customDrinks.splice(Number(d.dataset.crDelSaved), 1);
+          if (sfx()) sfx().playClick();
+          saveStorage('custom');
+          updateGlobalCounters();
+          renderSavedCustomList();
+        }
       });
     }
     if ($('#btnExportAllCustom')) {
@@ -1976,11 +2900,35 @@
         const lines = ['# === MOJE AUTORSKIE DRINKI (wklej do sekcji [DRINKI] w biblioteka.txt) ==='];
         state.customDrinks.forEach((d) => lines.push(window.BarParser.formatDrinkLine(d)));
         downloadTextFile('moje-drinki.txt', lines.join('\n') + '\n');
+        if (sfx()) sfx().playSuccess();
         showToast('Pobrano plik moje-drinki.txt.', 'ok');
       });
     }
 
-    // Mój Barek
+    // Mój Barek 2.0
+    if ($('#btnBarToggleEditor')) {
+      $('#btnBarToggleEditor').addEventListener('click', () => {
+        state.bar.collapsed = !state.bar.collapsed;
+        if (sfx()) sfx().playClick();
+        saveStorage('prefs');
+        renderBarInventoryCollapseState();
+      });
+    }
+    if ($('#btnBarPartyMenu')) $('#btnBarPartyMenu').addEventListener('click', openPartyMenuModal);
+    if ($('#btnClosePartyModal')) $('#btnClosePartyModal').addEventListener('click', closeAllModals);
+    if ($('#btnPmCopy')) $('#btnPmCopy').addEventListener('click', copyPartyMenuText);
+
+    if ($('#barOwnedSummary')) {
+      $('#barOwnedSummary').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-bar-toggle]');
+        if (!b) return;
+        state.barOwned.delete(b.dataset.barToggle);
+        if (sfx()) sfx().playBottlePlace(false);
+        saveStorage('bar');
+        updateGlobalCounters();
+        renderBarAll();
+      });
+    }
     if ($('#barPresets')) {
       $('#barPresets').addEventListener('click', (e) => {
         const b = e.target.closest('[data-bar-preset]');
@@ -1989,26 +2937,28 @@
         (BAR_PRESETS[b.dataset.barPreset] || []).forEach((id) => {
           if (state.db.ingredientMap.has(id) && !state.barOwned.has(id)) { state.barOwned.add(id); added++; }
         });
+        if (sfx()) added > 0 ? sfx().playSuccess() : sfx().playClick();
         saveStorage('bar');
         updateGlobalCounters();
         renderBarAll();
-        showToast(added > 0 ? `Dodano ${added} składników do Mojego Barku.` : 'Wszystkie składniki z tego zestawu są już zaznaczone.', 'ok');
+        showToast(added > 0 ? `Dodano ${added} składników na półkę.` : 'Wszystkie składniki z tego zestawu są już zaznaczone.', 'ok');
       });
     }
     if ($('#btnBarClear')) {
       $('#btnBarClear').addEventListener('click', () => {
         state.barOwned.clear();
         state.barGarnishes.clear();
+        if (sfx()) sfx().playClear();
         saveStorage('bar');
         updateGlobalCounters();
         renderBarAll();
-        showToast('Wyczyszczono zawartość Mojego Barku.');
+        showToast('Wyczyszczono półkę Mojego Barku.');
       });
     }
     if ($('#btnBarRandomReady')) {
       $('#btnBarRandomReady').addEventListener('click', () => {
-        const r = evaluateBarMatches().ready;
-        if (r.length) openDrinkModal(r[Math.floor(Math.random() * r.length)].drink.id);
+        const ready = evaluateBarMatches().ready.map((e) => e.drink);
+        runDrinkRoulette(ready);
       });
     }
     if ($('#barSearch')) {
@@ -2017,12 +2967,23 @@
         clearTimeout(barSearchTimer);
         barSearchTimer = setTimeout(renderBarPicker, 110);
       });
+      // Enter w wyszukiwarce Mojego Barku od razu dodaje/przełącza pierwszy widoczny wynik
+      $('#barSearch').addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const firstTile = $('#barIngGrid [data-bar-toggle], #barIngGrid [data-bar-toggle-garn]');
+        if (firstTile) {
+          e.preventDefault();
+          firstTile.click();
+          $('#barSearch').select();
+        }
+      });
     }
     if ($('#barCatTabs')) {
       $('#barCatTabs').addEventListener('click', (e) => {
         const b = e.target.closest('[data-bar-cat]');
         if (!b) return;
         state.bar.cat = b.dataset.barCat;
+        if (sfx()) sfx().playClick();
         renderBarPicker();
       });
     }
@@ -2031,16 +2992,33 @@
         const i = e.target.closest('[data-bar-toggle]');
         if (i) {
           const id = i.dataset.barToggle;
-          if (state.barOwned.has(id)) state.barOwned.delete(id); else state.barOwned.add(id);
-          saveStorage('bar'); updateGlobalCounters(); renderBarAll();
+          const added = !state.barOwned.has(id);
+          if (added) state.barOwned.add(id); else state.barOwned.delete(id);
+          if (sfx()) sfx().playBottlePlace(added);
+          saveStorage('bar');
+          updateGlobalCounters();
+          renderBarAll();
           return;
         }
         const g = e.target.closest('[data-bar-toggle-garn]');
         if (g) {
           const id = g.dataset.barToggleGarn;
-          if (state.barGarnishes.has(id)) state.barGarnishes.delete(id); else state.barGarnishes.add(id);
-          saveStorage('bar'); updateGlobalCounters(); renderBarAll();
+          const added = !state.barGarnishes.has(id);
+          if (added) state.barGarnishes.add(id); else state.barGarnishes.delete(id);
+          if (sfx()) added ? sfx().playGarnish(id) : sfx().playClick();
+          saveStorage('bar');
+          updateGlobalCounters();
+          renderBarAll();
         }
+      });
+    }
+    if ($('#barShopFilterSeg')) {
+      $('#barShopFilterSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-shop-flt]');
+        if (!b) return;
+        state.bar.shopFilter = b.dataset.shopFlt;
+        if (sfx()) sfx().playClick();
+        renderBarResultsAndShopping();
       });
     }
     if ($('#barShoppingList')) {
@@ -2049,41 +3027,79 @@
         if (!b || !state.db) return;
         const id = b.dataset.shopAdd;
         state.barOwned.add(id);
+        if (sfx()) sfx().playBottlePlace(true);
         saveStorage('bar');
         updateGlobalCounters();
         renderBarAll();
         const def = state.db.ingredientMap.get(id);
-        showToast(`Dodano „${def ? def.name : id}” do Mojego Barku.`, 'ok');
+        showToast(`Dodano „${def ? def.name : id}” na półkę Mojego Barku.`, 'ok');
       });
     }
-    if ($('#barIgnoreGarnish')) $('#barIgnoreGarnish').addEventListener('change', (e) => { state.bar.ignoreGarnish = e.target.checked; saveStorage('prefs'); renderBarResultsAndShopping(); });
-    if ($('#barUseSubs')) $('#barUseSubs').addEventListener('change', (e) => { state.bar.useSubs = e.target.checked; saveStorage('prefs'); renderBarResultsAndShopping(); });
+    if ($('#barIgnoreGarnish')) {
+      $('#barIgnoreGarnish').addEventListener('change', (e) => {
+        state.bar.ignoreGarnish = e.target.checked;
+        if (sfx()) sfx().playToggle(state.bar.ignoreGarnish);
+        saveStorage('prefs');
+        renderBarResultsAndShopping();
+      });
+    }
+    if ($('#barUseSubs')) {
+      $('#barUseSubs').addEventListener('change', (e) => {
+        state.bar.useSubs = e.target.checked;
+        if (sfx()) sfx().playToggle(state.bar.useSubs);
+        saveStorage('prefs');
+        renderBarResultsAndShopping();
+      });
+    }
     if ($('#barResTabs')) {
       $('#barResTabs').addEventListener('click', (e) => {
         const b = e.target.closest('[data-bar-res]');
         if (!b) return;
         state.bar.resTab = b.dataset.barRes;
+        if (sfx()) sfx().playTabSwitch();
         renderBarResultsAndShopping();
       });
     }
-    if ($('#barResultSort')) $('#barResultSort').addEventListener('change', (e) => { state.bar.sort = e.target.value; renderBarResultsAndShopping(); });
+    if ($('#barResultSort')) {
+      $('#barResultSort').addEventListener('change', (e) => {
+        state.bar.sort = e.target.value;
+        if (sfx()) sfx().playClick();
+        renderBarResultsAndShopping();
+      });
+    }
 
-    // Modale
+    // Modale + Przewijanie ←/→ + Szybkie "+ Mam"
     if ($('#btnCloseDrinkModal')) $('#btnCloseDrinkModal').addEventListener('click', closeAllModals);
     if ($('#btnCloseTxtModal')) $('#btnCloseTxtModal').addEventListener('click', closeAllModals);
     if ($('#btnCloseOfflineModal')) $('#btnCloseOfflineModal').addEventListener('click', closeAllModals);
+    if ($('#btnDmPrev')) $('#btnDmPrev').addEventListener('click', () => stepDrinkModal(-1));
+    if ($('#btnDmNext')) $('#btnDmNext').addEventListener('click', () => stepDrinkModal(1));
     $$('.mb-modal-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd) closeAllModals(); }));
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      const rulesBd = document.getElementById('mbRulesBackdrop');
-      if (rulesBd && rulesBd.classList.contains('open') && state.rulesAccepted) {
-        rulesBd.classList.remove('open');
-        return;
-      }
-      closeAllModals();
-    });
 
-    if ($('#btnDmToggleLayers')) $('#btnDmToggleLayers').addEventListener('click', () => { state.modal.showLayers = !state.modal.showLayers; renderDrinkModal(); });
+    if ($('#dmIngList')) {
+      $('#dmIngList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-dm-add-bar]');
+        if (!btn || !state.db) return;
+        const id = btn.dataset.dmAddBar;
+        state.barOwned.add(id);
+        if (sfx()) sfx().playBottlePlace(true);
+        saveStorage('bar');
+        updateGlobalCounters();
+        renderDrinkModal();
+        if (state.view === 'bar') renderBarAll();
+        else if (state.view === 'catalog') renderCatalogGrid();
+        const def = state.db.ingredientMap.get(id);
+        showToast(`Dodano „${def ? def.name : id}” do Mojego Barku.`, 'ok');
+      });
+    }
+
+    if ($('#btnDmToggleLayers')) {
+      $('#btnDmToggleLayers').addEventListener('click', () => {
+        state.modal.showLayers = !state.modal.showLayers;
+        if (sfx()) sfx().playClick();
+        renderDrinkModal();
+      });
+    }
     if ($('#btnDmPourAnim')) {
       $('#btnDmPourAnim').addEventListener('click', () => {
         const drink = state.modal.drink;
@@ -2101,6 +3117,7 @@
         const b = e.target.closest('[data-portion]');
         if (!b) return;
         state.modal.portion = b.dataset.portion;
+        if (sfx()) sfx().playClick();
         renderDrinkModal();
       });
     }
@@ -2108,7 +3125,9 @@
       $('#btnDmFav').addEventListener('click', () => {
         const d = state.modal.drink;
         if (!d) return;
-        if (state.favorites.has(d.id)) state.favorites.delete(d.id); else state.favorites.add(d.id);
+        const added = !state.favorites.has(d.id);
+        if (added) state.favorites.add(d.id); else state.favorites.delete(d.id);
+        if (sfx()) sfx().playFav(added);
         saveStorage('favs');
         updateGlobalCounters();
         renderDrinkModal();
@@ -2124,11 +3143,16 @@
         const missing = d.ingredients
           .filter((r) => !hasIngredientInBar(r.id))
           .map((r) => `- ${(state.db.ingredientMap.get(r.id) || { name: r.id }).name} (${Math.round(r.ml * mult)} ml)`);
-        if (!missing.length) { showToast('Masz już wszystkie składniki tego drinka w Moim Barku!', 'ok'); return; }
+        if (!missing.length) {
+          if (sfx()) sfx().playSuccess();
+          showToast('Masz już wszystkie składniki tego drinka w Moim Barku!', 'ok');
+          return;
+        }
         copyToClipboard(`Lista zakupów na ${d.name}:\n${missing.join('\n')}`, 'Skopiowano listę brakujących składników.');
       });
     }
 
+    // Generator .TXT
     ['#tgName', '#tgCountry', '#tgDiff', '#tgMethod', '#tgTags', '#tgInstructions'].forEach((sel) => {
       const el = $(sel);
       if (el) { el.addEventListener('input', refreshTxtGeneratorOutput); el.addEventListener('change', refreshTxtGeneratorOutput); }
@@ -2147,10 +3171,12 @@
         applyJokeModeToApp();
         closeAllModals();
         switchView('catalog');
+        if (sfx()) sfx().playSuccess();
         showToast(`Dodano „${parsed.name}” do Katalogu w tej sesji.`, 'ok');
       });
     }
 
+    // Wczytywanie pliku .TXT offline
     if ($('#btnOfflinePick') && $('#offlineFileInput')) {
       $('#btnOfflinePick').addEventListener('click', () => $('#offlineFileInput').click());
       $('#offlineFileInput').addEventListener('change', (e) => {
@@ -2162,6 +3188,7 @@
             const db = window.BarParser.parseLibraryText(String(reader.result || ''));
             if (!db.drinks.length && !db.ingredients.length) { showToast('Plik nie zawiera sekcji [SKLADNIKI] ani [DRINKI].', 'error'); return; }
             closeAllModals();
+            if (sfx()) sfx().playSuccess();
             applyLoadedDatabase(db, file.name);
           } catch (err) { showToast(`Błąd parsowania pliku: ${err.message}`, 'error'); }
         };
@@ -2169,22 +3196,88 @@
         e.target.value = '';
       });
     }
+
+    // Skróty klawiszowe na PC (/, Ctrl+K, R, ←/→, Esc)
+    document.addEventListener('keydown', (e) => {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+
+      if (e.key === 'Escape') {
+        const rulesBd = document.getElementById('mbRulesBackdrop');
+        if (rulesBd && rulesBd.classList.contains('open') && state.rulesAccepted) {
+          rulesBd.classList.remove('open');
+          return;
+        }
+        closeSettingsPopover();
+        closeFilterDrawer();
+        closeAllModals();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        closeAllModals();
+        closeFilterDrawer(true);
+        switchView('catalog', true);
+        if ($('#catSearch')) { $('#catSearch').focus(); $('#catSearch').select(); }
+        return;
+      }
+
+      const drinkModalOpen = $('#drinkModal') && $('#drinkModal').classList.contains('open');
+      if (drinkModalOpen && !isTyping) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); stepDrinkModal(-1); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); stepDrinkModal(1); return; }
+      }
+
+      if (isTyping || e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === '/' && !drinkModalOpen) {
+        e.preventDefault();
+        closeFilterDrawer(true);
+        switchView('catalog', true);
+        if ($('#catSearch')) { $('#catSearch').focus(); $('#catSearch').select(); }
+        return;
+      }
+
+      if (e.key.toLowerCase() === 'r' && !drinkModalOpen && !$('#catFilterDrawer').classList.contains('open')) {
+        if (state.view === 'catalog') {
+          e.preventDefault();
+          runDrinkRoulette(getFilteredCatalogDrinks());
+        } else if (state.view === 'bar') {
+          const ready = evaluateBarMatches().ready.map((x) => x.drink);
+          if (ready.length) {
+            e.preventDefault();
+            runDrinkRoulette(ready);
+          }
+        }
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      requestAnimationFrame(updateTopNavIndicator);
+    }, { passive: true });
   }
 
   // =========================================================================
-  // INICJALIZACJA
+  // INICJALIZACJA APLIKACJI 2.0
   // =========================================================================
   function init() {
     injectDynamicStyles();
     loadStorage();
+    applyReduceMotion();
+    syncSoundUI();
     ensureFooterControls();
     applyBarThemeSync(false);
     bindEvents();
     updateGlobalCounters();
+    syncRangeSlidersUI();
     bootLibrary();
 
     window.addEventListener('load', () => {
-      setTimeout(() => applyBarThemeSync(false), 60);
+      setTimeout(() => {
+        applyBarThemeSync(false);
+        updateTopNavIndicator();
+      }, 70);
     }, { once: true });
 
     if (!state.rulesAccepted) openRulesModal(1);
@@ -2198,6 +3291,8 @@
     switchView,
     openDrinkModal,
     openRulesModal,
+    openFilterDrawer,
+    closeFilterDrawer,
     setJokeMode: (mode) => {
       if (['plain', 'marked', 'hidden'].includes(mode)) {
         state.jokeMode = mode;
