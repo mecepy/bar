@@ -1,5 +1,6 @@
 /* ==========================================================================
    MECEPY BAR — Główny Kontroler Aplikacji (Katalog, Kreator, Mój Barek, Motywy)
+   + Automatyczny detektor pozycji żartobliwych i niezdatnych do picia
    Eksport globalny: window.MecepyBar
    Zależności: window.BarParser, window.BarArt, window.BarVisualizer
    ========================================================================== */
@@ -54,6 +55,27 @@
     neon:      { color: '#22d3ee', label: 'Motyw: Neon' },
     gold:      { color: '#fbbf24', label: 'Motyw: Złoty' }
   });
+
+  // --- AUTOMATYCZNY DETEKTOR POZYCJI ŻARTOBLIWYCH I NIEZDATNYCH DO PICIA ---
+  const WARN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.6 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+
+  const NON_POTABLE_TAGS = new Set([
+    'nie_do_picia', 'niedopicia', 'toxic', 'trucizna', 'chemia', 'warsztat', 'garaz'
+  ]);
+
+  const JOKE_TAGS = new Set([
+    'beka', 'absurd', 'zart', 'mem', 'meme', 'troll', 'prank', 'satyra', 'bekowy'
+  ]);
+
+  // Wykrywa chemię, paliwa, płyny techniczne/czyszczące i nie-spożywcze przedmioty/naczynia
+  const NON_POTABLE_ING_RE = /(benzyn|paliw|ropa\b|diesel[_\s]?on|1\.9\s*tdi|olej[_\s]?(silnik|naped|przekladn|hamulc|maszyn)|5w30|10w40|naft\w*|rozpuszczaln|rozcienczaln|terpentyn|aceton|denaturat|metanol|borygo|glikol|chlodnic|spryskiwacz|hamulcow|towot|smar\b|piana[_\s]?aktywn|wybielacz|domestos|chlor\w*|detergent|kret do rur|odkamieniacz|zmywacz|plyn do (naczyn|mycia|prania|plukania|podlog|szyb)|kwas (siark|soln|akumulator|azot)|farb[aey]|lakier|klej\b|cement|zapraw|gips|tynk|wd[\s-]?40|odrdzew|silikon|szampon|mydl|zel pod prysznic|pasta do zeb|perfum|dezodorant|antyperspirant|spirytus salicylow|woda utlenion|jodyn|woda[_\s]?basen|kaluz|sciek|trucizn|toksyczn|niezdatn|nie do picia|nie do spozycia|wylacznie wirtualn|myjni)/i;
+
+  const NON_POTABLE_VESSEL_RE = /(wydech|tlumik|kalosz|gumiak|trampek|kapec|kask|kanist|kubik|\bibc\b|basen|wiadr|konewk|butelk[ai]?[_\s]?pet|opon|felg|toalet|kibel|klozet|wann|betoniark|taczk|akwarium|doniczk|popielniczk|miska dla psa|kuwet|nocnik|cystern|szamb|rynn|beczk[ai]?\s*200|zbiornik\s*1000)/i;
+
+  const NON_POTABLE_GARNISH_RE = /(cygar|kiep|papieros|niedopal|popiol|klucz[_\s]?10|klucz plask|srub|nakretk|gwozdz|zapalk|rekawiczk|kaczuszk|kolo[_\s]?ratunk|smar[_\s]?rim|ze smaru|rdza|rdzy|bateri|skarpet|szmat|gabk|szczotk|papier toalet|kabel|drut|blach|pilnik|mlotek)/i;
+
+  // Wykrywa żarty kulinarne, memy i absurdalne (ale niekoniecznie chemiczne) kombinacje
+  const JOKE_ITEM_RE = /(spirytus|bimber|taniewino|amarena|jabol|krople[_\s]?zoladk|woda[_\s]?po[_\s]?ogork|woda[_\s]?po[_\s]?parow|woda[_\s]?z[_\s]?kapust|sok z kiszonej kapust|kranowk|woda[_\s]?z[_\s]?kranu|rosol|kostka[_\s]?rosol|maggi|veget|majonez|keczup|ketchup|musztard|kefir|maslank|zurek|bigos|sledz|kabanos|parowk|boczek|kielbas|pasztet|guma[_\s]?balon|zelki|zbrodni|absurd|beka|zart|troll|prank|satyr|sloik[_\s]?po[_\s]?ogork|sloik[_\s]?po[_\s]?musztard|musztardowk|termos[_\s]?budowlan|studencki budzet|cebula[_\s]?plaster|surowej cebuli)/i;
 
   // --- STAN APLIKACJI ---
   const state = {
@@ -128,6 +150,13 @@
       .replace(/'/g, '&#39;');
   }
 
+  function norm(str) {
+    if (window.BarParser && typeof window.BarParser.normalizeText === 'function') {
+      return window.BarParser.normalizeText(str);
+    }
+    return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+  }
+
   function showToast(msg, type = 'info') {
     const host = $('#mbToastHost');
     if (!host) return;
@@ -177,6 +206,254 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  // --- WSTRZYKIWANIE STYLI I STOPKI DLA DYSKRETNYCH OSTRZEŻEŃ ---
+  function injectSafetyStyles() {
+    if (document.getElementById('mbSafetyNoticeStyles')) return;
+    const style = document.createElement('style');
+    style.id = 'mbSafetyNoticeStyles';
+    style.textContent = `
+      .mb-joke-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        align-self: flex-start;
+        padding: 2px 7px;
+        border-radius: 6px;
+        font-size: 0.64rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: #cbd5e1;
+        background: rgba(148, 163, 184, 0.08);
+        border: 1px dashed rgba(148, 163, 184, 0.28);
+        opacity: 0.86;
+      }
+      .mb-joke-pill.is-danger {
+        color: #fca5a5;
+        background: rgba(248, 113, 113, 0.09);
+        border-color: rgba(248, 113, 113, 0.36);
+      }
+      .mb-joke-pill svg {
+        width: 11px;
+        height: 11px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+      .mb-joke-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        margin-top: 8px;
+        padding: 7px 10px;
+        border-radius: 9px;
+        background: rgba(148, 163, 184, 0.06);
+        border: 1px dashed rgba(148, 163, 184, 0.25);
+        color: var(--mb-text-muted, #94a3b8);
+        font-size: 0.71rem;
+        line-height: 1.45;
+      }
+      .mb-joke-note.is-danger {
+        background: rgba(248, 113, 113, 0.07);
+        border-color: rgba(248, 113, 113, 0.34);
+        color: #fda4af;
+      }
+      .mb-joke-note svg {
+        width: 13px;
+        height: 13px;
+        margin-top: 1px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+      .mb-tile-flag {
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        opacity: 0.85;
+      }
+      .mb-tile-flag.is-danger { color: #fca5a5; }
+      .mb-tile-flag.is-joke   { color: #94a3b8; }
+      .mb-footer-note {
+        display: block;
+        margin-top: 5px;
+        font-size: 0.67rem;
+        color: var(--mb-text-muted, #64748b);
+        opacity: 0.74;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function ensureFooterDisclaimer() {
+    const footer = document.querySelector('.mb-footer');
+    if (!footer || footer.querySelector('.mb-footer-note')) return;
+    const note = document.createElement('span');
+    note.className = 'mb-footer-note';
+    note.textContent = 'Pozycje humorystyczne i absurdalne umieszczono wyłącznie w formie żartu — w rzeczywistości nie będą dobre w smaku, a część z nich jest całkowicie niezdatna do picia.';
+    footer.appendChild(note);
+  }
+
+  // --- SILNIK AUTOMATYCZNEJ KLASYFIKACJI SKŁADNIKÓW, NACZYŃ, DODATKÓW I DRINKÓW ---
+  function classifyIngredient(ing) {
+    if (!ing) return null;
+    const blob = norm(`${ing.id || ''} ${ing.name || ''} ${ing.desc || ''} ${(ing.flags || []).join(' ')}`);
+    if (NON_POTABLE_ING_RE.test(blob)) return 'danger';
+    if (JOKE_ITEM_RE.test(blob) || Number(ing.abv) >= 75) return 'joke';
+    return null;
+  }
+
+  function classifyGlass(glass) {
+    if (!glass) return null;
+    const blob = norm(`${glass.id || ''} ${glass.svgType || ''} ${glass.name || ''} ${glass.desc || ''}`);
+    if (NON_POTABLE_VESSEL_RE.test(blob)) return 'danger';
+    if (JOKE_ITEM_RE.test(blob) || Number(glass.capacity) > 2000) return 'joke';
+    return null;
+  }
+
+  function classifyGarnish(garnish) {
+    if (!garnish) return null;
+    const sub = norm(garnish.subgroup || '');
+    const blob = norm(`${garnish.id || ''} ${garnish.svgType || ''} ${garnish.name || ''} ${garnish.desc || ''}`);
+    if (NON_POTABLE_GARNISH_RE.test(blob) || NON_POTABLE_ING_RE.test(blob)) return 'danger';
+    if (sub === 'beka' || sub === 'absurd' || sub === 'warsztat' || JOKE_ITEM_RE.test(blob)) return 'joke';
+    return null;
+  }
+
+  function analyzeDrinkNotice(spec, db) {
+    if (!spec) return null;
+
+    let nonPotable = false;
+    let joke = false;
+    const reasons = [];
+
+    const opts = spec.options || {};
+    if (opts.nie_do_picia || opts.toxic || opts.niedopicia) {
+      nonPotable = true;
+      reasons.push('oznaczenie w pliku');
+    }
+    if (opts.beka || opts.zart || opts.joke || opts.absurd) {
+      joke = true;
+    }
+
+    // 1. Tagi drinka
+    const tags = Array.isArray(spec.tags) ? spec.tags : [];
+    for (let i = 0; i < tags.length; i++) {
+      const tg = norm(tags[i]);
+      if (NON_POTABLE_TAGS.has(tg)) {
+        nonPotable = true;
+        reasons.push(`tag: ${tags[i]}`);
+      } else if (JOKE_TAGS.has(tg)) {
+        joke = true;
+      }
+    }
+
+    // 2. Nazwa i instrukcja drinka (łapie przyszłe dopiski nawet bez tagów)
+    if (spec.name || spec.instructions) {
+      const drinkBlob = norm(`${spec.name || ''} ${spec.instructions || ''}`);
+      if (NON_POTABLE_ING_RE.test(drinkBlob) || NON_POTABLE_VESSEL_RE.test(drinkBlob)) {
+        nonPotable = true;
+      } else if (JOKE_ITEM_RE.test(drinkBlob)) {
+        joke = true;
+      }
+    }
+
+    // 3. Szkło / naczynie
+    const glassDef = db && db.glassMap ? db.glassMap.get(spec.glassId) : { id: spec.glassId };
+    const gLvl = classifyGlass(glassDef || { id: spec.glassId });
+    if (gLvl === 'danger') {
+      nonPotable = true;
+      if (glassDef && glassDef.name) reasons.push(glassDef.name);
+    } else if (gLvl === 'joke') {
+      joke = true;
+    }
+
+    // 4. Składniki
+    const ings = Array.isArray(spec.ingredients) ? spec.ingredients : [];
+    for (let i = 0; i < ings.length; i++) {
+      const def = (db && db.ingredientMap ? db.ingredientMap.get(ings[i].id) : null) || { id: ings[i].id };
+      const lvl = classifyIngredient(def);
+      if (lvl === 'danger') {
+        nonPotable = true;
+        if (def.name) reasons.push(def.name);
+      } else if (lvl === 'joke') {
+        joke = true;
+      }
+    }
+
+    // 5. Dodatki
+    const garns = Array.isArray(spec.garnishes) ? spec.garnishes : [];
+    for (let i = 0; i < garns.length; i++) {
+      const def = (db && db.garnishMap ? db.garnishMap.get(garns[i]) : null) || { id: garns[i] };
+      const lvl = classifyGarnish(def);
+      if (lvl === 'danger') {
+        nonPotable = true;
+        if (def.name) reasons.push(def.name);
+      } else if (lvl === 'joke') {
+        joke = true;
+      }
+    }
+
+    // 6. Reguły liczbowe (ekstremalna objętość lub ekstremalne % ABV)
+    let abv = typeof spec.abv === 'number' ? spec.abv : null;
+    let liquidMl = typeof spec.liquidMl === 'number' ? spec.liquidMl : null;
+    if ((abv === null || liquidMl === null) && db && window.BarParser && ings.length) {
+      const m = window.BarParser.calculateMetrics(spec, db);
+      abv = m.abv;
+      liquidMl = m.liquidMl;
+    }
+    if (liquidMl !== null && liquidMl > 2000) {
+      joke = true;
+    }
+    if (abv !== null && abv >= 65 && liquidMl !== null && liquidMl >= 100) {
+      nonPotable = true;
+      reasons.push(`${abv.toFixed(0)}% ABV`);
+    }
+
+    if (!nonPotable && !joke) return null;
+
+    const hint = reasons.length ? `Wykryto automatycznie: ${Array.from(new Set(reasons)).slice(0, 3).join(', ')}` : '';
+
+    if (nonPotable) {
+      return {
+        nonPotable: true,
+        short: 'Żart · niezdatne do picia',
+        full: 'Uwaga (w formie żartu): ta pozycja istnieje wyłącznie dla zabawy w symulatorze — w rzeczywistości nie będzie dobra w smaku i jest całkowicie niezdatna do picia.',
+        hint
+      };
+    }
+
+    return {
+      nonPotable: false,
+      short: 'W formie żartu · symulator',
+      full: 'Informacja (w formie żartu): ta pozycja ma charakter humorystyczny — w rzeczywistości nie będzie dobra w smaku, a część podobnych miksów w barze nie nadaje się do picia.',
+      hint
+    };
+  }
+
+  function renderInlineJokeNotice(parentEl, elementId, info) {
+    if (!parentEl) return;
+    let el = document.getElementById(elementId);
+    if (!info) {
+      if (el) el.remove();
+      return;
+    }
+    if (!el) {
+      el = document.createElement('div');
+      el.id = elementId;
+      parentEl.appendChild(el);
+    }
+    el.className = `mb-joke-note${info.nonPotable ? ' is-danger' : ''}`;
+    if (info.hint) el.title = info.hint;
+    else el.removeAttribute('title');
+    el.innerHTML = `${WARN_SVG}<span>${esc(info.full)}</span>`;
   }
 
   // --- ZAPIS I ODCZYT W localStorage ---
@@ -234,7 +511,6 @@
     const root = document.documentElement;
     const body = document.body;
 
-    // 1. Sprawdź API window.MecepyThemes, jeśli motywy.js je wystawia
     if (window.MecepyThemes) {
       if (typeof window.MecepyThemes.getActiveSeason === 'function') {
         const info = window.MecepyThemes.getActiveSeason();
@@ -254,7 +530,6 @@
       }
     }
 
-    // 2. Sprawdź atrybuty i klasy na <html> / <body> ustawione przez motywy.js
     const tokens = [
       root.dataset.theme || '',
       root.dataset.season || '',
@@ -269,7 +544,6 @@
       }
     }
 
-    // 3. Sprawdź zmienne CSS ustawione bezpośrednio na :root przez motywy.js
     try {
       const cs = getComputedStyle(root);
       const extAccent = (cs.getPropertyValue('--accent') || cs.getPropertyValue('--theme-accent') || cs.getPropertyValue('--primary') || '').trim();
@@ -278,7 +552,6 @@
       }
     } catch (e) {}
 
-    // 4. Delikatny kalendarz sezonowy jako fallback, gdy motywy.js nie narzuca koloru
     const d = new Date();
     const m = d.getMonth() + 1;
     const day = d.getDate();
@@ -410,6 +683,7 @@
     const isFav = state.favorites.has(drink.id);
     const diffCol = (drink.diffMeta && drink.diffMeta.color) || '#38bdf8';
     const cardAcc = drink.isZero ? 'var(--c-zero)' : diffCol;
+    const jokeInfo = analyzeDrinkNotice(drink, db);
 
     const svg = window.BarVisualizer.renderDrinkSvg(drink, db, { compact: true });
     const ingPreview = drink.ingredients
@@ -431,6 +705,10 @@
         matchBadges = `<span class="mb-tag mb-tag-miss" title="Brakuje: ${esc(missNames)}">Brakuje: ${esc(missNames)}</span>`;
       }
     }
+
+    const jokeBadgeHtml = jokeInfo
+      ? `<div class="mb-joke-pill ${jokeInfo.nonPotable ? 'is-danger' : ''}" title="${esc(jokeInfo.full)}">${WARN_SVG}<span>${esc(jokeInfo.short)}</span></div>`
+      : '';
 
     return `
       <article class="mb-drink-card" data-open-drink="${esc(drink.id)}" style="--card-acc:${cardAcc};">
@@ -456,6 +734,7 @@
         <div class="mb-card-title" title="${esc(drink.name)}">${esc(drink.name)}</div>
         <div class="mb-card-ing-preview">${esc(ingPreview)}</div>
         ${matchBadges ? `<div class="mb-card-badges">${matchBadges}</div>` : ''}
+        ${jokeBadgeHtml}
 
         <div class="mb-card-foot">
           <span style="color:var(--mb-text-muted);">${drink.ingredients.length} skł. · ${drink.liquidMl} ml</span>
@@ -472,7 +751,6 @@
     const db = state.db;
     if (!db) return;
 
-    // Bazy alkoholowe
     const baseWrap = $('#catBaseChips');
     if (baseWrap) {
       const chips = [
@@ -490,7 +768,6 @@
       baseWrap.innerHTML = chips.join('');
     }
 
-    // Kraje
     const cSel = $('#catCountryFilter');
     if (cSel) {
       const opts = ['<option value="all">Kraj: Wszystkie</option>'];
@@ -501,7 +778,6 @@
       cSel.value = state.catalog.country;
     }
 
-    // Szkło
     const gSel = $('#catGlassFilter');
     if (gSel) {
       const opts = ['<option value="all">Szkło: Wszystkie</option>'];
@@ -625,8 +901,7 @@
     updateGlobalCounters();
     renderCatalogGrid();
   }
-
-  // =========================================================================
+   // =========================================================================
   // SEGMENT 2: KREATOR DRINKA (ANIMACJE NALEWANIA + AUTO-ROZMIAR SZKŁA)
   // =========================================================================
   function snapshotCreator() {
@@ -719,7 +994,6 @@
     const prevMetrics = P.calculateMetrics(getCreatorSpec(), db);
     const curLiquid = prevMetrics.liquidMl;
 
-    // Wyliczenie dawki (stała w ml lub "Dopełnij")
     let addMl = 40;
     if (cr.dose === 'fill') {
       const curDisp = P.getIceDisplacementMl(cr.ice, curGlass.capacity);
@@ -727,7 +1001,6 @@
       if (rem >= 10) {
         addMl = Math.round(rem);
       } else if (cr.autoScale) {
-        // Automatycznie przeskocz na większe szkło i dolej sensowną porcję
         addMl = 60;
       } else {
         showToast('Szklanka jest pełna — włącz Auto-rozmiar szkła lub wybierz większe naczynie.', 'warn');
@@ -776,7 +1049,6 @@
 
     snapshotCreator();
 
-    // W trybie warstwowym zachowujemy kolejne osobne warstwy (chyba że identyczny składnik jest na samej górze)
     const lastEntry = cr.ingredients[cr.ingredients.length - 1];
     if (cr.mode === 'layered') {
       if (lastEntry && lastEntry.id === ingId) {
@@ -792,7 +1064,6 @@
 
     cr.glassId = nextGlass.id;
 
-    // Oblicz poprzedni współczynnik wypełnienia w docelowej szklance, żeby płyn wzrósł dokładnie o nową porcję
     const prevDispInTarget = curLiquid > 0 ? P.getIceDisplacementMl(cr.ice, nextGlass.capacity) : 0;
     const prevFillInTarget = nextGlass.capacity > 0 ? Math.min(1, (curLiquid + prevDispInTarget) / nextGlass.capacity) : 0;
 
@@ -945,26 +1216,22 @@
       diffEl.style.color = diffMeta.color;
     }
 
-    // Przyciski sterujące
     if ($('#btnCrUndo')) $('#btnCrUndo').disabled = cr.undoStack.length === 0;
     if ($('#btnCrClear')) $('#btnCrClear').disabled = (!hasAny && cr.garnishes.length === 0);
     if ($('#btnCrSave')) $('#btnCrSave').disabled = !hasAny;
     if ($('#btnCrGenTxt')) $('#btnCrGenTxt').disabled = !hasAny;
     if ($('#btnCrReplay')) $('#btnCrReplay').disabled = !hasAny;
 
-    // Aktywne przyciski trybu płynu, lodu i auto-skali
     $$('#crModeSeg [data-cr-mode]').forEach((b) => b.classList.toggle('active', b.dataset.crMode === cr.mode));
     $$('#crIceSeg [data-cr-ice]').forEach((b) => b.classList.toggle('active', b.dataset.crIce === cr.ice));
     if ($('#crAutoScale')) $('#crAutoScale').checked = cr.autoScale;
 
-    // Dopasowanie do znanego przepisu
     const matchHint = $('#crRecipeMatchHint');
     if (matchHint) {
       const match = findClosestCatalogMatch();
       matchHint.textContent = match ? `Przypomina: ${match.drink.name} (${match.pct}%)` : '';
     }
 
-    // Lista wlanych składników
     const pouredBox = $('#crPouredList');
     if (pouredBox) {
       if (!cr.ingredients.length) {
@@ -993,7 +1260,6 @@
       }
     }
 
-    // Aktywne dodatki (do zdjęcia 1 kliknięciem)
     const gBox = $('#crActiveGarnishes');
     if (gBox) {
       gBox.innerHTML = cr.garnishes.map((gid) => {
@@ -1002,6 +1268,10 @@
         return `<button type="button" class="mb-chip active" style="--chip-col:var(--c-dodatek);" data-cr-rm-garn="${esc(gid)}" title="Kliknij, aby zdjąć dodatek">${esc(name)} ×</button>`;
       }).join('');
     }
+
+    // Automatyczny dyskretny komunikat w Kreatorze dla żartobliwych lub niezdatnych do picia kombinacji
+    const noticeHost = (gBox && gBox.parentElement) || (pouredBox && pouredBox.parentElement);
+    renderInlineJokeNotice(noticeHost, 'crJokeNote', analyzeDrinkNotice(spec, db));
   }
 
   function renderCreatorPicker() {
@@ -1058,6 +1328,13 @@
       grid.innerHTML = items.map((ing) => {
         const col = ing.catMeta ? ing.catMeta.color : '#38bdf8';
         const poured = cr.ingredients.reduce((s, x) => s + (x.id === ing.id ? x.ml : 0), 0);
+        const cls = classifyIngredient(ing);
+        const rightMeta = cls === 'danger'
+          ? '<span class="mb-tile-flag is-danger" title="Pozycja w formie żartu — niezdatna do picia">NIE DO PICIA</span>'
+          : (cls === 'joke'
+            ? '<span class="mb-tile-flag is-joke" title="Pozycja w formie żartu">ŻART</span>'
+            : `<span>${ing.flags.includes('gaz') ? 'GAZ' : ''}</span>`);
+
         return `
           <button type="button" class="mb-pick-tile ${poured > 0 ? 'is-selected' : ''}" data-cr-pour="${esc(ing.id)}" style="--cat-col:${col};">
             <div class="mb-pick-head">
@@ -1070,7 +1347,7 @@
             <div class="mb-pick-desc">${esc(ing.desc || (ing.catMeta ? ing.catMeta.label : ''))}</div>
             <div class="mb-pick-meta">
               <span>${poured > 0 ? `Wlano: ${Math.round(poured)} ml` : (cr.dose === 'fill' ? 'Dopełnij' : `+${cr.dose} ml`)}</span>
-              <span>${ing.flags.includes('gaz') ? 'GAZ' : ''}</span>
+              ${rightMeta}
             </div>
           </button>
         `;
@@ -1102,6 +1379,11 @@
 
       grid.innerHTML = list.map((g) => {
         const on = cr.garnishes.includes(g.id);
+        const cls = classifyGarnish(g);
+        const flagRow = cls === 'danger'
+          ? '<div class="mb-pick-meta"><span class="mb-tile-flag is-danger">ŻART · NIE DO PICIA</span><span></span></div>'
+          : (cls === 'joke' ? '<div class="mb-pick-meta"><span class="mb-tile-flag is-joke">W FORMIE ŻARTU</span><span></span></div>' : '');
+
         return `
           <button type="button" class="mb-pick-tile ${on ? 'is-selected' : ''}" data-cr-garn="${esc(g.id)}" style="--cat-col:var(--c-dodatek);">
             <div class="mb-pick-head">
@@ -1110,6 +1392,7 @@
             </div>
             <div class="mb-pick-name">${esc(g.name)}</div>
             <div class="mb-pick-desc">${esc(g.desc)}</div>
+            ${flagRow}
           </button>
         `;
       }).join('');
@@ -1120,6 +1403,13 @@
     if (tab === 'glass') {
       grid.innerHTML = db.glasses.map((g) => {
         const active = g.id === cr.glassId;
+        const cls = classifyGlass(g);
+        const leftLabel = cls === 'danger'
+          ? '<span class="mb-tile-flag is-danger">ŻART · NIE DO PICIA</span>'
+          : (cls === 'joke'
+            ? '<span class="mb-tile-flag is-joke">W FORMIE ŻARTU</span>'
+            : `<span>${g.autoScale ? 'Auto-skala: TAK' : 'Specjalne'}</span>`);
+
         return `
           <button type="button" class="mb-pick-tile ${active ? 'is-selected' : ''}" data-cr-glass="${esc(g.id)}" style="--cat-col:${esc(g.accent)};">
             <div class="mb-pick-head">
@@ -1129,7 +1419,7 @@
             <div class="mb-pick-name">${esc(g.name)}</div>
             <div class="mb-pick-desc">${esc(g.desc)}</div>
             <div class="mb-pick-meta">
-              <span>${g.autoScale ? 'Auto-skala: TAK' : 'Specjalne'}</span>
+              ${leftLabel}
               <span>${active ? 'AKTYWNE' : ''}</span>
             </div>
           </button>
@@ -1175,6 +1465,10 @@
     const spec = getCreatorSpec();
     const m = window.BarParser.calculateMetrics(spec, state.db);
     const diff = estimateCreatorDifficulty(m);
+    const jInfo = analyzeDrinkNotice(spec, state.db);
+
+    const tags = m.isZero ? ['0%', 'autorski'] : ['autorski'];
+    if (jInfo) tags.push('beka');
 
     const record = {
       name,
@@ -1186,7 +1480,7 @@
       mode: spec.mode,
       ingredients: spec.ingredients,
       garnishes: spec.garnishes,
-      tags: m.isZero ? ['0%', 'autorski'] : ['autorski'],
+      tags,
       instructions: 'Przygotuj składniki w podanych proporcjach w wybranej szklance.',
       savedAt: Date.now()
     };
@@ -1217,7 +1511,6 @@
         if (state.barOwned.has(def.substitutes[i])) return true;
       }
     }
-    // Odwrotna relacja zamiennika
     for (const ownedId of state.barOwned) {
       const od = state.db.ingredientMap.get(ownedId);
       if (od && Array.isArray(od.substitutes) && od.substitutes.includes(ingId)) {
@@ -1312,6 +1605,10 @@
       const list = db.garnishes.filter((g) => !q || g.nameNorm.includes(q) || g.id.includes(q));
       grid.innerHTML = list.map((g) => {
         const has = state.barGarnishes.has(g.id);
+        const cls = classifyGarnish(g);
+        const note = cls === 'danger'
+          ? '<span class="mb-tile-flag is-danger">Żart · nie do picia</span>'
+          : (cls === 'joke' ? '<span class="mb-tile-flag is-joke">W formie żartu</span>' : '');
         return `
           <button type="button" class="mb-pick-tile ${has ? 'is-selected' : ''}" data-bar-toggle-garn="${esc(g.id)}" style="--cat-col:var(--c-dodatek);">
             <div class="mb-pick-head">
@@ -1319,6 +1616,7 @@
               <span style="font-size:0.72rem;font-weight:800;color:${has ? 'var(--mb-ok)' : 'var(--mb-text-muted)'};">${has ? 'MAM' : '+'}</span>
             </div>
             <div class="mb-pick-name">${esc(g.name)}</div>
+            ${note}
           </button>
         `;
       }).join('') || `<div class="mb-empty-sm" style="grid-column:1/-1;">Brak dekoracji pasujących do wyszukiwania.</div>`;
@@ -1340,6 +1638,10 @@
     grid.innerHTML = list.map((ing) => {
       const has = state.barOwned.has(ing.id);
       const col = ing.catMeta ? ing.catMeta.color : '#38bdf8';
+      const cls = classifyIngredient(ing);
+      const note = cls === 'danger'
+        ? '<span class="mb-tile-flag is-danger">Żart · nie do picia</span>'
+        : (cls === 'joke' ? '<span class="mb-tile-flag is-joke">W formie żartu</span>' : '');
       return `
         <button type="button" class="mb-pick-tile ${has ? 'is-selected' : ''}" data-bar-toggle="${esc(ing.id)}" style="--cat-col:${col};">
           <div class="mb-pick-head">
@@ -1347,6 +1649,7 @@
             <span style="font-size:0.7rem;font-weight:800;color:${has ? 'var(--mb-ok)' : 'var(--mb-text-muted)'};">${has ? 'MAM' : (ing.abv > 0 ? `${ing.abv}%` : '0%')}</span>
           </div>
           <div class="mb-pick-name">${esc(ing.name)}</div>
+          ${note}
         </button>
       `;
     }).join('');
@@ -1367,13 +1670,15 @@
     if ($('#barIgnoreGarnish')) $('#barIgnoreGarnish').checked = state.bar.ignoreGarnish;
     if ($('#barUseSubs')) $('#barUseSubs').checked = state.bar.useSubs;
 
-    // Asystent Zakupów: TOP 6 składników odblokowujących najwięcej nowych drinków
+    // Asystent Zakupów: TOP 6 realnych składników (pomija pozycje niezdatne do picia)
     const shopList = $('#barShoppingList');
     if (shopList) {
       const counts = new Map();
       matches.miss1.forEach(({ missing }) => {
         const m = missing[0];
         if (!m || m.isGarnish) return;
+        const def = db.ingredientMap.get(m.id);
+        if (classifyIngredient(def) === 'danger') return;
         counts.set(m.id, (counts.get(m.id) || 0) + 1);
       });
 
@@ -1382,13 +1687,14 @@
         .filter((x) => x.ing)
         .sort((a, b) => b.cnt - a.cnt);
 
-      // Jeśli użytkownik ma pusty barek i brak jeszcze wyników miss1 -> wskaż najpopularniejsze bazy w całej bibliotece
       if (!ranked.length) {
         const freq = new Map();
         db.drinks.forEach((d) => {
           if (state.zeroMode && !d.isZero) return;
           d.ingredients.forEach((row) => {
             if (!state.barOwned.has(row.id)) {
+              const def = db.ingredientMap.get(row.id);
+              if (classifyIngredient(def) === 'danger') return;
               freq.set(row.id, (freq.get(row.id) || 0) + 1);
             }
           });
@@ -1416,7 +1722,6 @@
       }
     }
 
-    // Siatka wyników dla aktywnej zakładki
     const grid = $('#barResultsGrid');
     if (!grid) return;
     const activeList = matches[state.bar.resTab] || [];
@@ -1483,7 +1788,6 @@
       `;
     }
 
-    // Wizualizacja szkła (jeśli wybrano 1 L, pokaż w dzbanku pitcher)
     const visSpec = state.modal.portion === 'pitcher'
       ? Object.assign({}, drink, { glassId: db.glassMap.has('pitcher') ? 'pitcher' : drink.glassId })
       : drink;
@@ -1500,7 +1804,6 @@
       toggleBtn.classList.toggle('is-active', state.modal.showLayers);
     }
 
-    // Legenda proporcji warstw
     const legendEl = $('#dmLayerLegend');
     if (legendEl) {
       const rows = window.BarVisualizer.buildLayerBreakdown(drink, db, mult);
@@ -1515,7 +1818,6 @@
       `).join('');
     }
 
-    // 3 metryki
     const metricsEl = $('#dmMetrics');
     if (metricsEl) {
       const scaledMl = Math.round(drink.liquidMl * mult);
@@ -1537,7 +1839,6 @@
 
     $$('#dmPortionSeg [data-portion]').forEach((b) => b.classList.toggle('active', b.dataset.portion === state.modal.portion));
 
-    // Lista składników ze statusem z Mojego Barku
     const ingList = $('#dmIngList');
     if (ingList) {
       ingList.innerHTML = drink.ingredients.map((row) => {
@@ -1564,7 +1865,6 @@
       }).join('');
     }
 
-    // Dodatki i lód
     const garnRow = $('#dmGarnishList');
     if (garnRow) {
       const tags = [`<span class="mb-tag">Lód: ${esc(drink.iceLabel)}</span>`];
@@ -1575,7 +1875,9 @@
       garnRow.innerHTML = tags.join('');
     }
 
-    if ($('#dmInstructions')) $('#dmInstructions').textContent = drink.instructions;
+    const instrEl = $('#dmInstructions');
+    if (instrEl) instrEl.textContent = drink.instructions;
+    renderInlineJokeNotice(instrEl ? instrEl.parentElement : null, 'dmJokeNote', analyzeDrinkNotice(drink, db));
 
     const favBtn = $('#btnDmFav');
     if (favBtn) {
@@ -1590,11 +1892,16 @@
     const spec = getCreatorSpec();
     const m = window.BarParser.calculateMetrics(spec, state.db);
     const diff = estimateCreatorDifficulty(m);
+    const jInfo = analyzeDrinkNotice(spec, state.db);
 
     if ($('#tgName') && !$('#tgName').value.trim()) $('#tgName').value = 'Mój Autorski Drink';
     if ($('#tgDiff')) $('#tgDiff').value = String(diff);
     if ($('#tgMethod')) $('#tgMethod').value = spec.method;
-    if ($('#tgTags')) $('#tgTags').value = m.isZero ? '0%, autorski, orzezwiajacy' : 'autorski';
+    if ($('#tgTags')) {
+      const baseTags = m.isZero ? ['0%', 'autorski', 'orzezwiajacy'] : ['autorski'];
+      if (jInfo) baseTags.push('beka');
+      $('#tgTags').value = baseTags.join(', ');
+    }
     if ($('#tgInstructions') && !$('#tgInstructions').value.trim()) {
       $('#tgInstructions').value = 'Połącz składniki w schłodzonym szkle i udekoruj przed podaniem.';
     }
@@ -1638,12 +1945,10 @@
   function applyLoadedDatabase(db, sourceLabel = 'biblioteka.txt') {
     state.db = db;
 
-    // Upewnij się, że wybrane szkło w Kreatorze istnieje w nowej bazie
     if (!db.glassMap.has(state.creator.glassId) && db.glasses.length) {
       state.creator.glassId = db.glassMap.has('rocks') ? 'rocks' : db.glasses[0].id;
     }
 
-    // Usuń z Mojego Barku ewentualne ID skasowane z pliku .txt
     for (const id of Array.from(state.barOwned)) {
       if (!db.ingredientMap.has(id)) state.barOwned.delete(id);
     }
@@ -1672,7 +1977,6 @@
 
   // --- OBSŁUGA ZDARZEŃ ---
   function bindEvents() {
-    // Nawigacja między 3 segmentami
     document.addEventListener('click', (e) => {
       const navBtn = e.target.closest('[data-view]');
       if (navBtn && (navBtn.classList.contains('mb-nav-btn') || navBtn.classList.contains('mb-bnav-btn') || navBtn.id === 'btnHudBar')) {
@@ -1680,7 +1984,6 @@
         return;
       }
 
-      // Ulubione na karcie drinka
       const favMini = e.target.closest('[data-fav-toggle]');
       if (favMini) {
         e.stopPropagation();
@@ -1694,21 +1997,18 @@
         return;
       }
 
-      // Otwarcie karty drinka
       const card = e.target.closest('[data-open-drink]');
       if (card) {
         openDrinkModal(card.dataset.openDrink);
         return;
       }
 
-      // Doładowanie kolejnych kart w Katalogu
       if (e.target.closest('#btnCatLoadMore')) {
         state.catalog.limit += CATALOG_PAGE_SIZE;
         renderCatalogGrid();
       }
     });
 
-    // HUD: Tylko 0%, Motyw WŁ/WYŁ, Ulubione, Wczytaj .TXT
     if ($('#btnZeroMode')) {
       $('#btnZeroMode').addEventListener('click', () => {
         state.zeroMode = !state.zeroMode;
@@ -1844,7 +2144,6 @@
         snapshotCreator();
         state.creator.ice = b.dataset.crIce;
 
-        // Jeśli nowy lód powoduje przepełnienie i Auto-rozmiar jest włączony -> powiększ szkło
         if (state.creator.autoScale && state.creator.ingredients.length) {
           const totalMl = state.creator.ingredients.reduce((s, i) => s + i.ml, 0);
           const scaled = window.BarParser.findAutoScaledGlass(state.db, state.creator.glassId, totalMl, state.creator.ice);
@@ -2241,6 +2540,8 @@
 
   // --- INICJALIZACJA ---
   function init() {
+    injectSafetyStyles();
+    ensureFooterDisclaimer();
     loadStorage();
     applyThemeSync();
     initThemeObserver();
