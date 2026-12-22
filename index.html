@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="style.css?v=25" />
 </head>
 <body class="mb-intro-ready">
   <div class="mb-bg-glow" aria-hidden="true"></div>
@@ -74,25 +74,41 @@
           <span class="mb-hud-label" id="themeSyncLabel">Motyw: WŁ</span>
         </button>
 
+        <button type="button" class="mb-hud-btn" id="btnHudCart" title="Kalkulator Imprezowy — lista zakupów dla kilku drinków naraz" aria-label="Koszyk imprezowy">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.5L22 7H6"/></svg>
+          <span class="mb-hud-label">Impreza</span>
+          <span class="mb-pill-num" id="hudCartCount">0</span>
+        </button>
+
         <button type="button" class="mb-hud-btn" id="btnHudFavs" title="Pokaż ulubione drinki" aria-label="Ulubione drinki">
           <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
           <span class="mb-pill-num" id="hudFavCount">0</span>
         </button>
 
         <div class="mb-popover-wrap">
-          <button type="button" class="mb-icon-btn" id="btnHudSettings" aria-expanded="false" aria-controls="hudSettingsPopover" title="Baza .TXT, dźwięk i ustawienia">
+          <button type="button" class="mb-icon-btn" id="btnHudSettings" aria-expanded="false" aria-controls="hudSettingsPopover" title="Motywy, baza .TXT, kopia zapasowa i ustawienia">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
 
-          <div class="mb-popover" id="hudSettingsPopover" role="region" aria-label="Ustawienia i statystyki bazy">
+          <div class="mb-popover" id="hudSettingsPopover" role="region" aria-label="Ustawienia, motywy i statystyki bazy">
+            <!-- SEKCJA 1: PODGLĄD I WYBÓR MOTYWÓW Z motywy.js -->
             <div class="mb-pop-sec">
-              <div class="mb-pop-title">Aktywny motyw</div>
+              <div class="mb-pop-head-row">
+                <div class="mb-pop-title">Motywy strony (Live)</div>
+                <div class="mb-pop-mini-actions">
+                  <button type="button" class="mb-pop-mini-btn" id="btnPopThemeAuto" title="Przywróć automatyczny motyw na dziś">Auto</button>
+                  <button type="button" class="mb-pop-mini-btn" id="btnPopThemeRandom" title="Wylosuj dowolny z ponad 200 motywów">Losuj</button>
+                </div>
+              </div>
               <div class="mb-season-chip" id="sidebarThemeChip">
                 <span class="mb-season-dot" aria-hidden="true"></span>
-                <span id="sidebarThemeName">Motyw bazowy</span>
+                <span id="sidebarThemeName">Obsidian Bar (bazowy)</span>
               </div>
+              <input type="search" id="popThemeSearch" class="mb-input mb-pop-input" placeholder="Szukaj motywu (np. Cyberpunk, Święta, Sakura)..." autocomplete="off" />
+              <div class="mb-pop-theme-list" id="popThemeList"></div>
             </div>
 
+            <!-- SEKCJA 2: AUDIO I ANIMACJE -->
             <div class="mb-pop-sec">
               <div class="mb-pop-title">Audio i animacje</div>
               <label class="mb-pop-slider-row" for="prefSoundVol">
@@ -113,14 +129,38 @@
               </label>
             </div>
 
+            <!-- SEKCJA 3: SYNCHRONIZACJA PC ↔ TELEFON (BACKUP JSON) -->
             <div class="mb-pop-sec">
-              <div class="mb-pop-title">Biblioteka .TXT</div>
+              <div class="mb-pop-title">Synchronizacja (PC ↔ Telefon)</div>
+              <div class="mb-grid-2">
+                <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnExportBackup" title="Pobierz plik .json z barkiem, ulubionymi i przepisami">
+                  <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Eksport</span>
+                </button>
+                <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnImportBackup" title="Wczytaj plik .json z innego urządzenia">
+                  <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Import</span>
+                </button>
+              </div>
+              <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" />
+            </div>
+
+            <!-- SEKCJA 4: BIBLIOTEKA .TXT I INSPEKTOR JAKOŚCI -->
+            <div class="mb-pop-sec">
+              <div class="mb-pop-head-row">
+                <div class="mb-pop-title">Biblioteka .TXT</div>
+                <span class="mb-diag-pill" id="diagQuickBadge">OK</span>
+              </div>
               <div class="mb-pop-stats-grid">
                 <div class="mb-pop-stat"><span>Przepisy</span><strong id="sideStatDrinks">0</strong></div>
                 <div class="mb-pop-stat"><span>Składniki</span><strong id="sideStatIngs">0</strong></div>
                 <div class="mb-pop-stat"><span>Szklanki</span><strong id="sideStatGlasses">0</strong></div>
                 <div class="mb-pop-stat"><span>Dodatki</span><strong id="sideStatGarnishes">0</strong></div>
               </div>
+              <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnOpenDiagnostics" style="width:100%;">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>Inspektor biblioteka.txt</span>
+              </button>
               <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnReloadTxt" style="width:100%;">
                 <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
                 <span>Wczytaj własny plik .TXT</span>
@@ -150,13 +190,13 @@
     <main class="mb-main">
 
       <!-- =================================================================
-           SEGMENT 1: KATALOG DRINKÓW 2.0
+           SEGMENT 1: KATALOG DRINKÓW 2.5
            ================================================================= -->
       <section class="mb-view active" id="view-catalog" aria-labelledby="titleCatalog">
         <div class="mb-view-head mb-anim-in">
           <div>
             <h2 class="mb-view-title" id="titleCatalog">Katalog drinków</h2>
-            <p class="mb-view-desc">Odkrywaj przepisy z całego świata, filtruj po mocy, ocenie silnika i stylach, lub sprawdź co zrobisz ze swojego barku.</p>
+            <p class="mb-view-desc">Odkrywaj przepisy z całego świata, filtruj po mocy, ocenie silnika, stylach i czarnej liście składników lub porównuj drinki 1 na 1.</p>
           </div>
           <div class="mb-btn-row">
             <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnRandomCatalog" title="Skrót: R">
@@ -219,6 +259,11 @@
             <span class="mb-style-sub">Pełna baza</span>
             <span class="mb-style-line"></span>
           </button>
+          <button type="button" class="mb-style-pill" data-style="custom" style="--st-col: #a855f7;">
+            <span class="mb-style-name">Moje Autorskie</span>
+            <span class="mb-style-sub">Z Kreatora</span>
+            <span class="mb-style-line"></span>
+          </button>
           <button type="button" class="mb-style-pill" data-style="top" style="--st-col: #34d399;">
             <span class="mb-style-name">Pewniaki 4.4★+</span>
             <span class="mb-style-sub">Top oceny</span>
@@ -271,20 +316,20 @@
 
         <div class="mb-results-bar">
           <span id="catResultsInfo">Wyświetlono 0 drinków</span>
-          <span class="mb-results-hint">Kliknij kartę po 5 kategorii ocen, warstwy i instrukcję · Skróty: <strong>/</strong> szukaj, <strong>R</strong> losuj</span>
+          <span class="mb-results-hint">Kliknij kartę po oceny, warstwy i porównanie VS · Skróty: <strong>/</strong> szukaj, <strong>R</strong> losuj</span>
         </div>
 
         <div class="mb-drink-grid" id="catGrid"></div>
       </section>
 
       <!-- =================================================================
-           SEGMENT 2: KREATOR DRINKA 2.0
+           SEGMENT 2: KREATOR DRINKA 2.5
            ================================================================= -->
       <section class="mb-view" id="view-creator" aria-labelledby="titleCreator">
         <div class="mb-view-head">
           <div>
             <h2 class="mb-view-title" id="titleCreator">Kreator własnego drinka</h2>
-            <p class="mb-view-desc">Nalewaj składniki z fizyką płynu i dźwiękiem, sprawdzaj balans smaku na kolorowym pasku i korzystaj z podpowiedzi silnika ocen.</p>
+            <p class="mb-view-desc">Nalewaj składniki z fizyką płynu i dźwiękiem, sprawdzaj balans smaku na pasku i udostępniaj swój autorski miks jednym linkiem.</p>
           </div>
           <div class="mb-btn-row">
             <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCrUndo" disabled>
@@ -389,11 +434,15 @@
               <div class="mb-btn-row" style="width:100%;justify-content:center;">
                 <button type="button" class="mb-btn mb-btn-ok mb-btn-sm" id="btnCrSave" disabled>
                   <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                  <span>Zapisz przepis</span>
+                  <span>Zapisz</span>
+                </button>
+                <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCrShare" disabled title="Kopiuj link odtwarzający ten miks u znajomego">
+                  <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+                  <span>Udostępnij</span>
                 </button>
                 <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnCrGenTxt" disabled>
                   <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                  <span>Generuj .TXT</span>
+                  <span>.TXT</span>
                 </button>
               </div>
             </div>
@@ -449,7 +498,7 @@
 
             <div id="crSavedPane" style="display:none;flex-direction:column;gap:10px;">
               <div class="mb-box-head">
-                <span class="mb-muted-sm">Twoje autorskie przepisy zapisane w tej przeglądarce</span>
+                <span class="mb-muted-sm">Twoje autorskie przepisy (widoczne też w Katalogu jako „Moje Autorskie”)</span>
                 <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnExportAllCustom" disabled>Pobierz wszystkie (.txt)</button>
               </div>
               <div class="mb-saved-list" id="crSavedList"></div>
@@ -459,13 +508,13 @@
       </section>
 
       <!-- =================================================================
-           SEGMENT 3: MÓJ BAREK 2.0 (KOKPIT + PÓŁKA SVG + DIAGNOSTYKA)
+           SEGMENT 3: MÓJ BAREK 2.5 (KOKPIT + PÓŁKA SVG + KARTA MENU TV)
            ================================================================= -->
       <section class="mb-view" id="view-bar" aria-labelledby="titleBar">
         <div class="mb-view-head">
           <div>
             <h2 class="mb-view-title" id="titleBar">Mój Barek</h2>
-            <p class="mb-view-desc">Wizualny kokpit Twoich domowych zapasów — zaznacz, co masz w szafce, zobacz analizę balansu i wygeneruj menu imprezowe.</p>
+            <p class="mb-view-desc">Wizualny kokpit Twoich domowych zapasów — zaznacz, co masz w szafce, zobacz analizę balansu i otwórz pełnoekranową Kartę Menu na imprezę.</p>
           </div>
           <div class="mb-btn-row">
             <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnBarPartyMenu" disabled>
@@ -608,13 +657,13 @@
     </main>
   </div>
 
-  <!-- WYSUWANA SZUFLADA FILTRÓW ZAAWANSOWANYCH (KATALOG 2.0) -->
+  <!-- WYSUWANA SZUFLADA FILTRÓW ZAAWANSOWANYCH (SUWAKI + CZARNA LISTA + SZKŁO) -->
   <div class="mb-drawer-backdrop" id="catFilterBackdrop" aria-hidden="true"></div>
   <aside class="mb-drawer" id="catFilterDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="mb-drawer-head">
       <div>
         <h3 class="mb-drawer-title" id="drawerTitle">Filtry zaawansowane</h3>
-        <span class="mb-muted-sm">Precyzyjne suwaki, smaki i wybór szkła</span>
+        <span class="mb-muted-sm">Suwaki, czarna lista składników, smaki i szkło</span>
       </div>
       <button type="button" class="mb-icon-btn" id="btnCloseFilters" aria-label="Zamknij filtry">
         <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -669,6 +718,15 @@
           </div>
           <input type="range" id="fltMaxVol" class="mb-range-single" min="50" max="1000" step="25" value="1000" />
         </div>
+      </div>
+
+      <!-- CZARNA LISTA SKŁADNIKÓW / ALERGENÓW (GLOBALNA: KATALOG + MÓJ BAREK) -->
+      <div class="mb-flt-sec mb-exclude-box">
+        <div class="mb-flt-head">
+          <span class="mb-box-label" style="color:#fca5a5;">Wyklucz składniki (Czarna lista)</span>
+          <span class="mb-muted-sm" id="catExcludeHint">Działa w Katalogu i Barku</span>
+        </div>
+        <div class="mb-chips" id="catExcludeMatrix"></div>
       </div>
 
       <!-- TRUDNOŚĆ -->
@@ -746,6 +804,21 @@
     </div>
   </aside>
 
+  <!-- PŁYWAJĄCY PASEK PORÓWNYWARKI VS (GDY WYBRANO 1 LUB 2 DRINKI) -->
+  <div class="mb-vs-dock" id="vsFloatingBar" aria-live="polite">
+    <div class="mb-vs-slots">
+      <span class="mb-vs-slot" id="vsSlotA">Wybierz drink A</span>
+      <span class="mb-vs-badge">VS</span>
+      <span class="mb-vs-slot" id="vsSlotB">Wybierz drink B</span>
+    </div>
+    <div class="mb-btn-row">
+      <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnVsOpen" disabled>Porównaj 1 na 1</button>
+      <button type="button" class="mb-icon-btn" id="btnVsClear" title="Wyczyść porównanie" aria-label="Wyczyść porównanie">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
   <!-- DOLNA NAWIGACJA MOBILNA -->
   <nav class="mb-bottom-nav" aria-label="Nawigacja mobilna">
     <button type="button" class="mb-bnav-btn active" data-view="catalog">
@@ -763,22 +836,22 @@
   </nav>
 
   <footer class="mb-footer">
-    MECEPY BAR 2.0 — interaktywny katalog drinków, kreator z fizyką płynu i dźwiękiem oraz kokpit Mojego Barku.
+    MECEPY BAR 2.5 — interaktywny katalog drinków, kreator z fizyką płynu i dźwiękiem, porównywarka VS oraz kalkulator imprezowy.
   </footer>
 
-  <!-- MODAL 1: SZCZEGÓŁY DRINKA (Z PRZEWIJANIEM POPRZEDNI/NASTĘPNY) -->
+  <!-- MODAL 1: SZCZEGÓŁY DRINKA (SWIPE ←/→, VS, KOSZYK, UDOSTĘPNIANIE) -->
   <div class="mb-modal-backdrop" id="drinkModal" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
-    <div class="mb-modal-box mb-modal-wide">
+    <div class="mb-modal-box mb-modal-wide" id="dmSwipeBox">
       <div class="mb-modal-head">
         <div>
           <h2 class="mb-modal-title" id="dmTitle">Nazwa drinka</h2>
           <div class="mb-card-badges" id="dmBadges" style="margin-top:6px;"></div>
         </div>
         <div class="mb-btn-row">
-          <button type="button" class="mb-icon-btn" id="btnDmPrev" title="Poprzedni drink (←)" aria-label="Poprzedni drink">
+          <button type="button" class="mb-icon-btn" id="btnDmPrev" title="Poprzedni drink (← lub przesuń w prawo)" aria-label="Poprzedni drink">
             <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <button type="button" class="mb-icon-btn" id="btnDmNext" title="Następny drink (→)" aria-label="Następny drink">
+          <button type="button" class="mb-icon-btn" id="btnDmNext" title="Następny drink (→ lub przesuń w lewo)" aria-label="Następny drink">
             <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
           <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCloseDrinkModal">Zamknij</button>
@@ -820,17 +893,102 @@
             <p class="mb-dm-instructions" id="dmInstructions"></p>
           </div>
 
-          <div class="mb-btn-row" style="justify-content:flex-end;">
-            <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnDmCopyMissing">Kopiuj brakujące</button>
-            <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnDmLoadCreator">Otwórz w Kreatorze</button>
-            <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnDmFav">Dodaj do ulubionych</button>
+          <div class="mb-btn-row" style="justify-content:space-between;">
+            <div class="mb-btn-row">
+              <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnDmShare" title="Kopiuj bezpośredni link do tego drinka">
+                <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+                <span>Link</span>
+              </button>
+              <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnDmCompare" title="Dodaj do porównywarki 2 drinków (VS)">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>
+                <span>Porównaj VS</span>
+              </button>
+              <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnDmAddCart" title="Dodaj do Kalkulatora Imprezowego">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.5L22 7H6"/></svg>
+                <span>+ Na imprezę</span>
+              </button>
+            </div>
+            <div class="mb-btn-row">
+              <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnDmCopyMissing">Kopiuj brakujące</button>
+              <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnDmLoadCreator">W Kreatorze</button>
+              <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnDmFav">Ulubione</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: GENERATOR LINIJKI DO biblioteka.txt -->
+  <!-- MODAL 2: PORÓWNYWARKA 2 DRINKÓW (TRYB VS) -->
+  <div class="mb-modal-backdrop" id="vsModal" role="dialog" aria-modal="true" aria-labelledby="vsTitle">
+    <div class="mb-modal-box mb-modal-xl">
+      <div class="mb-modal-head">
+        <div>
+          <h2 class="mb-modal-title" id="vsTitle">Porównywarka 2 Drinków (VS)</h2>
+          <p class="mb-modal-text">Zestawienie mocy ABV%, objętości, wszystkich 5 kategorii oceny oraz wspólnych i różniących się składników.</p>
+        </div>
+        <div class="mb-btn-row">
+          <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnVsSwap">Zamień strony</button>
+          <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCloseVsModal">Zamknij</button>
+        </div>
+      </div>
+      <div id="vsContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: KALKULATOR IMPREZOWY I KOSZYK ZAKUPOWY -->
+  <div class="mb-modal-backdrop" id="partyCartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="mb-modal-box mb-modal-wide">
+      <div class="mb-modal-head">
+        <div>
+          <h2 class="mb-modal-title" id="cartTitle">Kalkulator Imprezowy — Koszyk Zakupowy</h2>
+          <p class="mb-modal-text" id="cartSummaryStats">Dodaj wybrane drinki z modalu i ustaw liczbę porcji — przeliczymy wszystkie mililitry na butelki i kartony.</p>
+        </div>
+        <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCloseCartModal">Zamknij</button>
+      </div>
+
+      <div class="mb-cart-split">
+        <div class="mb-box">
+          <div class="mb-box-head">
+            <span class="mb-box-label">Wybrane drinki i liczba porcji</span>
+            <button type="button" class="mb-btn mb-btn-danger mb-btn-sm" id="btnCartClear" disabled>Wyczyść listę</button>
+          </div>
+          <div class="mb-cart-drinks" id="cartDrinksList"></div>
+        </div>
+
+        <div class="mb-box mb-shopping-box">
+          <div class="mb-box-head">
+            <span class="mb-box-label" style="color:var(--mb-ok);">Zsumowana lista zakupów</span>
+            <label class="mb-cart-check" for="cartSubtractBar">
+              <input type="checkbox" id="cartSubtractBar" checked />
+              <span>Pomiń to, co mam w Barku</span>
+            </label>
+          </div>
+          <div class="mb-cart-shop-list" id="cartShoppingList"></div>
+          <div class="mb-modal-actions" style="margin-top:auto;">
+            <button type="button" class="mb-btn mb-btn-accent" id="btnCartCopy" disabled>Kopiuj listę zakupów</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: INSPEKTOR JAKOŚCI biblioteka.txt -->
+  <div class="mb-modal-backdrop" id="diagnosticsModal" role="dialog" aria-modal="true" aria-labelledby="diagTitle">
+    <div class="mb-modal-box mb-modal-wide">
+      <div class="mb-modal-head">
+        <div>
+          <h2 class="mb-modal-title" id="diagTitle">Inspektor jakości biblioteka.txt</h2>
+          <p class="mb-modal-text">Raport dwuprzebiegowego parsera: naprawione aliasy ID, scalone duplikaty i ewentualne brakujące definicje.</p>
+        </div>
+        <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCloseDiagModal">Zamknij</button>
+      </div>
+      <div class="mb-diag-kpis" id="diagSummaryGrid"></div>
+      <div class="mb-diag-details" id="diagDetailsMount"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: GENERATOR LINIJKI DO biblioteka.txt -->
   <div class="mb-modal-backdrop" id="txtGenModal" role="dialog" aria-modal="true" aria-labelledby="tgTitle">
     <div class="mb-modal-box">
       <div class="mb-modal-head">
@@ -872,7 +1030,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: MENU IMPREZOWE (Z MOJEGO BARKU) -->
+  <!-- MODAL 6: MENU IMPREZOWE (Z MOJEGO BARKU) -->
   <div class="mb-modal-backdrop" id="partyMenuModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
     <div class="mb-modal-box mb-modal-wide">
       <div class="mb-modal-head">
@@ -884,12 +1042,40 @@
       </div>
       <div class="mb-party-menu-grid" id="pmGrid"></div>
       <div class="mb-modal-actions">
+        <button type="button" class="mb-btn mb-btn-secondary" id="btnPmFullscreen">
+          <svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          <span>Tryb Pełnoekranowy (TV / Bar)</span>
+        </button>
         <button type="button" class="mb-btn mb-btn-accent" id="btnPmCopy">Kopiuj kartę menu (tekst)</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 4: RULETKA LOSOWANIA DRINKA -->
+  <!-- PEŁNOEKRANOWA KARTA MENU NA DOMÓWKĘ (MONITOR / TV) -->
+  <div class="mb-menucard-overlay" id="menuCardFullscreen" role="dialog" aria-modal="true" aria-label="Pełnoekranowa karta menu baru">
+    <div class="mb-mc-shell">
+      <header class="mb-mc-header">
+        <div>
+          <span class="mb-mc-kicker">KARTA KOKTAJLI · DOMOWY BAR</span>
+          <h2 class="mb-mc-title">MECEPY BAR — MENU NA DZIŚ</h2>
+          <p class="mb-mc-sub" id="mcSubtitle">Wszystkie pozycje gotowe do przygotowania z aktualnego barku</p>
+        </div>
+        <div class="mb-btn-row">
+          <div class="mb-chips" id="mcFilterRow">
+            <button type="button" class="mb-chip active" data-mc-cat="all">Wszystkie</button>
+            <button type="button" class="mb-chip" data-mc-cat="refresh">Orzeźwiające</button>
+            <button type="button" class="mb-chip" data-mc-cat="strong">Mocne</button>
+            <button type="button" class="mb-chip" data-mc-cat="sweet">Słodkie / Deser</button>
+            <button type="button" class="mb-chip" data-mc-cat="zero" style="--chip-col:var(--c-zero);">Bezalkoholowe 0%</button>
+          </div>
+          <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCloseMenuCard">Wyjdź z trybu Menu (Esc)</button>
+        </div>
+      </header>
+      <div class="mb-mc-content" id="mcContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: RULETKA LOSOWANIA DRINKA -->
   <div class="mb-modal-backdrop" id="rouletteModal" role="dialog" aria-modal="true" aria-label="Losowanie drinka">
     <div class="mb-modal-box mb-roulette-box">
       <div class="mb-roulette-kicker">Losowanie z aktualnej listy</div>
@@ -899,7 +1085,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: AWARYJNE WCZYTANIE biblioteka.txt -->
+  <!-- MODAL 8: AWARYJNE WCZYTANIE biblioteka.txt -->
   <div class="mb-modal-backdrop" id="offlineModal" role="dialog" aria-modal="true" aria-labelledby="offTitle">
     <div class="mb-modal-box">
       <div class="mb-modal-head">
@@ -921,12 +1107,13 @@
   <!-- INTEGRACJA Z MOTYWAMI STRONY GŁÓWNEJ -->
   <script src="../motywy.js" defer onerror="this.dataset.missing='1'"></script>
 
-  <!-- MODUŁY APLIKACJI (sound.js dojdzie w Etapie 2) -->
-  <script src="art-svg.js?v=20"></script>
-  <script src="parser.js?v=20"></script>
-  <script src="visualizer.js?v=20"></script>
-  <script src="rating.js?v=20"></script>
-  <script src="sound.js?v=20" onerror="this.dataset.missing='1'"></script>
-  <script src="app.js?v=20"></script>
+  <!-- MODUŁY APLIKACJI (KOLEJNOŚĆ MA ZNACZENIE) -->
+  <script src="art-svg.js?v=25"></script>
+  <script src="parser.js?v=25"></script>
+  <script src="visualizer.js?v=25"></script>
+  <script src="rating.js?v=25"></script>
+  <script src="sound.js?v=25" onerror="this.dataset.missing='1'"></script>
+  <script src="extras.js?v=25" onerror="this.dataset.missing='1'"></script>
+  <script src="app.js?v=25"></script>
 </body>
 </html>
