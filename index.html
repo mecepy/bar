@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
   <div class="mb-bg-glow" aria-hidden="true"></div>
@@ -33,25 +33,21 @@
       </div>
 
       <div class="mb-hud-right">
-        <!-- Przełącznik trybu 0% (tylko bezalkoholowe) -->
         <button type="button" class="mb-hud-btn mb-zero-btn" id="btnZeroMode" aria-pressed="false" title="Pokaż wyłącznie drinki bezalkoholowe 0%">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12.5l2 2 4.5-5"/></svg>
           <span>Tylko 0%</span>
         </button>
 
-        <!-- Guzik synchronizacji z motywy.js ze strony głównej -->
         <button type="button" class="mb-hud-btn is-active" id="btnThemeSync" aria-pressed="true" title="Włącz lub wyłącz motyw ze strony głównej (motywy.js)">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 2.5 2.5 0 0 0 2.5-2.5c0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5a2 2 0 0 1 2-2h2.2A4.5 4.5 0 0 0 21 9c0-3.3-4-6-9-6z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15.5" cy="8.5" r="1"/></svg>
           <span class="mb-hud-label" id="themeSyncLabel">Motyw: WŁ</span>
         </button>
 
-        <!-- Skrót do Ulubionych -->
         <button type="button" class="mb-hud-btn" id="btnHudFavs" title="Pokaż ulubione drinki" aria-label="Ulubione drinki">
           <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.7-7.7 1.1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
           <span class="mb-pill-num" id="hudFavCount">0</span>
         </button>
 
-        <!-- Skrót do Mojego Barku -->
         <button type="button" class="mb-hud-btn" id="btnHudBar" data-view="bar" title="Przejdź do Mojego Barku">
           <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 19V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12"/><line x1="6" y1="11" x2="18" y2="11"/><line x1="10" y1="8" x2="10" y2="8.01"/><line x1="14" y1="8" x2="14" y2="8.01"/></svg>
           <span class="mb-hud-label">Barek</span>
@@ -63,7 +59,6 @@
 
   <!-- GŁÓWNA RAMA APLIKACJI -->
   <div class="mb-shell">
-    <!-- PANEL BOCZNY (DESKTOP) -->
     <aside class="mb-sidebar mb-panel" aria-label="Nawigacja główna">
       <div class="mb-nav-group">
         <div class="mb-nav-label">SEGMENTY</div>
@@ -99,7 +94,6 @@
         </button>
       </div>
 
-      <!-- Karta szybkich statystyk biblioteki -->
       <div class="mb-side-box">
         <div class="mb-nav-label" style="padding:0;">BIBLIOTEKA .TXT</div>
         <div class="mb-side-stat"><span>Przepisy</span><strong id="sideStatDrinks">0</strong></div>
@@ -112,14 +106,12 @@
         </button>
       </div>
 
-      <!-- Informacja o aktywnym motywie ze strony głównej -->
       <div class="mb-season-chip" id="sidebarThemeChip">
         <span class="mb-season-dot" aria-hidden="true"></span>
         <span id="sidebarThemeName">Motyw domyślny</span>
       </div>
     </aside>
 
-    <!-- GŁÓWNA ZAWARTOŚĆ -->
     <main class="mb-main mb-panel">
 
       <!-- SEGMENT 1: KATALOG DRINKÓW -->
@@ -127,7 +119,7 @@
         <div class="mb-view-head">
           <div>
             <h1 class="mb-view-title" id="titleCatalog">Katalog drinków</h1>
-            <p class="mb-view-desc">Przeglądaj przepisy z całego świata, sortuj po mocy lub trudności i sprawdzaj skład warstwowy w szklance.</p>
+            <p class="mb-view-desc">Przeglądaj przepisy z całego świata, sortuj po ocenie silnika, mocy lub trudności i sprawdzaj skład warstwowy w szklance.</p>
           </div>
           <div class="mb-btn-row">
             <button type="button" class="mb-btn mb-btn-accent mb-btn-sm" id="btnRandomCatalog">
@@ -148,9 +140,11 @@
               <input type="search" id="catSearch" class="mb-input mb-input-search" placeholder="Szukaj drinka, składnika, kraju lub smaku (np. rum, Polska, kwaśny)..." />
             </div>
 
-            <select id="catSort" class="mb-select" style="width:auto;min-width:210px;" aria-label="Sortowanie">
+            <select id="catSort" class="mb-select" style="width:auto;min-width:225px;" aria-label="Sortowanie">
               <option value="alpha_asc">Alfabetycznie (A–Z)</option>
               <option value="alpha_desc">Alfabetycznie (Z–A)</option>
+              <option value="rating_desc">Ocena silnika: najwyższe</option>
+              <option value="rating_asc">Ocena silnika: najniższe</option>
               <option value="diff_asc">Trudność: od najprostszych</option>
               <option value="diff_desc">Trudność: od barmańskich</option>
               <option value="abv_asc">Moc %: od najsłabszych (0%)</option>
@@ -212,7 +206,7 @@
 
         <div class="mb-results-bar">
           <span id="catResultsInfo">Wyświetlono 0 drinków</span>
-          <span class="mb-results-hint">Kliknij kartę, aby zobaczyć warstwy, proporcje i instrukcję</span>
+          <span class="mb-results-hint">Kliknij kartę, aby zobaczyć szczegółowe oceny, warstwy i instrukcję</span>
         </div>
 
         <div class="mb-drink-grid" id="catGrid"></div>
@@ -223,7 +217,7 @@
         <div class="mb-view-head">
           <div>
             <h1 class="mb-view-title" id="titleCreator">Kreator własnego drinka</h1>
-            <p class="mb-view-desc">Nalewaj składniki z animacją płynu, dodawaj lód i dekoracje. Szklanka automatycznie powiększy się, gdy przekroczysz jej pojemność.</p>
+            <p class="mb-view-desc">Nalewaj składniki z animacją płynu, dodawaj lód i dekoracje. Silnik na żywo ocenia smak, moc i dopasowanie Twojego miksu.</p>
           </div>
           <div class="mb-btn-row">
             <button type="button" class="mb-btn mb-btn-secondary mb-btn-sm" id="btnCrUndo" disabled>
@@ -316,6 +310,8 @@
                 </button>
               </div>
             </div>
+
+            <div class="mb-box" id="crRatingMount"></div>
 
             <div class="mb-box">
               <div class="mb-box-head">
@@ -446,8 +442,9 @@
               <button type="button" class="mb-seg-btn" data-bar-res="miss1">Brakuje 1 składnika (<span id="barCntMiss1">0</span>)</button>
               <button type="button" class="mb-seg-btn" data-bar-res="miss2">Brakuje 2 składników (<span id="barCntMiss2">0</span>)</button>
             </div>
-            <select id="barResultSort" class="mb-select" style="width:auto;min-width:190px;" aria-label="Sortowanie wyników">
+            <select id="barResultSort" class="mb-select" style="width:auto;min-width:210px;" aria-label="Sortowanie wyników">
               <option value="diff_asc">Trudność: najprostsze</option>
+              <option value="rating_desc">Ocena silnika: najwyższe</option>
               <option value="abv_asc">Moc %: najsłabsze</option>
               <option value="abv_desc">Moc %: najmocniejsze</option>
               <option value="alpha_asc">Alfabetycznie (A–Z)</option>
@@ -503,6 +500,8 @@
 
         <div class="mb-dm-info">
           <div class="mb-dm-metrics" id="dmMetrics"></div>
+
+          <div class="mb-box" style="padding:11px 12px;" id="dmRatingMount"></div>
 
           <div class="mb-box" style="padding:11px 12px;">
             <div class="mb-box-head">
@@ -595,11 +594,14 @@
 
   <div class="mb-toast-host" id="mbToastHost" aria-live="polite"></div>
 
+  <!-- INTEGRACJA Z MOTYWAMI STRONY GŁÓWNEJ (BEZPIECZNY FALLBACK) -->
   <script src="../motywy.js" defer onerror="this.dataset.missing='1'"></script>
 
-  <script src="art-svg.js?v=5"></script>
-  <script src="parser.js?v=5"></script>
-  <script src="visualizer.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <!-- MODUŁY APLIKACJI (KOLEJNOŚĆ ŁADOWANIA MA ZNACZENIE) -->
+  <script src="art-svg.js?v=7"></script>
+  <script src="parser.js?v=7"></script>
+  <script src="visualizer.js?v=7"></script>
+  <script src="rating.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
