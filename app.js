@@ -1,6 +1,7 @@
 /* ==========================================================================
    MECEPY BAR — Główny Kontroler Aplikacji (Katalog, Kreator, Mój Barek, Motywy)
-   + Automatyczny detektor pozycji żartobliwych i niezdatnych do picia
+   + Regulamin 18+ (2 kroki), 3 tryby żartów (plain / marked / hidden)
+   + Pełne wyłączanie zewnętrznych banerów i efektów z motywy.js
    Eksport globalny: window.MecepyBar
    Zależności: window.BarParser, window.BarArt, window.BarVisualizer
    ========================================================================== */
@@ -8,11 +9,11 @@
   'use strict';
 
   const STORAGE_KEYS = Object.freeze({
-    barOwned:    'mecepy_bar_owned_v1',
-    barGarnish:  'mecepy_bar_garnish_v1',
-    favorites:   'mecepy_bar_favs_v1',
-    customList:  'mecepy_bar_custom_v1',
-    prefs:       'mecepy_bar_prefs_v1'
+    barOwned:   'mecepy_bar_owned_v1',
+    barGarnish: 'mecepy_bar_garnish_v1',
+    favorites:  'mecepy_bar_favs_v1',
+    customList: 'mecepy_bar_custom_v1',
+    prefs:      'mecepy_bar_prefs_v1'
   });
 
   const CATALOG_PAGE_SIZE = 48;
@@ -37,23 +38,23 @@
   });
 
   const SEASON_ACCENTS = Object.freeze({
-    winter:    { color: '#60a5fa', label: 'Motyw: Zima' },
-    zima:      { color: '#60a5fa', label: 'Motyw: Zima' },
-    christmas: { color: '#f87171', label: 'Motyw: Święta' },
-    swieta:    { color: '#f87171', label: 'Motyw: Święta' },
-    halloween: { color: '#fb923c', label: 'Motyw: Halloween' },
-    easter:    { color: '#a3e635', label: 'Motyw: Wielkanoc' },
-    wiosna:    { color: '#34d399', label: 'Motyw: Wiosna' },
-    spring:    { color: '#34d399', label: 'Motyw: Wiosna' },
-    summer:    { color: '#fbbf24', label: 'Motyw: Lato' },
-    lato:      { color: '#fbbf24', label: 'Motyw: Lato' },
-    valentine: { color: '#f472b6', label: 'Motyw: Walentynki' },
-    walentynki:{ color: '#f472b6', label: 'Motyw: Walentynki' },
-    newyear:   { color: '#fde047', label: 'Motyw: Sylwester' },
-    sylwester: { color: '#fde047', label: 'Motyw: Sylwester' },
-    cyber:     { color: '#c084fc', label: 'Motyw: Cyber' },
-    neon:      { color: '#22d3ee', label: 'Motyw: Neon' },
-    gold:      { color: '#fbbf24', label: 'Motyw: Złoty' }
+    winter:     { color: '#60a5fa', label: 'Motyw: Zima' },
+    zima:       { color: '#60a5fa', label: 'Motyw: Zima' },
+    christmas:  { color: '#f87171', label: 'Motyw: Święta' },
+    swieta:     { color: '#f87171', label: 'Motyw: Święta' },
+    halloween:  { color: '#fb923c', label: 'Motyw: Halloween' },
+    easter:     { color: '#a3e635', label: 'Motyw: Wielkanoc' },
+    wiosna:     { color: '#34d399', label: 'Motyw: Wiosna' },
+    spring:     { color: '#34d399', label: 'Motyw: Wiosna' },
+    summer:     { color: '#fbbf24', label: 'Motyw: Lato' },
+    lato:       { color: '#fbbf24', label: 'Motyw: Lato' },
+    valentine:  { color: '#f472b6', label: 'Motyw: Walentynki' },
+    walentynki: { color: '#f472b6', label: 'Motyw: Walentynki' },
+    newyear:    { color: '#fde047', label: 'Motyw: Sylwester' },
+    sylwester:  { color: '#fde047', label: 'Motyw: Sylwester' },
+    cyber:      { color: '#c084fc', label: 'Motyw: Cyber' },
+    neon:       { color: '#22d3ee', label: 'Motyw: Neon' },
+    gold:       { color: '#fbbf24', label: 'Motyw: Złoty' }
   });
 
   // --- AUTOMATYCZNY DETEKTOR POZYCJI ŻARTOBLIWYCH I NIEZDATNYCH DO PICIA ---
@@ -67,14 +68,12 @@
     'beka', 'absurd', 'zart', 'mem', 'meme', 'troll', 'prank', 'satyra', 'bekowy'
   ]);
 
-  // Wykrywa chemię, paliwa, płyny techniczne/czyszczące i nie-spożywcze przedmioty/naczynia
   const NON_POTABLE_ING_RE = /(benzyn|paliw|ropa\b|diesel[_\s]?on|1\.9\s*tdi|olej[_\s]?(silnik|naped|przekladn|hamulc|maszyn)|5w30|10w40|naft\w*|rozpuszczaln|rozcienczaln|terpentyn|aceton|denaturat|metanol|borygo|glikol|chlodnic|spryskiwacz|hamulcow|towot|smar\b|piana[_\s]?aktywn|wybielacz|domestos|chlor\w*|detergent|kret do rur|odkamieniacz|zmywacz|plyn do (naczyn|mycia|prania|plukania|podlog|szyb)|kwas (siark|soln|akumulator|azot)|farb[aey]|lakier|klej\b|cement|zapraw|gips|tynk|wd[\s-]?40|odrdzew|silikon|szampon|mydl|zel pod prysznic|pasta do zeb|perfum|dezodorant|antyperspirant|spirytus salicylow|woda utlenion|jodyn|woda[_\s]?basen|kaluz|sciek|trucizn|toksyczn|niezdatn|nie do picia|nie do spozycia|wylacznie wirtualn|myjni)/i;
 
   const NON_POTABLE_VESSEL_RE = /(wydech|tlumik|kalosz|gumiak|trampek|kapec|kask|kanist|kubik|\bibc\b|basen|wiadr|konewk|butelk[ai]?[_\s]?pet|opon|felg|toalet|kibel|klozet|wann|betoniark|taczk|akwarium|doniczk|popielniczk|miska dla psa|kuwet|nocnik|cystern|szamb|rynn|beczk[ai]?\s*200|zbiornik\s*1000)/i;
 
   const NON_POTABLE_GARNISH_RE = /(cygar|kiep|papieros|niedopal|popiol|klucz[_\s]?10|klucz plask|srub|nakretk|gwozdz|zapalk|rekawiczk|kaczuszk|kolo[_\s]?ratunk|smar[_\s]?rim|ze smaru|rdza|rdzy|bateri|skarpet|szmat|gabk|szczotk|papier toalet|kabel|drut|blach|pilnik|mlotek)/i;
 
-  // Wykrywa żarty kulinarne, memy i absurdalne (ale niekoniecznie chemiczne) kombinacje
   const JOKE_ITEM_RE = /(spirytus|bimber|taniewino|amarena|jabol|krople[_\s]?zoladk|woda[_\s]?po[_\s]?ogork|woda[_\s]?po[_\s]?parow|woda[_\s]?z[_\s]?kapust|sok z kiszonej kapust|kranowk|woda[_\s]?z[_\s]?kranu|rosol|kostka[_\s]?rosol|maggi|veget|majonez|keczup|ketchup|musztard|kefir|maslank|zurek|bigos|sledz|kabanos|parowk|boczek|kielbas|pasztet|guma[_\s]?balon|zelki|zbrodni|absurd|beka|zart|troll|prank|satyr|sloik[_\s]?po[_\s]?ogork|sloik[_\s]?po[_\s]?musztard|musztardowk|termos[_\s]?budowlan|studencki budzet|cebula[_\s]?plaster|surowej cebuli)/i;
 
   // --- STAN APLIKACJI ---
@@ -83,6 +82,8 @@
     view: 'catalog', // 'catalog' | 'creator' | 'bar'
     zeroMode: false,
     themeSync: true,
+    rulesAccepted: false,
+    jokeMode: 'plain', // 'plain' (bez oznaczeń) | 'marked' (oznaczaj) | 'hidden' (ukryj całkowicie)
     favorites: new Set(),
     barOwned: new Set(),
     barGarnishes: new Set(),
@@ -107,11 +108,11 @@
       mode: 'mixed',
       autoScale: true,
       dose: '40',
-      rightTab: 'ingredients', // 'ingredients' | 'garnishes' | 'glass' | 'saved'
+      rightTab: 'ingredients',
       pickerSearch: '',
       pickerCat: 'all',
-      ingredients: [], // [{ id, ml }]
-      garnishes: [],   // [id]
+      ingredients: [],
+      garnishes: [],
       undoStack: [],
       scaleNoticeTimer: null
     },
@@ -121,14 +122,14 @@
       cat: 'all',
       ignoreGarnish: true,
       useSubs: true,
-      resTab: 'ready', // 'ready' | 'miss1' | 'miss2'
+      resTab: 'ready',
       sort: 'diff_asc'
     },
 
     modal: {
       drink: null,
       showLayers: false,
-      portion: '1' // '1' | '2' | '4' | 'pitcher'
+      portion: '1'
     }
   };
 
@@ -208,11 +209,11 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  // --- WSTRZYKIWANIE STYLI I STOPKI DLA DYSKRETNYCH OSTRZEŻEŃ ---
-  function injectSafetyStyles() {
-    if (document.getElementById('mbSafetyNoticeStyles')) return;
+  // --- WSTRZYKIWANIE STYLI (OSTRZEŻENIA + REGULAMIN 2-ETAPOWY) ---
+  function injectDynamicStyles() {
+    if (document.getElementById('mbDynamicAppStyles')) return;
     const style = document.createElement('style');
-    style.id = 'mbSafetyNoticeStyles';
+    style.id = 'mbDynamicAppStyles';
     style.textContent = `
       .mb-joke-pill {
         display: inline-flex;
@@ -281,24 +282,189 @@
       }
       .mb-tile-flag.is-danger { color: #fca5a5; }
       .mb-tile-flag.is-joke   { color: #94a3b8; }
-      .mb-footer-note {
-        display: block;
-        margin-top: 5px;
-        font-size: 0.67rem;
+
+      .mb-footer-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px 14px;
+        margin-top: 6px;
+        font-size: 0.68rem;
         color: var(--mb-text-muted, #64748b);
-        opacity: 0.74;
+      }
+      .mb-footer-rules-btn {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #cbd5e1;
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-family: inherit;
+        font-size: 0.67rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      }
+      .mb-footer-rules-btn:hover {
+        border-color: var(--mb-accent, #38bdf8);
+        color: #f8fafc;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      /* Dwuetapowe okno regulaminu i trybu żartów */
+      .mb-rules-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 2600;
+        background: rgba(5, 7, 12, 0.86);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .mb-rules-backdrop.open {
+        display: flex;
+      }
+      .mb-rules-box {
+        width: 100%;
+        max-width: 510px;
+        background: #0f121a;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+        color: #f3f4f6;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .mb-rules-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .mb-rules-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #fbbf24;
+        background: rgba(251, 191, 36, 0.1);
+        border: 1px solid rgba(251, 191, 36, 0.34);
+      }
+      .mb-rules-step {
+        font-size: 0.7rem;
+        color: #94a3b8;
+        font-weight: 600;
+      }
+      .mb-rules-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin: 0;
+        color: #f8fafc;
+      }
+      .mb-rules-list {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.84rem;
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+      .mb-rules-list strong {
+        color: #f8fafc;
+      }
+      .mb-rules-opts {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .mb-rules-opt {
+        width: 100%;
+        text-align: left;
+        font-family: inherit;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 12px;
+        padding: 12px 14px;
+        cursor: pointer;
+        color: #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+      }
+      .mb-rules-opt:hover {
+        border-color: rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .mb-rules-opt.is-picked {
+        border-color: var(--mb-accent, #38bdf8);
+        background: rgba(56, 189, 248, 0.11);
+      }
+      .mb-rules-opt-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+      .mb-rules-opt-tag {
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #cbd5e1;
+      }
+      .mb-rules-opt.is-picked .mb-rules-opt-tag {
+        background: var(--mb-accent, #38bdf8);
+        color: #070b14;
+      }
+      .mb-rules-opt-desc {
+        font-size: 0.76rem;
+        line-height: 1.42;
+        color: #94a3b8;
+      }
+      .mb-rules-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 4px;
       }
     `;
     document.head.appendChild(style);
   }
 
-  function ensureFooterDisclaimer() {
+  function ensureFooterControls() {
     const footer = document.querySelector('.mb-footer');
-    if (!footer || footer.querySelector('.mb-footer-note')) return;
-    const note = document.createElement('span');
-    note.className = 'mb-footer-note';
-    note.textContent = 'Pozycje humorystyczne i absurdalne umieszczono wyłącznie w formie żartu — w rzeczywistości nie będą dobre w smaku, a część z nich jest całkowicie niezdatna do picia.';
-    footer.appendChild(note);
+    if (!footer) return;
+    let meta = footer.querySelector('.mb-footer-meta');
+    if (!meta) {
+      meta = document.createElement('div');
+      meta.className = 'mb-footer-meta';
+      footer.appendChild(meta);
+    }
+    const modeLabel = state.jokeMode === 'hidden'
+      ? 'Żarty: ukryte'
+      : (state.jokeMode === 'marked' ? 'Żarty: oznaczone' : 'Żarty: normalnie');
+    meta.innerHTML = `
+      <span>18+ · Symulator barmański (pozycje żartobliwe wyłącznie dla zabawy).</span>
+      <button type="button" class="mb-footer-rules-btn" id="btnOpenRulesSettings">Regulamin i tryb żartów (${esc(modeLabel)})</button>
+    `;
   }
 
   // --- SILNIK AUTOMATYCZNEJ KLASYFIKACJI SKŁADNIKÓW, NACZYŃ, DODATKÓW I DRINKÓW ---
@@ -343,7 +509,6 @@
       joke = true;
     }
 
-    // 1. Tagi drinka
     const tags = Array.isArray(spec.tags) ? spec.tags : [];
     for (let i = 0; i < tags.length; i++) {
       const tg = norm(tags[i]);
@@ -355,7 +520,6 @@
       }
     }
 
-    // 2. Nazwa i instrukcja drinka (łapie przyszłe dopiski nawet bez tagów)
     if (spec.name || spec.instructions) {
       const drinkBlob = norm(`${spec.name || ''} ${spec.instructions || ''}`);
       if (NON_POTABLE_ING_RE.test(drinkBlob) || NON_POTABLE_VESSEL_RE.test(drinkBlob)) {
@@ -365,7 +529,6 @@
       }
     }
 
-    // 3. Szkło / naczynie
     const glassDef = db && db.glassMap ? db.glassMap.get(spec.glassId) : { id: spec.glassId };
     const gLvl = classifyGlass(glassDef || { id: spec.glassId });
     if (gLvl === 'danger') {
@@ -375,7 +538,6 @@
       joke = true;
     }
 
-    // 4. Składniki
     const ings = Array.isArray(spec.ingredients) ? spec.ingredients : [];
     for (let i = 0; i < ings.length; i++) {
       const def = (db && db.ingredientMap ? db.ingredientMap.get(ings[i].id) : null) || { id: ings[i].id };
@@ -388,7 +550,6 @@
       }
     }
 
-    // 5. Dodatki
     const garns = Array.isArray(spec.garnishes) ? spec.garnishes : [];
     for (let i = 0; i < garns.length; i++) {
       const def = (db && db.garnishMap ? db.garnishMap.get(garns[i]) : null) || { id: garns[i] };
@@ -401,7 +562,6 @@
       }
     }
 
-    // 6. Reguły liczbowe (ekstremalna objętość lub ekstremalne % ABV)
     let abv = typeof spec.abv === 'number' ? spec.abv : null;
     let liquidMl = typeof spec.liquidMl === 'number' ? spec.liquidMl : null;
     if ((abv === null || liquidMl === null) && db && window.BarParser && ings.length) {
@@ -438,6 +598,15 @@
     };
   }
 
+  function isDrinkHidden(drink, db) {
+    return state.jokeMode === 'hidden' && Boolean(analyzeDrinkNotice(drink, db));
+  }
+
+  function getVisibleDrinkNotice(spec, db) {
+    if (state.jokeMode !== 'marked') return null;
+    return analyzeDrinkNotice(spec, db);
+  }
+
   function renderInlineJokeNotice(parentEl, elementId, info) {
     if (!parentEl) return;
     let el = document.getElementById(elementId);
@@ -454,6 +623,149 @@
     if (info.hint) el.title = info.hint;
     else el.removeAttribute('title');
     el.innerHTML = `${WARN_SVG}<span>${esc(info.full)}</span>`;
+  }
+
+  // --- DWUETAPOWE OKNO REGULAMINU I WYBORU TRYBU ŻARTÓW ---
+  function openRulesModal(startStep = 1) {
+    let bd = document.getElementById('mbRulesBackdrop');
+    if (!bd) {
+      bd = document.createElement('div');
+      bd.id = 'mbRulesBackdrop';
+      bd.className = 'mb-rules-backdrop';
+      bd.setAttribute('role', 'dialog');
+      bd.setAttribute('aria-modal', 'true');
+      document.body.appendChild(bd);
+    }
+
+    let step = startStep === 2 ? 2 : 1;
+    let pickedMode = state.jokeMode || 'plain';
+
+    const renderStep = () => {
+      if (step === 1) {
+        bd.innerHTML = `
+          <div class="mb-rules-box">
+            <div class="mb-rules-head">
+              <span class="mb-rules-badge">18+ · Regulamin</span>
+              <span class="mb-rules-step">Krok 1 z 2</span>
+            </div>
+            <h2 class="mb-rules-title">Zanim wejdziesz do MECEPY BAR</h2>
+            <ul class="mb-rules-list">
+              <li><strong>Treści 18+:</strong> katalog zawiera przepisy na drinki alkoholowe. Strona jest przeznaczona dla osób pełnoletnich (dostępny jest też filtr bezalkoholowy <strong>0%</strong>).</li>
+              <li><strong>Charakter symulatora:</strong> aplikacja służy wyłącznie do zabawy, nauki proporcji i eksperymentowania w Kreatorze.</li>
+              <li><strong>Pozycje humorystyczne:</strong> część drinków, naczyń i składników w bazie powstała wyłącznie <strong>w formie żartu</strong> — nie będą dobre w smaku, a część z nich jest całkowicie niezdatna do picia.</li>
+            </ul>
+            <div class="mb-rules-actions">
+              ${state.rulesAccepted ? `<button type="button" class="mb-btn mb-btn-secondary" id="btnRulesCancel">Zamknij</button>` : ''}
+              <button type="button" class="mb-btn mb-btn-accent" id="btnRulesNext">Akceptuję — dalej →</button>
+            </div>
+          </div>
+        `;
+
+        const nextBtn = $('#btnRulesNext', bd);
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            step = 2;
+            renderStep();
+          });
+        }
+        const cancelBtn = $('#btnRulesCancel', bd);
+        if (cancelBtn) {
+          cancelBtn.addEventListener('click', () => bd.classList.remove('open'));
+        }
+        return;
+      }
+
+      bd.innerHTML = `
+        <div class="mb-rules-box">
+          <div class="mb-rules-head">
+            <span class="mb-rules-badge">Tryb żartów</span>
+            <span class="mb-rules-step">Krok 2 z 2</span>
+          </div>
+          <h2 class="mb-rules-title">Jak wyświetlać żartobliwe pozycje?</h2>
+          <div class="mb-rules-opts">
+            <button type="button" class="mb-rules-opt ${pickedMode === 'plain' ? 'is-picked' : ''}" data-pick-joke="plain">
+              <div class="mb-rules-opt-top">
+                <span>Normalnie (bez oznaczeń)</span>
+                <span class="mb-rules-opt-tag">Domyślne</span>
+              </div>
+              <div class="mb-rules-opt-desc">Wszystkie śmieszne drinki, naczynia i składniki są widoczne normalnie, bez dodatkowych etykiet i ostrzeżeń.</div>
+            </button>
+
+            <button type="button" class="mb-rules-opt ${pickedMode === 'marked' ? 'is-picked' : ''}" data-pick-joke="marked">
+              <div class="mb-rules-opt-top">
+                <span>Oznaczaj żarty</span>
+                <span class="mb-rules-opt-tag">Strażnik</span>
+              </div>
+              <div class="mb-rules-opt-desc">Wszystko jest widoczne, ale przy żartobliwych i niezdatnych do picia pozycjach pojawiają się dyskretne ostrzeżenia.</div>
+            </button>
+
+            <button type="button" class="mb-rules-opt ${pickedMode === 'hidden' ? 'is-picked' : ''}" data-pick-joke="hidden">
+              <div class="mb-rules-opt-top">
+                <span>Wyłącz żarty całkowicie</span>
+                <span class="mb-rules-opt-tag">Tylko realne</span>
+              </div>
+              <div class="mb-rules-opt-desc">Ukrywa wszystkie bekowe drinki, naczynia, dodatki i składniki ze strony — zostają wyłącznie realne koktajle.</div>
+            </button>
+          </div>
+          <div class="mb-rules-actions">
+            <button type="button" class="mb-btn mb-btn-secondary" id="btnRulesBack">← Wróć</button>
+            <button type="button" class="mb-btn mb-btn-accent" id="btnRulesFinish">Wejdź do baru</button>
+          </div>
+        </div>
+      `;
+
+      $$('[data-pick-joke]', bd).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pickedMode = btn.dataset.pickJoke;
+          $$('[data-pick-joke]', bd).forEach((el) => el.classList.toggle('is-picked', el.dataset.pickJoke === pickedMode));
+        });
+      });
+
+      const backBtn = $('#btnRulesBack', bd);
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          step = 1;
+          renderStep();
+        });
+      }
+
+      const finishBtn = $('#btnRulesFinish', bd);
+      if (finishBtn) {
+        finishBtn.addEventListener('click', () => {
+          state.rulesAccepted = true;
+          state.jokeMode = pickedMode;
+          saveStorage('prefs');
+          bd.classList.remove('open');
+          ensureFooterControls();
+          applyJokeModeToApp();
+        });
+      }
+    };
+
+    renderStep();
+    bd.classList.add('open');
+  }
+
+  function applyJokeModeToApp() {
+    const db = state.db;
+    if (!db) return;
+
+    // Jeśli w trybie 'hidden' aktualnie wybrane szkło w Kreatorze jest bekowe, wróć na rocks
+    if (state.jokeMode === 'hidden') {
+      const curG = db.glassMap.get(state.creator.glassId);
+      if (classifyGlass(curG)) {
+        state.creator.glassId = db.glassMap.has('rocks') ? 'rocks' : db.glasses[0].id;
+      }
+    }
+
+    populateCatalogFilters();
+    updateGlobalCounters();
+    renderCatalogGrid();
+    if (state.view === 'creator') renderCreatorAll();
+    if (state.view === 'bar') renderBarAll();
+    if (state.modal.drink && $('#drinkModal') && $('#drinkModal').classList.contains('open')) {
+      renderDrinkModal();
+    }
   }
 
   // --- ZAPIS I ODCZYT W localStorage ---
@@ -478,6 +790,8 @@
         if (typeof prefs.autoScale === 'boolean') state.creator.autoScale = prefs.autoScale;
         if (typeof prefs.ignoreGarnish === 'boolean') state.bar.ignoreGarnish = prefs.ignoreGarnish;
         if (typeof prefs.useSubs === 'boolean') state.bar.useSubs = prefs.useSubs;
+        if (typeof prefs.rulesAccepted === 'boolean') state.rulesAccepted = prefs.rulesAccepted;
+        if (['plain', 'marked', 'hidden'].includes(prefs.jokeMode)) state.jokeMode = prefs.jokeMode;
       }
     } catch (e) {}
   }
@@ -500,13 +814,15 @@
           zeroMode: state.zeroMode,
           autoScale: state.creator.autoScale,
           ignoreGarnish: state.bar.ignoreGarnish,
-          useSubs: state.bar.useSubs
+          useSubs: state.bar.useSubs,
+          rulesAccepted: state.rulesAccepted,
+          jokeMode: state.jokeMode
         }));
       }
     } catch (e) {}
   }
 
-  // --- INTEGRACJA Z ../motywy.js (GUZIK U GÓRY WŁ / WYŁ) ---
+  // --- INTEGRACJA Z ../motywy.js (PEŁNE WYŁĄCZANIE BANERA I EFEKTÓW) ---
   function detectSiteTheme() {
     const root = document.documentElement;
     const body = document.body;
@@ -563,6 +879,60 @@
     return { color: null, label: 'Motyw barowy (domyślny)' };
   }
 
+  function toggleExternalThemeAssets(enabled) {
+    // 1. Arkusze CSS z motywy.css i wstrzyknięte style motywów
+    $$('link[rel="stylesheet"]').forEach((link) => {
+      const href = String(link.getAttribute('href') || '').toLowerCase();
+      if (href.includes('motywy')) {
+        link.disabled = !enabled;
+      }
+    });
+
+    $$('style').forEach((st) => {
+      if (st.id === 'mbDynamicAppStyles') return;
+      const idCls = `${st.id || ''} ${st.className || ''}`.toLowerCase();
+      const txt = (st.textContent || '').slice(0, 500).toLowerCase();
+      if (idCls.includes('motyw') || idCls.includes('theme') || idCls.includes('season') || txt.includes('motyw') || txt.includes('swiet')) {
+        st.disabled = !enabled;
+      }
+    });
+
+    // 2. Ukryj / przywróć baner świąteczny i warstwy efektów (canvas/śnieg/dekoracje) z motywy.js
+    const themeElRe = /(motyw|theme-banner|season|holiday|swiet|xmas|christmas|snow|flake|banner|decor|garland|lampk)/i;
+    Array.from(document.body ? document.body.children : []).forEach((el) => {
+      const tag = el.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
+      const cls = String(el.className || '');
+      const id = String(el.id || '');
+      if (cls.includes('mb-') || id.startsWith('mb') || id.endsWith('Modal') || id.startsWith('view-')) return;
+
+      const looksForeignBanner =
+        themeElRe.test(id) ||
+        themeElRe.test(cls) ||
+        el.dataset.motywBanner !== undefined ||
+        tag === 'CANVAS' ||
+        (!cls && !id && (tag === 'DIV' || tag === 'ASIDE' || tag === 'SECTION'));
+
+      if (looksForeignBanner) {
+        if (!enabled) {
+          if (el.dataset.mbPrevDisplay === undefined) {
+            el.dataset.mbPrevDisplay = el.style.display || '';
+          }
+          el.style.setProperty('display', 'none', 'important');
+        } else if (el.dataset.mbPrevDisplay !== undefined) {
+          if (el.dataset.mbPrevDisplay) el.style.display = el.dataset.mbPrevDisplay;
+          else el.style.removeProperty('display');
+        }
+      }
+    });
+
+    // 3. API motywy.js (jeśli dostępne)
+    if (window.MecepyThemes) {
+      if (!enabled && typeof window.MecepyThemes.disable === 'function') window.MecepyThemes.disable();
+      if (enabled && typeof window.MecepyThemes.enable === 'function') window.MecepyThemes.enable();
+    }
+  }
+
   function applyThemeSync() {
     const root = document.documentElement;
     root.dataset.themeSync = state.themeSync ? 'on' : 'off';
@@ -576,6 +946,8 @@
       btn.setAttribute('aria-pressed', state.themeSync ? 'true' : 'false');
     }
     if (lbl) lbl.textContent = state.themeSync ? 'Motyw: WŁ' : 'Motyw: WYŁ';
+
+    toggleExternalThemeAssets(state.themeSync);
 
     if (!state.themeSync) {
       root.style.removeProperty('--mb-accent');
@@ -595,7 +967,11 @@
   function initThemeObserver() {
     if (typeof MutationObserver !== 'function') return;
     themeObserver = new MutationObserver(() => {
-      if (state.themeSync) applyThemeSync();
+      if (state.themeSync) {
+        applyThemeSync();
+      } else {
+        toggleExternalThemeAssets(false);
+      }
     });
     themeObserver.observe(document.documentElement, {
       attributes: true,
@@ -604,11 +980,12 @@
     if (document.body) {
       themeObserver.observe(document.body, {
         attributes: true,
+        childList: true,
         attributeFilter: ['class', 'data-theme']
       });
     }
     window.addEventListener('load', () => {
-      setTimeout(applyThemeSync, 120);
+      setTimeout(applyThemeSync, 150);
     }, { once: true });
   }
 
@@ -635,9 +1012,17 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function getVisibleDrinksList() {
+    const db = state.db;
+    if (!db) return [];
+    if (state.jokeMode !== 'hidden') return db.drinks;
+    return db.drinks.filter((d) => !isDrinkHidden(d, db));
+  }
+
   function updateGlobalCounters() {
     const db = state.db;
-    const totalDrinks = db ? db.drinks.length : 0;
+    const visibleDrinks = getVisibleDrinksList();
+    const totalDrinks = visibleDrinks.length;
     const barCnt = state.barOwned.size;
 
     const setText = (sel, val) => {
@@ -654,11 +1039,21 @@
     setText('#crSavedTabCount', state.customDrinks.length);
 
     if (db) {
-      setText('#sideStatDrinks', db.stats.drinks);
-      setText('#sideStatIngs', db.stats.ingredients);
-      setText('#sideStatGlasses', db.stats.glasses);
-      setText('#sideStatGarnishes', db.stats.garnishes);
-      setText('#hudLibraryStatus', `${db.stats.drinks} drinków · ${db.stats.ingredients} składników`);
+      const visibleIngs = state.jokeMode === 'hidden'
+        ? db.ingredients.filter((i) => !classifyIngredient(i)).length
+        : db.stats.ingredients;
+      const visibleGlasses = state.jokeMode === 'hidden'
+        ? db.glasses.filter((g) => !classifyGlass(g)).length
+        : db.stats.glasses;
+      const visibleGarnishes = state.jokeMode === 'hidden'
+        ? db.garnishes.filter((g) => !classifyGarnish(g)).length
+        : db.stats.garnishes;
+
+      setText('#sideStatDrinks', totalDrinks);
+      setText('#sideStatIngs', visibleIngs);
+      setText('#sideStatGlasses', visibleGlasses);
+      setText('#sideStatGarnishes', visibleGarnishes);
+      setText('#hudLibraryStatus', `${totalDrinks} drinków · ${visibleIngs} składników`);
     }
 
     const btnZero = $('#btnZeroMode');
@@ -683,7 +1078,7 @@
     const isFav = state.favorites.has(drink.id);
     const diffCol = (drink.diffMeta && drink.diffMeta.color) || '#38bdf8';
     const cardAcc = drink.isZero ? 'var(--c-zero)' : diffCol;
-    const jokeInfo = analyzeDrinkNotice(drink, db);
+    const jokeInfo = getVisibleDrinkNotice(drink, db);
 
     const svg = window.BarVisualizer.renderDrinkSvg(drink, db, { compact: true });
     const ingPreview = drink.ingredients
@@ -699,9 +1094,7 @@
       if (matchInfo.missing.length === 0) {
         matchBadges = `<span class="mb-tag mb-tag-ok">Gotowy 100%</span>`;
       } else {
-        const missNames = matchInfo.missing
-          .map((m) => m.name)
-          .join(', ');
+        const missNames = matchInfo.missing.map((m) => m.name).join(', ');
         matchBadges = `<span class="mb-tag mb-tag-miss" title="Brakuje: ${esc(missNames)}">Brakuje: ${esc(missNames)}</span>`;
       }
     }
@@ -750,18 +1143,23 @@
   function populateCatalogFilters() {
     const db = state.db;
     if (!db) return;
+    const visDrinks = getVisibleDrinksList();
 
     const baseWrap = $('#catBaseChips');
     if (baseWrap) {
+      const baseCounts = new Map();
+      visDrinks.forEach((d) => baseCounts.set(d.baseId, (baseCounts.get(d.baseId) || 0) + 1));
       const chips = [
-        `<button type="button" class="mb-chip ${state.catalog.base === 'all' ? 'active' : ''}" data-base="all">Wszystkie (${db.drinks.length})</button>`
+        `<button type="button" class="mb-chip ${state.catalog.base === 'all' ? 'active' : ''}" data-base="all">Wszystkie (${visDrinks.length})</button>`
       ];
       db.bases.forEach((b) => {
+        const cnt = baseCounts.get(b.id) || 0;
+        if (!cnt) return;
         const col = b.id === 'zero' ? 'var(--c-zero)' : (b.id === 'likiery' ? 'var(--c-likier)' : 'var(--c-alkohol)');
         chips.push(`
           <button type="button" class="mb-chip ${state.catalog.base === b.id ? 'active' : ''}" data-base="${esc(b.id)}" style="--chip-col:${col};">
             <span class="mb-chip-dot"></span>
-            <span>${esc(b.label)} (${b.count})</span>
+            <span>${esc(b.label)} (${cnt})</span>
           </button>
         `);
       });
@@ -770,21 +1168,28 @@
 
     const cSel = $('#catCountryFilter');
     if (cSel) {
+      const cCounts = new Map();
+      visDrinks.forEach((d) => cCounts.set(d.country, (cCounts.get(d.country) || 0) + 1));
       const opts = ['<option value="all">Kraj: Wszystkie</option>'];
       db.countries.forEach((c) => {
-        opts.push(`<option value="${esc(c.name)}">${esc(c.name)} (${c.count})</option>`);
+        const cnt = cCounts.get(c.name) || 0;
+        if (cnt > 0) opts.push(`<option value="${esc(c.name)}">${esc(c.name)} (${cnt})</option>`);
       });
       cSel.innerHTML = opts.join('');
-      cSel.value = state.catalog.country;
+      cSel.value = cCounts.has(state.catalog.country) ? state.catalog.country : 'all';
     }
 
     const gSel = $('#catGlassFilter');
     if (gSel) {
       const opts = ['<option value="all">Szkło: Wszystkie</option>'];
       db.glasses.forEach((g) => {
+        if (state.jokeMode === 'hidden' && classifyGlass(g)) return;
         opts.push(`<option value="${esc(g.id)}">${esc(g.name)} (${g.capacity} ml)</option>`);
       });
       gSel.innerHTML = opts.join('');
+      if (state.catalog.glass !== 'all' && state.jokeMode === 'hidden' && classifyGlass(db.glassMap.get(state.catalog.glass))) {
+        state.catalog.glass = 'all';
+      }
       gSel.value = state.catalog.glass;
     }
   }
@@ -795,7 +1200,7 @@
     const c = state.catalog;
     const q = window.BarParser.normalizeText(c.search);
 
-    const list = db.drinks.filter((d) => {
+    const list = getVisibleDrinksList().filter((d) => {
       if (state.zeroMode && !d.isZero) return false;
       if (c.onlyFavs && !state.favorites.has(d.id)) return false;
       if (c.diff !== 'all' && String(d.difficulty) !== String(c.diff)) return false;
@@ -963,8 +1368,9 @@
     let best = null;
     let bestScore = 0;
 
-    for (let i = 0; i < db.drinks.length; i++) {
-      const d = db.drinks[i];
+    const pool = getVisibleDrinksList();
+    for (let i = 0; i < pool.length; i++) {
+      const d = pool[i];
       if (d.ingredients.length < 2) continue;
       let shared = 0;
       for (let j = 0; j < d.ingredients.length; j++) {
@@ -1194,7 +1600,7 @@
 
     if ($('#crStatGlass')) $('#crStatGlass').textContent = `${glass.name} · ${glass.capacity} ml`;
     if ($('#crStatVol')) {
-      const iceNote = m.iceDisplacementMl > 0 ? ` (+lód)` : '';
+      const iceNote = m.iceDisplacementMl > 0 ? ' (+lód)' : '';
       $('#crStatVol').textContent = `${m.liquidMl} / ${glass.capacity} ml${iceNote}`;
     }
     const fillPct = Math.min(100, Math.round(m.fillRatio * 100));
@@ -1235,7 +1641,7 @@
     const pouredBox = $('#crPouredList');
     if (pouredBox) {
       if (!cr.ingredients.length) {
-        pouredBox.innerHTML = `<div class="mb-empty-sm">Wybierz składniki po prawej stronie, aby zacząć nalewanie.</div>`;
+        pouredBox.innerHTML = '<div class="mb-empty-sm">Wybierz składniki po prawej stronie, aby zacząć nalewanie.</div>';
       } else {
         pouredBox.innerHTML = cr.ingredients.map((item, idx) => {
           const d = db.ingredientMap.get(item.id);
@@ -1269,9 +1675,8 @@
       }).join('');
     }
 
-    // Automatyczny dyskretny komunikat w Kreatorze dla żartobliwych lub niezdatnych do picia kombinacji
     const noticeHost = (gBox && gBox.parentElement) || (pouredBox && pouredBox.parentElement);
-    renderInlineJokeNotice(noticeHost, 'crJokeNote', analyzeDrinkNotice(spec, db));
+    renderInlineJokeNotice(noticeHost, 'crJokeNote', getVisibleDrinkNotice(spec, db));
   }
 
   function renderCreatorPicker() {
@@ -1302,7 +1707,7 @@
     if (tab === 'ingredients') {
       if (chips) {
         const cats = Object.values(window.BarParser.CATEGORY_META).sort((a, b) => a.order - b.order);
-        const ch = [`<button type="button" class="mb-chip ${cr.pickerCat === 'all' ? 'active' : ''}" data-cr-cat="all">Wszystkie</button>`];
+        const ch = ['<button type="button" class="mb-chip ' + (cr.pickerCat === 'all' ? 'active' : '') + '" data-cr-cat="all">Wszystkie</button>'];
         cats.forEach((c) => {
           ch.push(`
             <button type="button" class="mb-chip ${cr.pickerCat === c.id ? 'active' : ''}" data-cr-cat="${c.id}" style="--chip-col:${c.color};">
@@ -1314,6 +1719,7 @@
       }
 
       const items = db.ingredients.filter((ing) => {
+        if (state.jokeMode === 'hidden' && classifyIngredient(ing)) return false;
         if (state.zeroMode && ing.abv > 0) return false;
         if (cr.pickerCat !== 'all' && ing.category !== cr.pickerCat) return false;
         if (q && !ing.nameNorm.includes(q) && !ing.id.includes(q)) return false;
@@ -1328,7 +1734,7 @@
       grid.innerHTML = items.map((ing) => {
         const col = ing.catMeta ? ing.catMeta.color : '#38bdf8';
         const poured = cr.ingredients.reduce((s, x) => s + (x.id === ing.id ? x.ml : 0), 0);
-        const cls = classifyIngredient(ing);
+        const cls = state.jokeMode === 'marked' ? classifyIngredient(ing) : null;
         const rightMeta = cls === 'danger'
           ? '<span class="mb-tile-flag is-danger" title="Pozycja w formie żartu — niezdatna do picia">NIE DO PICIA</span>'
           : (cls === 'joke'
@@ -1357,29 +1763,30 @@
 
     // 2. ZAKŁADKA DODATKI
     if (tab === 'garnishes') {
-      const subgroups = Array.from(new Set(db.garnishes.map((g) => g.subgroup)));
+      const visibleGarnishes = db.garnishes.filter((g) => !(state.jokeMode === 'hidden' && classifyGarnish(g)));
+      const subgroups = Array.from(new Set(visibleGarnishes.map((g) => g.subgroup)));
       if (chips) {
-        const ch = [`<button type="button" class="mb-chip ${cr.pickerCat === 'all' ? 'active' : ''}" data-cr-cat="all">Wszystkie</button>`];
+        const ch = ['<button type="button" class="mb-chip ' + (cr.pickerCat === 'all' ? 'active' : '') + '" data-cr-cat="all">Wszystkie</button>'];
         subgroups.forEach((sg) => {
           ch.push(`<button type="button" class="mb-chip ${cr.pickerCat === sg ? 'active' : ''}" data-cr-cat="${esc(sg)}" style="--chip-col:var(--c-dodatek);">${esc(sg)}</button>`);
         });
         chips.innerHTML = ch.join('');
       }
 
-      const list = db.garnishes.filter((g) => {
+      const list = visibleGarnishes.filter((g) => {
         if (cr.pickerCat !== 'all' && g.subgroup !== cr.pickerCat) return false;
         if (q && !g.nameNorm.includes(q) && !g.id.includes(q)) return false;
         return true;
       });
 
       if (!list.length) {
-        grid.innerHTML = `<div class="mb-empty" style="grid-column:1/-1;">Brak pasujących dodatków.</div>`;
+        grid.innerHTML = '<div class="mb-empty" style="grid-column:1/-1;">Brak pasujących dodatków.</div>';
         return;
       }
 
       grid.innerHTML = list.map((g) => {
         const on = cr.garnishes.includes(g.id);
-        const cls = classifyGarnish(g);
+        const cls = state.jokeMode === 'marked' ? classifyGarnish(g) : null;
         const flagRow = cls === 'danger'
           ? '<div class="mb-pick-meta"><span class="mb-tile-flag is-danger">ŻART · NIE DO PICIA</span><span></span></div>'
           : (cls === 'joke' ? '<div class="mb-pick-meta"><span class="mb-tile-flag is-joke">W FORMIE ŻARTU</span><span></span></div>' : '');
@@ -1401,9 +1808,10 @@
 
     // 3. ZAKŁADKA SZKLANKA
     if (tab === 'glass') {
-      grid.innerHTML = db.glasses.map((g) => {
+      const glasses = db.glasses.filter((g) => !(state.jokeMode === 'hidden' && classifyGlass(g)));
+      grid.innerHTML = glasses.map((g) => {
         const active = g.id === cr.glassId;
-        const cls = classifyGlass(g);
+        const cls = state.jokeMode === 'marked' ? classifyGlass(g) : null;
         const leftLabel = cls === 'danger'
           ? '<span class="mb-tile-flag is-danger">ŻART · NIE DO PICIA</span>'
           : (cls === 'joke'
@@ -1435,7 +1843,7 @@
     if (!listEl) return;
 
     if (!state.customDrinks.length) {
-      listEl.innerHTML = `<div class="mb-empty-sm">Nie masz jeszcze zapisanych własnych przepisów. Zbuduj drink w Kreatorze i kliknij „Zapisz przepis”.</div>`;
+      listEl.innerHTML = '<div class="mb-empty-sm">Nie masz jeszcze zapisanych własnych przepisów. Zbuduj drink w Kreatorze i kliknij „Zapisz przepis”.</div>';
       return;
     }
 
@@ -1525,7 +1933,7 @@
     const out = { ready: [], miss1: [], miss2: [] };
     if (!db) return out;
 
-    db.drinks.forEach((drink) => {
+    getVisibleDrinksList().forEach((drink) => {
       if (state.zeroMode && !drink.isZero) return;
 
       const missing = [];
@@ -1579,6 +1987,7 @@
     const tabsWrap = $('#barCatTabs');
     const grid = $('#barIngGrid');
     const cats = Object.values(window.BarParser.CATEGORY_META).sort((a, b) => a.order - b.order);
+    const visGarnishes = db.garnishes.filter((g) => !(state.jokeMode === 'hidden' && classifyGarnish(g)));
 
     if (tabsWrap) {
       const ch = [
@@ -1602,10 +2011,10 @@
     const q = window.BarParser.normalizeText(state.bar.search);
 
     if (state.bar.cat === 'garnishes') {
-      const list = db.garnishes.filter((g) => !q || g.nameNorm.includes(q) || g.id.includes(q));
+      const list = visGarnishes.filter((g) => !q || g.nameNorm.includes(q) || g.id.includes(q));
       grid.innerHTML = list.map((g) => {
         const has = state.barGarnishes.has(g.id);
-        const cls = classifyGarnish(g);
+        const cls = state.jokeMode === 'marked' ? classifyGarnish(g) : null;
         const note = cls === 'danger'
           ? '<span class="mb-tile-flag is-danger">Żart · nie do picia</span>'
           : (cls === 'joke' ? '<span class="mb-tile-flag is-joke">W formie żartu</span>' : '');
@@ -1619,11 +2028,12 @@
             ${note}
           </button>
         `;
-      }).join('') || `<div class="mb-empty-sm" style="grid-column:1/-1;">Brak dekoracji pasujących do wyszukiwania.</div>`;
+      }).join('') || '<div class="mb-empty-sm" style="grid-column:1/-1;">Brak dekoracji pasujących do wyszukiwania.</div>';
       return;
     }
 
     const list = db.ingredients.filter((ing) => {
+      if (state.jokeMode === 'hidden' && classifyIngredient(ing)) return false;
       if (state.zeroMode && ing.abv > 0) return false;
       if (state.bar.cat !== 'all' && ing.category !== state.bar.cat) return false;
       if (q && !ing.nameNorm.includes(q) && !ing.id.includes(q)) return false;
@@ -1631,14 +2041,14 @@
     });
 
     if (!list.length) {
-      grid.innerHTML = `<div class="mb-empty-sm" style="grid-column:1/-1;">Brak składników pasujących do filtra.</div>`;
+      grid.innerHTML = '<div class="mb-empty-sm" style="grid-column:1/-1;">Brak składników pasujących do filtra.</div>';
       return;
     }
 
     grid.innerHTML = list.map((ing) => {
       const has = state.barOwned.has(ing.id);
       const col = ing.catMeta ? ing.catMeta.color : '#38bdf8';
-      const cls = classifyIngredient(ing);
+      const cls = state.jokeMode === 'marked' ? classifyIngredient(ing) : null;
       const note = cls === 'danger'
         ? '<span class="mb-tile-flag is-danger">Żart · nie do picia</span>'
         : (cls === 'joke' ? '<span class="mb-tile-flag is-joke">W formie żartu</span>' : '');
@@ -1670,7 +2080,6 @@
     if ($('#barIgnoreGarnish')) $('#barIgnoreGarnish').checked = state.bar.ignoreGarnish;
     if ($('#barUseSubs')) $('#barUseSubs').checked = state.bar.useSubs;
 
-    // Asystent Zakupów: TOP 6 realnych składników (pomija pozycje niezdatne do picia)
     const shopList = $('#barShoppingList');
     if (shopList) {
       const counts = new Map();
@@ -1689,7 +2098,7 @@
 
       if (!ranked.length) {
         const freq = new Map();
-        db.drinks.forEach((d) => {
+        getVisibleDrinksList().forEach((d) => {
           if (state.zeroMode && !d.isZero) return;
           d.ingredients.forEach((row) => {
             if (!state.barOwned.has(row.id)) {
@@ -1707,7 +2116,7 @@
 
       const top = ranked.slice(0, 6);
       if (!top.length) {
-        shopList.innerHTML = `<span class="mb-muted-sm">Masz już niemal pełny barek — większość drinków jest gotowa!</span>`;
+        shopList.innerHTML = '<span class="mb-muted-sm">Masz już niemal pełny barek — większość drinków jest gotowa!</span>';
       } else {
         shopList.innerHTML = top.map((item) => {
           const badge = item.isDirectUnlock ? `+${item.cnt} gotowych` : `w ${item.cnt} drinkach`;
@@ -1783,7 +2192,7 @@
       $('#dmBadges').innerHTML = `
         <span class="mb-tag">${esc(drink.country)}</span>
         <span class="mb-tag" style="color:${diffCol};border-color:${diffCol}55;">Trudność ${drink.difficulty} · ${esc(drink.diffMeta ? drink.diffMeta.label : '')}</span>
-        ${drink.isZero ? `<span class="mb-tag mb-tag-zero">Bezalkoholowy 0%</span>` : `<span class="mb-tag" style="color:var(--c-alkohol);">${esc(drink.baseLabel)}</span>`}
+        ${drink.isZero ? '<span class="mb-tag mb-tag-zero">Bezalkoholowy 0%</span>' : `<span class="mb-tag" style="color:var(--c-alkohol);">${esc(drink.baseLabel)}</span>`}
         <span class="mb-tag">${esc(drink.methodLabel)}</span>
       `;
     }
@@ -1877,7 +2286,7 @@
 
     const instrEl = $('#dmInstructions');
     if (instrEl) instrEl.textContent = drink.instructions;
-    renderInlineJokeNotice(instrEl ? instrEl.parentElement : null, 'dmJokeNote', analyzeDrinkNotice(drink, db));
+    renderInlineJokeNotice(instrEl ? instrEl.parentElement : null, 'dmJokeNote', getVisibleDrinkNotice(drink, db));
 
     const favBtn = $('#btnDmFav');
     if (favBtn) {
@@ -1953,11 +2362,7 @@
       if (!db.ingredientMap.has(id)) state.barOwned.delete(id);
     }
 
-    populateCatalogFilters();
-    updateGlobalCounters();
-    renderCatalogGrid();
-    if (state.view === 'creator') renderCreatorAll();
-    if (state.view === 'bar') renderBarAll();
+    applyJokeModeToApp();
 
     if (db.warnings && db.warnings.length) {
       console.warn('[MECEPY BAR] Ostrzeżenia z parsera biblioteka.txt:', db.warnings);
@@ -1978,6 +2383,11 @@
   // --- OBSŁUGA ZDARZEŃ ---
   function bindEvents() {
     document.addEventListener('click', (e) => {
+      if (e.target.closest('#btnOpenRulesSettings')) {
+        openRulesModal(2);
+        return;
+      }
+
       const navBtn = e.target.closest('[data-view]');
       if (navBtn && (navBtn.classList.contains('mb-nav-btn') || navBtn.classList.contains('mb-bnav-btn') || navBtn.id === 'btnHudBar')) {
         switchView(navBtn.dataset.view);
@@ -2407,7 +2817,14 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAllModals();
+      if (e.key === 'Escape') {
+        const rulesBd = document.getElementById('mbRulesBackdrop');
+        if (rulesBd && rulesBd.classList.contains('open') && state.rulesAccepted) {
+          rulesBd.classList.remove('open');
+          return;
+        }
+        closeAllModals();
+      }
     });
 
     if ($('#btnDmToggleLayers')) {
@@ -2504,8 +2921,7 @@
         state.db.drinks.unshift(parsed);
         state.db.drinkMap.set(parsed.id, parsed);
         state.db.stats.drinks = state.db.drinks.length;
-        populateCatalogFilters();
-        updateGlobalCounters();
+        applyJokeModeToApp();
         closeAllModals();
         switchView('catalog');
         showToast(`Dodano „${parsed.name}” do Katalogu w tej sesji.`, 'ok');
@@ -2540,14 +2956,18 @@
 
   // --- INICJALIZACJA ---
   function init() {
-    injectSafetyStyles();
-    ensureFooterDisclaimer();
+    injectDynamicStyles();
     loadStorage();
+    ensureFooterControls();
     applyThemeSync();
     initThemeObserver();
     bindEvents();
     updateGlobalCounters();
     bootLibrary();
+
+    if (!state.rulesAccepted) {
+      openRulesModal(1);
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -2560,6 +2980,15 @@
     getState: () => state,
     switchView,
     openDrinkModal,
+    openRulesModal,
+    setJokeMode: (mode) => {
+      if (['plain', 'marked', 'hidden'].includes(mode)) {
+        state.jokeMode = mode;
+        saveStorage('prefs');
+        ensureFooterControls();
+        applyJokeModeToApp();
+      }
+    },
     reloadLibrary: bootLibrary
   });
 })();
