@@ -1748,3 +1748,84 @@ Shirley Temple 0% | USA | 1 | szklo_sloik_lemoniada | budowany | cubes | gradien
 Roy Rogers 0% | USA | 1 | highball | budowany | cubes | gradient | cola_pl:170,grenadyna:25 | cherry | 0%,slodki,orzezwiajacy | Wlej schłodzoną colę na kostki lodu, dodaj grenadynę i udekoruj wisienką koktajlową. | -
 Arnold Palmer 0% | USA | 1 | szklo_sloik_lemoniada | budowany | cubes | layered | icetea_cytryna_pl:110,lemoniada_rzemieslnicza:110 | lemon_wheel,mint | 0%,orzezwiajacy,cytrusowy,lekki | Do słoika z lodem wlej pół na pół mrożoną herbatę cytrynową i lemoniadę, udekoruj miętą i plastrem cytryny. | -
 Limonkowa Lemoniada Miętowa 0% | Polska | 2 | szklo_sloik_lemoniada | budowany | crushed | mixed | woda_gazowana_pl:150,sok_limonka:30,syrop_mojito_mieta_pl:25,syrop_cukr:10 | lime_wheel,mint,straw | 0%,orzezwiajacy,cytrusowy,lekki | Wlej syrop miętowy, cukrowy i świeżą limonkę na kruszony lód w słoiku, dopełnij wodą gazowaną i dokładnie zamieszaj. | -
+[SZKLO]
+# ==========================================================================
+# CZĘŚĆ 8 — 24 UNIKALNE SZKLANKI CUSTOMOWE (NIETYPOWE + ŚWIĄTECZNE)
+# Format: id | Nazwa | Pojemność_ml | Typ_SVG | Kolor_akcentu | AutoSkala | Opis
+# ==========================================================================
+szklo_fiolka_alchemika | Kolba Alchemika | 260 | alchemist_flask | #a855f7 | nie | Pękata kolba laboratoryjna z długą szyjką pod eliksiry i dymne miksy.
+szklo_krysztal_lodu | Kryształ Lodu | 250 | ice_prism | #38bdf8 | nie | Kanciasta, fasetowana szklanka rzeźbiona jak bryła górskiego lodu.
+szklo_zarowka_bar | Szklanka Żarówka | 320 | lightbulb_glass | #facc15 | nie | Kultowa szklanka w kształcie żarówki z metalowym gwintem u góry.
+szklo_klepsydra | Szklanka Klepsydra | 280 | hourglass_glass | #22d3ee | nie | Przewężona w talii szklanka eksponująca kontrastowe warstwy.
+szklo_muszla_perla | Kielich Muszla | 350 | shell_chalice | #67e8f9 | nie | Perłowy kielich z żebrowaniem muszli morskiej pod drinki tropikalne.
+szklo_latarnia_pirata | Beczułka Korsarza | 360 | pirate_barrel | #d97706 | nie | Pękata szklana beczułka z obręczami pod rumy korzenne i Tiki.
+szklo_diament_skos | Skośny Diament | 260 | tilted_diamond | #fbbf24 | nie | Geometryczna szklanka do whisky oparta na ściętym, skośnym dnie.
+szklo_fajka_barowa | Szklana Fajka (Port Sipper) | 220 | glass_pipe | #ea580c | nie | Barowa fajka z wbudowaną szklaną rurką do powolnego sączenia od dna.
+szklo_kaktus_puchar | Puchar Kaktus | 340 | cactus_glass | #4ade80 | nie | Pustynny puchar w kształcie meksykańskiego kaktusa z ramionami.
+szklo_czaszka_krysztal | Kryształowa Czaszka | 300 | crystal_skull | #f43f5e | nie | Masywna szklanka formowana w kształt czaszki pod ogniste drinki.
+szklo_rog_wikinga | Róg Wikinga | 450 | viking_horn | #f59e0b | nie | Zakrzywiony szklany róg na metalowym stojaku pod piwa i miody.
+szklo_puszka_craft | Szklana Puszka Craft | 420 | glass_can | #84cc16 | nie | Szklanka o sylwetce puszki z profilowanym rantem pod cydry i krafty.
+szklo_kielich_lotos | Kielich Kwiat Lotosu | 300 | lotus_goblet | #f472b6 | nie | Kieliszek z czaszą ułożoną jak rozkwitające płatki lotosu.
+szklo_kula_disco | Kula Dyskotekowa | 350 | disco_ball | #e879f9 | nie | Okrągła fasetowana kula disco pod imprezowe i deserowe koktajle.
+szklo_ananas_zloty | Złoty Ananas | 400 | golden_pineapple | #fde047 | nie | Egzotyczne naczynie w kształcie ananasa z koroną liści.
+szklo_zlewka_lab | Zlewka Laboratoryjna | 350 | lab_beaker | #0ea5e9 | nie | Szklana zlewka z dzióbkiem i podziałką mililitrów pod miksy 0%.
+szklo_chmura_kubek | Szklanka Chmurka | 320 | cloud_cup | #bae6fd | nie | Obła, puszysta szklanka w kształcie chmury pod kremowe napoje.
+szklo_bombka_swieta | Bombka Świąteczna | 300 | xmas_ornament | #ef4444 | nie | Okrągła szklana bombka ze złotym uchwytem na świąteczne miksy.
+szklo_choinka_szklo | Szklana Choinka | 320 | xmas_tree_glass | #22c55e | nie | Piętrowa szklanka w kształcie choinki zwieńczona świątecznym akcentem.
+szklo_gwiazda_sylwester | Kielich Gwiazda | 240 | star_flute | #fde047 | nie | Smukły kieliszek sylwestrowy z gwiaździstą czaszą i złotą nóżką.
+szklo_serce_walentynki | Kielich Serce | 260 | heart_chalice | #fb7185 | nie | Romantyczny kieliszek z czaszą wyprofilowaną w kształt serca.
+szklo_kociol_wiedzmy | Kociołek Wiedźmy | 380 | witch_cauldron | #a3e635 | nie | Pękaty kociołek na nóżkach pod dymiące mikstury na Halloween.
+szklo_pisanka_puchar | Puchar Pisanka | 290 | easter_egg_cup | #facc15 | nie | Owalny puchar w kształcie otwartej pisanki na nóżce.
+szklo_kula_wrozki | Kryształowa Kula Wróżki | 320 | crystal_ball | #818cf8 | nie | Idealna sfera na mistycznym postumencie pod wieczór andrzejkowy.
+[DRINKI]
+# ==========================================================================
+# CZĘŚĆ 8A — NIETYPOWE DRINKI W CUSTOMOWYCH SZKLANKACH (1/2)
+# Format: Nazwa | Kraj | Trudność | Szkło | Metoda | Lód | Tryb | Składniki(id:ml) | Dodatki | Tagi | Instrukcja | Opcje
+# ==========================================================================
+
+# --- WÓDKA ---
+Eliksir Fioletowej Mgły | Polska | 3 | szklo_fiolka_alchemika | warstwowy | cubes | gradient | wodka:45,wodka_sm_czarna_porzeczka:20,likier_bez_kwiat:15,sok_cytryna:25,tonik:80 | rosemary,lemon_wheel | owocowy,orzezwiajacy,cytrusowy | Wlej do kolby z lodem wódkę, likier z czarnego bzu i sok z cytryny, dopełnij tonikiem, a na wierzch powoli dolej czarną porzeczkę. | -
+Arktyczny Lodowiec | Islandia | 2 | szklo_krysztal_lodu | budowany | big_cube | gradient | wodka:45,blue_curacao:20,sok_limonka:20,syrop_mojito_mieta_pl:15,sprite:90 | mint,lime_wheel | orzezwiajacy,cytrusowy,slodki | Do fasetowanej szklanki włóż dużą bryłę lodu, wlej syrop miętowy, limonkę i Sprite, a z góry powoli nalej wódkę z Blue Curaçao. | -
+
+# --- GIN ---
+Neonowa Żarówka Yuzu | Japonia | 3 | szklo_zarowka_bar | shaker | cubes | mixed | gin:45,limoncello:20,sok_marakuja:55,sok_cytryna:20,tonik_bitter_lemon:90 | lemon_wheel,mint | cytrusowy,tropikalny,gorzki,orzezwiajacy | Wstrząśnij gin, Limoncello, marakuję i sok z cytryny z lodem, przelej do szklanki-żarówki i dopełnij gorzkim Bitter Lemonem. | -
+Piasek Czasu | Wielka Brytania | 3 | szklo_klepsydra | warstwowy | crushed | gradient | syrop_malina_pl:20,gin_rozowy:45,sok_cytryna:25,syrop_bez:15,woda_gaz:85 | strawberry,mint | owocowy,orzezwiajacy,kwasny,warstwowy | Na dno klepsydry wlej syrop malinowy, zasyp kruszonym lodem, a górną część wypełnij wstrząśniętym różowym ginem z cytryną, bzem i wodą gazowaną. | -
+
+# --- RUM ---
+Perła Syreny | Karaiby | 4 | szklo_muszla_perla | shaker | crushed | gradient | rum_bialy:40,malibu:25,blue_curacao:15,sok_ananas:90,krem_kokos:30,sok_limonka:15 | pineapple_wedge,umbrella | tropikalny,kremowy,owocowy,slodki | Wstrząśnij rum, Malibu, ananas, krem kokosowy i limonkę, przelej do kielicha-muszli na kruszony lód i dodaj błękitny akcent Blue Curaçao. | -
+Złoto Korsarza | Jamajka | 3 | szklo_latarnia_pirata | warstwowy | cubes | float | rum_spiced_pl:45,rum_ciemny:20,syrop_korzenny_pl:15,sok_limonka:20,sok_ananas:60,ginger_beer:90 | lime_wheel,cinnamon | pikantny,korzenny,tropikalny | W beczułce z lodem połącz korzenny rum, ananas, limonkę, syrop korzenny i pikantne Ginger Beer, a po wierzchu nalej float z ciemnego rumu. | -
+
+# --- WHISKY / BOURBON ---
+Skośny Bursztyn Klonowy | USA | 3 | szklo_diament_skos | mieszany | big_cube | mixed | bourbon:50,likier_pomaranczowy_pl:15,syrop_klonowy_agawa_pl:15,angostura:5,sok_cytryna:20 | orange_slice,cherry | mocny,slodki,wytrawny,korzenny | Wymieszaj długo w szklanicy z lodem bourbon, likier pomarańczowy, syrop klonowy, cytrynę i Angosturę, po czym przecedź na dużą bryłę w skośnym diamencie. | -
+Dymna Fajka Dżentelmena | Szkocja | 4 | szklo_fajka_barowa | mieszany | none | mixed | whisky:45,wino_wermut_rosso:25,likier_czekoladowy_pl:20,syrop_korzenny_pl:10,angostura:5 | star_anise,orange_slice | mocny,wytrawny,gorzki,deserowy | Wymieszaj w szklanicy z lodem szkocką whisky, czerwony wermut, czekoladę, syrop korzenny i bitters, przecedź bez lodu do szklanej fajki i sącz przez rurkę. | -
+
+# --- TEQUILA / MEZCAL ---
+Fatamorgana Kaktusowa | Meksyk | 3 | szklo_kaktus_puchar | shaker | cubes | mixed | tequila_srebrna:45,triple_sec:20,sok_kaktus_pl:110,sok_limonka:25,syrop_klonowy_agawa_pl:15 | salt_rim,lime_wheel | cytrusowy,owocowy,orzezwiajacy | Zrób solony rant na pucharze-kaktusie, wstrząśnij tequilę, Triple Sec, sok kaktusowy, limonkę i agawę, a następnie przelej na świeży lód. | -
+Krwawy Mezcal El Diablo | Meksyk | 4 | szklo_czaszka_krysztal | shaker | cubes | gradient | mezcal:40,likier_ziolowy_pl:15,sok_granat_pl:60,sok_limonka:20,ginger_beer:80 | lime_wheel,rosemary | pikantny,gorzki,owocowy,mocny | Wstrząśnij dymny mezcal, likier ziołowy i limonkę, przelej do kryształowej czaszki z lodem, dopełnij Ginger Beer i powoli wlej sok z granatu. | -
+
+# --- PIWO / CYDR ---
+Miód Walkirii | Polska | 3 | szklo_rog_wikinga | mieszany | none | mixed | piwo_miodowe:240,miod_pitny:60,whisky_miodowa:30,syrop_imbir_pl:15,sok_cytryna:15 | lemon_wheel,cinnamon | piwo,slodki,pikantny,korzenny | Wlej do rogu wikinga schłodzony miód pitny, miodową whisky, imbir i cytrynę, a następnie delikatnie dopełnij piwem miodowym po ściance. | -
+Chmielowy Sad Craft | Polska | 3 | szklo_puszka_craft | warstwowy | cubes | gradient | cydr_pl:180,piwo_ipa:110,syrop_czarny_bez_pl:20,sok_grejpfrut_pl:50,sok_limonka:15 | lime_wheel,mint | piwo,gorzki,orzezwiajacy,owocowy | Do szklanej puszki z lodem wlej syrop z czarnego bzu, limonkę i grejpfrut, dolej cydr jabłkowy i delikatnie wykończ aromatycznym IPA. | -
+[DRINKI]
+# ==========================================================================
+# CZĘŚĆ 8B — NIETYPOWE DRINKI W CUSTOMOWYCH SZKLANKACH (2/2 + ŚWIĄTECZNE)
+# Format: Nazwa | Kraj | Trudność | Szkło | Metoda | Lód | Tryb | Składniki(id:ml) | Dodatki | Tagi | Instrukcja | Opcje
+# ==========================================================================
+
+# --- WINO I LIKIERY ---
+Różany Lotos Rosé | Włochy | 3 | szklo_kielich_lotos | warstwowy | cubes | gradient | wino_rozowe:100,likier_bez_kwiat:20,syrop_truskawka_pl:15,sok_cytryna:15,tonik_pink_pl:55 | strawberry,mint | wino,owocowy,orzezwiajacy,lekki | Na dno kielicha wlej syrop truskawkowy, cytrynę i likier z czarnego bzu na lód, następnie dopełnij różowym winem i różowym tonikiem. | -
+Dyskotekowy Neon 80s | USA | 3 | szklo_kula_disco | shaker | crushed | gradient | likier_brzoskwiniowy_pl:30,wodka:30,blue_curacao:15,sok_ananas:85,sok_limonka:20,syrop_arbuz_guma_pl:15,sprite:40 | cherry,umbrella | owocowy,slodki,tropikalny,orzezwiajacy | Wstrząśnij likier brzoskwiniowy, wódkę, ananas, limonkę i syrop z lodem, przelej do kuli disco na kruszony lód, dopełnij Spritem i wykończ Blue Curaçao. | -
+Złota Korona Ananasa | Hawaje | 3 | szklo_ananas_zloty | shaker | crushed | gradient | likier_kokosowy_pl:35,rum_zloty:30,likier_bananowy_pl:20,sok_ananas:110,sok_mango_pl:50,sok_limonka:15 | pineapple_wedge,mint,umbrella | tropikalny,owocowy,slodki | Wstrząśnij likier kokosowy, złoty rum, banan, ananas i limonkę, przelej do złotego ananasa na kruszony lód i dopełnij nektarem mango. | -
+
+# --- BEZALKOHOLOWE 0% ---
+Błękitna Reakcja Lab 0% | Polska | 3 | szklo_zlewka_lab | warstwowy | cubes | layered | syrop_blue_curacao_zero:20,sok_limonka:25,izotonik_niebieski_pl:90,lemoniada_rzemieslnicza:95 | lime_wheel,mint | 0%,cytrusowy,orzezwiajacy,warstwowy | Wlej do zlewki syrop Blue Curaçao 0% i limonkę, wsyp kostki lodu, dopełnij lemoniadą, a po wierzchu powoli nalej niebieski izotonik. | -
+Błękitna Chmurka Kokosowa 0% | Japonia | 3 | szklo_chmura_kubek | shaker | cubes | gradient | mleko_kokosowe_pl:100,krem_kokos:35,syrop_karmel_wanilia_pl:15,syrop_blue_curacao_zero:20,mleko_pl:50 | sugar_rim,straw | 0%,kremowy,slodki,deserowy | Wstrząśnij energicznie mleko kokosowe, krem kokosowy, mleko i wanilię z lodem, przelej do szklanki-chmurki i powoli wlej błękitny syrop po ściance. | -
+
+# --- ŚWIĘTA (BOŻE NARODZENIE, ZIMA, SYLWESTER, WALENTYNKI, HALLOWEEN, WIELKANOC, ANDRZEJKI) ---
+Świąteczna Bombka Piernikowa | Polska | 3 | szklo_bombka_swieta | shaker | cubes | gradient | rum_spiced_pl:45,wodka_sm_wisnia:20,sok_zurawina:80,sok_pom:40,syrop_korzenny_pl:20,sok_cytryna:10 | orange_slice,cinnamon,rosemary | swiateczny,korzenny,owocowy,slodki | Wstrząśnij korzenny rum, wiśniówkę, sok żurawinowy, pomarańczowy, syrop piernikowy i cytrynę z lodem, przelej do bombki i udekoruj rozmarynem z cynamonem. | -
+Szmaragdowa Choinka Miętowa | Polska | 3 | szklo_choinka_szklo | warstwowy | cubes | layered | syrop_mojito_mieta_pl:20,gin:45,sok_kaktus_pl:75,sok_limonka:20,sprite:65 | rosemary,cherry | swiateczny,orzezwiajacy,cytrusowy,warstwowy | Na dno choinki wlej zielony syrop miętowy, zasyp lodem, dodaj gin z limonką i kaktusem, dopełnij Spritem i udekoruj gałązką rozmarynu z wisienką. | -
+Północna Gwiazda Szampana | Francja | 3 | szklo_gwiazda_sylwester | budowany | none | gradient | prosecco:130,likier_bez_kwiat:20,likier_pomaranczowy_pl:15,sok_cytryna:10,syrop_marakuja_mango_pl:15 | lemon_wheel,star_anise | sylwester,orzezwiajacy,owocowy,lekki | Do mocno schłodzonego kielicha-gwiazdy wlej syrop marakuja, cytrynę, likier pomarańczowy i czarny bez, a następnie powoli dopełnij Prosecco. | -
+Rubinowe Serce Walentynkowe | Włochy | 3 | szklo_serce_walentynki | shaker | none | mixed | gin_rozowy:45,likier_truskawkowy_pl:25,sok_granat_pl:60,sok_cytryna:20,syrop_bez:15,wino_rozowe:25 | strawberry,sugar_rim | walentynki,owocowy,slodki,kwasny | Oprósz krawędź kielicha cukrem, wstrząśnij różowy gin, likier truskawkowy, granat, cytrynę i czarny bez, przecedź i dopełnij odrobiną wina różowego. | -
+Zielony Kociołek Wiedźmy | Irlandia | 4 | szklo_kociol_wiedzmy | warstwowy | crushed | layered | syrop_grenadyna_pl:15,rum_bialy:45,sok_kaktus_pl:85,sok_limonka:25,syrop_mojito_mieta_pl:15,ginger_beer:65 | lime_wheel,mint | halloween,owocowy,pikantny,warstwowy | Na dno kociołka wlej czerwoną grenadynę, wsyp kruszony lód, dodaj rum z kaktusem, limonką i syropem miętowym, a na wierzch nalej pikantne Ginger Beer. | -
+Wielkanocna Pisanka Advocaat | Polska | 3 | szklo_pisanka_puchar | shaker | cubes | layered | likier_kremowy_pl:45,likier_bananowy_pl:20,likier_czekoladowy_pl:20,mleko_pl:90,syrop_karmel_wanilia_pl:15 | cinnamon,nutmeg | wielkanoc,kremowy,deserowy,slodki | Wlej likier czekoladowy na dno pucharu-pisanki z lodem, a górę wypełnij wstrząśniętym likierem kremowym, bananowym, mlekiem i wanilią. Oprósz cynamonem. | -
+Andrzejkowa Kula Wróżki | Polska | 4 | szklo_kula_wrozki | warstwowy | cubes | gradient | wodka_sm_czarna_porzeczka:35,gin:25,blue_curacao:15,sok_cytryna:25,syrop_czarny_bez_pl:20,tonik:95 | rosemary,lemon_wheel | andrzejki,owocowy,gorzki,orzezwiajacy | Wlej do kuli wróżki gin, czarny bez, cytrynę i tonik na lód, a na wierzch powoli dolej zmieszaną czarną porzeczkę z Blue Curaçao dla fioletowo-granatowej aury. | -
